@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets';
+import wheel from '../assets/coupe-rear.webp';
+import { roles, education, competencies } from '../data/experience';
+import { profile } from '../data/profile';
+import { url } from '../data/url';
+import { workPath, type Work } from '../data/work';
+const { work } = Astro.props as { work: Work[] };
+const get = (id: string) => work.find((w) => w.id === id)!;
+---
+<div class="band"><Image src={wheel} alt="Render of a black performance coupe from the rear" widths={[800, 1600]} sizes="100vw" /></div>
+<div class="wrap">
+  <section><h2>Experience</h2>
+    {roles.map((r) => <article><div><h3>{r.title}</h3><p>{r.organization}<br /><span class:list={['status', { planned: r.planned }]}>{r.period}</span></p></div><div><p class="goal">{r.summary}</p>{r.points.length > 0 && <ul>{r.points.map((p) => <li>{p}</li>)}</ul>}<p><a href={url(workPath(get(r.work)))}>{get(r.work).data.title}</a></p></div></article>)}
+    <article><div><h3>Education</h3></div><div><p>{education.degree}<br />{education.school}</p></div></article>
+    <article><div><h3>Resume</h3></div><div><p>{profile.resume ? <a href={url(`documents/${profile.resume}`)} download>Download the PDF</a> : <span class="status planned">To be added</span>}</p></div></article>
+  </section>
+  <section><h2>Competencies, with evidence</h2><div class="rows">{competencies.map((c) => <div><h3>{c.area}</h3><p>{c.detail}</p><p>{c.work.map((id, i) => <Fragment>{i > 0 && ', '}<a href={url(workPath(get(id)))}>{get(id).data.title}</a></Fragment>)}</p></div>)}</div></section>
+</div>
+<style>
+  .band :global(img) { width: 100%; height: clamp(220px, 34vw, 520px); object-fit: cover; object-position: 50% 45%; } section { margin-top: clamp(56px, 7vw, 100px); } h2 { margin-bottom: 26px; }
+  article, .rows > div { display: grid; grid-template-columns: 4fr 8fr; gap: 12px 40px; padding: 26px 0; border-top: 1px solid var(--line); } article div > * + * { margin-top: 12px; } ul { padding-inline-start: 1.2em; margin-bottom: 0; } li + li { margin-top: 8px; } article ul, article p:not(.goal) { color: var(--ink-2); max-width: 68ch; }
+  .rows > div { grid-template-columns: 3fr 5fr 4fr; padding: 18px 0; } .rows p { color: var(--ink-2); }
+  @media (max-width: 800px) { article, .rows > div { grid-template-columns: 1fr; } }
+</style>

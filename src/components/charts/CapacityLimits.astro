@@ -1,0 +1,11 @@
+---
+import F from './ChartFrame.astro';
+const rows: [string, number, string, boolean][] = [
+  ['Recommended size', 125, '125 kW DC', true],
+  ['Site ceiling, roof 90 + hillside 45', 135, '135 kW DC', false],
+  ['Monthly PV output first exceeds demand', 272, '≈272 kW DC', false],
+];
+---
+<F title="What limits the system size (kW DC)">
+  <div class="hbars">{rows.map(([l, v, t, hot]) => <div><span>{l}</span><b data-tip={`${l}: ${t}`} style={`--w:${(v / 300) * 100}%`} class:list={{ hot }}></b><em>{t}</em></div>)}</div>
+</F>

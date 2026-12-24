@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Documents from '../../components/Documents.astro';
+import Experience from '../../components/Experience.astro';
+import { divisions, type DivisionId } from '../../data/divisions';
+import { allWork, goalIn, inDivision, statusLabel, workPath } from '../../data/work';
+import { url } from '../../data/url';
+export const getStaticPaths = () => divisions.map((d) => ({ params: { division: d.id }, props: { d } }));
+const { d } = Astro.props;
+const work = await allWork();
+const list = inDivision(work, d.id as DivisionId);
+const done = list.filter((w) => w.data.status !== 'planned'), planned = list.filter((w) => w.data.status === 'planned');
+const methods = [...new Set(done.flatMap((w) => w.data.methods))];
+---
+<Base title={d.name} description={d.scope} active={d.id}>
+  <header class="wrap head"><h1>{d.name}</h1><p class="goal">{d.scope}</p></header>
+  {d.id === 'experience' && <Experience work={work} />}
+  {d.id === 'publications' && <div class="wrap">{work.filter((w) => w.data.documents.length).map((w) => <section class="set"><h2><a href={url(workPath(w))}>{w.data.title}</a></h2><p class="goal">{w.data.goal}</p><Documents documents={w.data.documents} /></section>)}</div>}
+  {!['experience', 'publications'].includes(d.id) && (
+    <div class="wrap">
+      {done.map((w) => (
+        <article>
+          <a href={url(workPath(w))} class="pic">{w.data.cover && <Image src={w.data.cover} alt={w.data.coverAlt} style={w.data.coverGround && `object-fit: contain; background: ${w.data.coverGround}`} widths={[600, 1000, 1500]} sizes="(max-width: 900px) 100vw, 60vw" />}</a>
+          <div>
+            <h2><a href={url(workPath(w))}>{w.data.title}</a></h2>
+            <p class="goal">{goalIn(w, d.id)}</p>
+            {w.data.outcome && <p class="out">{w.data.outcome}</p>}
+            <p class="status">{statusLabel[w.data.status]}{w.data.documents.length > 0 && `, ${w.data.documents.length} ${w.data.documents.length === 1 ? 'document' : 'documents'}`}</p>
+          </div>
+        </article>
+      ))}
+      {planned.length > 0 && <section class="planned"><h2>In preparation</h2>{planned.map((w) => <a href={url(workPath(w))}><h3>{w.data.title}</h3><p class="goal">{w.data.goal}</p></a>)}</section>}
+      {methods.length > 0 && <section class="methods"><h2>Methods applied</h2><ul>{methods.map((m) => <li>{m}</li>)}</ul></section>}
+    </div>
+  )}
+</Base>
+<style>
+  .head { padding-block: clamp(48px, 7vw, 110px) clamp(36px, 4.5vw, 64px); } .head h1 { max-width: 15ch; } .head .goal { margin-top: 20px; max-width: 48ch; font-size: clamp(1.25rem, 1.8vw, 1.6rem); }
+  article { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(24px, 4vw, 64px); align-items: center; } article + article { margin-top: clamp(56px, 7vw, 104px); }
+  .pic :global(img) { width: 100%; height: clamp(260px, 36vw, 540px); object-fit: cover; background: var(--deep); } h2 a, h3 a { text-decoration: none; } h2 a:hover { color: var(--red-text); } article .goal { margin-top: 16px; } .out { margin-top: 16px; } .status { margin-top: 16px; }
+  .planned, .methods { margin-top: clamp(64px, 8vw, 120px); } .planned a { display: grid; grid-template-columns: 5fr 7fr; gap: 12px 40px; padding: 24px 0; border-top: 1px solid var(--line); text-decoration: none; } .planned h2 { margin-bottom: 24px; } .planned a:hover h3 { color: var(--red-text); }
+  .methods ul { columns: 3 240px; column-gap: 40px; margin: 22px 0 0; padding: 0; list-style: none; } .methods li { padding: 9px 0; border-bottom: 1px solid var(--line); break-inside: avoid; color: var(--ink-2); }
+  .set + .set { margin-top: clamp(64px, 8vw, 110px); } .set .goal { margin-top: 12px; max-width: 62ch; }
+  @media (max-width: 900px) { article, .planned a { grid-template-columns: 1fr; } }
+</style>

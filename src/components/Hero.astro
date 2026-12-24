@@ -1,0 +1,71 @@
+---
+import { profile } from '../data/profile';
+import { url } from '../data/url';
+---
+<section class="hero">
+  <video id="film" muted loop playsinline preload="auto" poster={url('hero/coupe-poster.webp')} aria-label="A black coupe in a dark studio. Its headlights flicker on, then it drives on a track at night.">
+    <source src={url('hero/coupe-720.mp4')} type="video/mp4" media="(max-width: 800px)" />
+    <source src={url('hero/coupe-1080.mp4')} type="video/mp4" />
+  </video>
+  <div class="copy">
+    <div class="wrap">
+      <h1>{profile.name}</h1>
+      <div class="row">
+        <p><strong>{profile.discipline}</strong><span class="welcome">{profile.welcome}</span>{profile.statement}</p>
+        <p class="links"><a class="button" href="#work">Technical work</a><a class="button quiet" href={url('experience/')}>Experience</a>{profile.resume && <a class="button quiet" href={url(`documents/${profile.resume}`)} download>Resume</a>}<a class="button quiet" href="#contact">Contact</a></p>
+      </div>
+    </div>
+  </div>
+  <button id="film-toggle" type="button" hidden>Pause film</button>
+</section>
+<script>
+  // Opening sequence: a red line tracks how much of the film has loaded, then the film starts.
+  // Skipped after the first view in a session, and for visitors who ask for reduced motion.
+  const film = document.querySelector<HTMLVideoElement>('#film')!;
+  const toggle = document.querySelector<HTMLButtonElement>('#film-toggle')!;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const label = () => (toggle.textContent = film.paused ? 'Play film' : 'Pause film');
+  toggle.hidden = false;
+  toggle.onclick = () => (film.paused ? film.play() : film.pause());
+  film.onplay = film.onpause = label;
+  let seen = calm;
+  try { seen ||= !!sessionStorage.getItem('opened'); sessionStorage.setItem('opened', '1'); } catch {}
+  const start = () => { if (!calm) film.play().catch(label); };
+  if (seen) { start(); label(); }
+  else {
+    const line = document.createElement('div');
+    line.className = 'opening';
+    line.innerHTML = '<i></i>';
+    document.body.append(line);
+    const bar = line.firstElementChild as HTMLElement, t0 = performance.now();
+    const step = (t: number) => {
+      const loaded = film.duration && film.buffered.length ? film.buffered.end(film.buffered.length - 1) / film.duration : 0;
+      const time = (t - t0) / 1000;
+      const done = (film.readyState >= 4 && time > 0.9) || time > 2.6;
+      bar.style.transform = `scaleX(${done ? 1 : Math.max(Math.min(time / 2.6, 0.95), loaded * Math.min(1, time / 0.9))})`;
+      if (!done) return requestAnimationFrame(step);
+      line.classList.add('done');
+      start();
+      setTimeout(() => line.remove(), 900);
+    };
+    requestAnimationFrame(step);
+  }
+</script>
+<style is:global>
+  .opening { position: fixed; inset: 0; z-index: 60; background: #060708; transition: opacity 0.7s 0.15s; } .opening.done { opacity: 0; pointer-events: none; }
+  .opening i { position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: #dc3340; transform: scaleX(0); transform-origin: 0 50%; }
+</style>
+<style>
+  .hero { position: relative; height: min(100svh, 1080px); min-height: 620px; background: #060708; overflow: hidden; }
+  video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .copy { position: absolute; inset: auto 0 0; padding: 22vh 0 clamp(28px, 4.5vh, 56px); background: linear-gradient(transparent, #0b0c0e99 46%, #0b0c0ef2); }
+  h1 { font-size: clamp(3.6rem, 12.2vw, 13rem); line-height: 0.84; letter-spacing: -0.012em; }
+  .row { display: grid; grid-template-columns: minmax(0, 58ch) auto; justify-content: space-between; align-items: end; gap: 24px 48px; margin-top: clamp(14px, 2.4vh, 28px); color: var(--ink-2); }
+  strong { color: var(--ink); font-weight: 600; } .welcome { display: block; margin: 6px 0 4px; color: var(--ink); font-size: 1.5rem; line-height: 1.2; font-weight: 600; } .links { display: flex; flex-wrap: wrap; gap: 12px; }
+  .links .quiet { background: #0b0c0e80; color: var(--ink); } .links .button { color: #fff; }
+  button { position: absolute; right: var(--gutter); top: 84px; min-height: 44px; padding: 0 14px; background: #0b0c0e80; border: 0; color: var(--ink-2); font: 400 0.94rem var(--body); cursor: pointer; } button:hover { color: var(--ink); }
+  @media (max-width: 860px) {
+    .hero { height: auto; min-height: 0; padding-top: 56px; background: #0b0c0e; } video { position: static; height: auto; aspect-ratio: 5/4; }
+    .copy { position: static; padding: 0 0 34px; margin-top: -9vw; position: relative; background: linear-gradient(transparent, #0b0c0e 9vw); } .row { grid-template-columns: 1fr; } h1 { font-size: clamp(3.6rem, 19vw, 8rem); } button { top: 66px; right: 8px; }
+  }
+</style>

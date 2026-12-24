@@ -1,0 +1,24 @@
+---
+import { profile as p } from '../data/profile';
+import { url } from '../data/url';
+const rows = [
+  { label: 'Email', value: p.email, href: `mailto:${p.email}` },
+  { label: 'LinkedIn', value: p.linkedin, href: p.linkedin },
+  { label: 'GitHub', value: p.github, href: p.github },
+  { label: 'Resume', value: p.resume && 'Download PDF', href: url(`documents/${p.resume}`) },
+];
+---
+<footer class="site-footer" id="contact">
+  <div class="wrap">
+    <div><h2>Contact</h2><p>{p.name}<br />{p.discipline}<br />{p.location}</p></div>
+    <dl>{rows.map((r) => <div><dt>{r.label}</dt><dd>{r.value ? <a href={r.href} download={r.label === 'Resume' || undefined}>{r.value.replace(/^https?:\/\/(www\.)?/, '')}</a> : <span>To be added</span>}</dd></div>)}</dl>
+    <p class="credit">Opening film rendered for this site from <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a> by Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, with changed materials and lighting, and logos removed. Q400 flight deck photo by <a href="https://commons.wikimedia.org/wiki/File:Cockpit_of_Austrian_Airlines_De_Havilland_Canada_DHC-8-400_OE-LGO.jpg">Doronenko</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, cropped and darkened.</p>
+  </div>
+</footer>
+<style>
+  .site-footer { background: var(--deep); margin-top: clamp(72px, 9vw, 140px); padding-block: clamp(48px, 6vw, 88px) 36px; }
+  .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 40px; } h2 + p { margin-top: 18px; color: var(--ink-2); }
+  dl { margin: 0; } dl div { display: grid; grid-template-columns: 110px 1fr; padding: 13px 0; border-bottom: 1px solid var(--line); } dt { color: var(--ink-2); } dd { margin: 0; overflow-wrap: anywhere; } dd span { color: var(--silver-3); }
+  .credit { grid-column: 1 / -1; font-size: 0.92rem; color: var(--ink-2); max-width: 90ch; margin-top: 24px; }
+  @media (max-width: 760px) { .wrap { grid-template-columns: 1fr; } }
+</style>

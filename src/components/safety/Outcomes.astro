@@ -1,0 +1,16 @@
+---
+const rows = [
+  ['Hold the column still, add power', 'Stall', 'NTSB simulation', true],
+  ['Hold altitude, add power', 'No stall', 'NTSB simulation and this model', false],
+  ['Pull, add power', 'Stall in about 2 s', 'Recorded; 1.8 s in this model', true],
+] as const;
+---
+<figure class="chart">
+  <figcaption class="chart-title">Three responses from 131 kt at autopilot disconnect</figcaption>
+  <div class="grid3">{rows.map(([a, b, c, bad]) => <div class:list={{ bad }}><p>{a}</p><b>{b}</b><small>{c}</small></div>)}</div>
+  <p class="chart-note">Before the disconnect, the autopilot had moved the pitch trim from 1° to 7° nose up to hold altitude. The model is a point mass with wings level and is illustrative.</p>
+</figure>
+<style>
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; } .grid3 > div { background: var(--surface-3); padding: 20px; display: grid; align-content: space-between; gap: 18px; } .bad { background: color-mix(in srgb, var(--red) 78%, var(--deep)) !important; } b { font: 640 clamp(1.9rem, 3vw, 2.6rem)/1 var(--display); } small { font-size: 0.94rem; }
+  @media (max-width: 700px) { .grid3 { grid-template-columns: 1fr; } }
+</style>

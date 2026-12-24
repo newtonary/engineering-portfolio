@@ -1,0 +1,12 @@
+---
+const items = [
+  ['Engineering', 'Trace what the airplane measured, what it displayed, and what it never compared.'],
+  ['Analysis', 'Test whether ten defences were ten separate protections.'],
+  ['Safety advocacy', 'Turn facts left in footnotes into changes that can be built and tested.'],
+];
+---
+<ul class="purpose">{items.map(([t, d]) => <li><b>{t}</b><p class="goal">{d}</p></li>)}</ul>
+<style>
+  .purpose { list-style: none; padding: 0 !important; margin: 2.2em 0 0 !important; max-width: none !important; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px clamp(20px, 3vw, 40px); } li { margin: 0 !important; } b { font: 640 clamp(1.8rem, 2.6vw, 2.3rem)/1 var(--display); } p { margin-top: 10px; }
+  @media (max-width: 760px) { .purpose { grid-template-columns: 1fr; } }
+</style>

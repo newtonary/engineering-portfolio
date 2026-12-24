@@ -1,0 +1,27 @@
+---
+// Shows each PDF with its first page. Without public/covers/<same name>.webp, a plain tile is shown.
+import { existsSync } from 'node:fs';
+import { url } from '../data/url';
+import type { Work } from '../data/work';
+interface Props { documents: Work['data']['documents'] }
+const { documents } = Astro.props;
+const cover = (file: string) => `covers/${file.replace(/\.pdf$/, '.webp')}`;
+---
+<ul class="docs">
+  {documents.map((d) => (
+    <li>
+      <a href={url(`documents/${d.file}`)} target="_blank" rel="noopener">
+        {existsSync(`public/${cover(d.file)}`) ? <img src={url(cover(d.file))} alt="" loading="lazy" /> : <div class="blank">PDF</div>}
+        <h3>{d.title}</h3>
+      </a>
+      <p>{d.note}</p>
+      <p class="status">{d.kind}, PDF, {d.pages} {d.pages === 1 ? 'sheet' : 'pages'}</p>
+    </li>
+  ))}
+</ul>
+<style>
+  .blank { height: 280px; display: grid; place-items: center; background: var(--deep); color: var(--ink-2); font: 640 2.6rem/1 var(--display); }
+  .docs { list-style: none; margin: 30px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 40px clamp(20px, 2.5vw, 36px); }
+  a { text-decoration: none; display: block; } img { width: 100%; height: 280px; object-fit: contain; object-position: 50% 50%; background: var(--deep); padding: 20px; filter: brightness(0.9); transition: filter 0.2s; } a:hover img { filter: none; }
+  h3 { margin-top: 14px; } a:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; } p { color: var(--ink-2); margin-top: 6px; font-size: 0.98rem; line-height: 1.45; }
+</style>

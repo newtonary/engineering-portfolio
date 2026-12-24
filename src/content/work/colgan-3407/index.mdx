@@ -1,0 +1,119 @@
+---
+title: 'Beyond the Cockpit: Colgan Air Flight 3407'
+division: systems-safety
+order: 0
+status: complete
+goal: To find out how the airplane’s protections were connected, and why so many of them failed together.
+outcome: An independent 62-page engineering study. Ten barriers rested on three shared conditions, and the settings behind the warning had disagreed for up to 22 min 47 s.
+cover: ./flight-deck.webp
+coverAlt: Flight deck of a DHC-8-400 with two control columns and five lit displays
+coverCredit: Flight deck of a DHC-8-400, the accident airplane type. This is another airplane. Photo by Doronenko, CC BY-SA 4.0, cropped and darkened.
+facts:
+  - { label: Date, value: December 2026 }
+  - { label: Accident, value: 'February 12, 2009, Clarence Center, New York' }
+  - { label: Airplane, value: 'Bombardier DHC-8-400, N200WQ' }
+  - { label: Type, value: 'Independent undergraduate research, 62 pages. Not peer reviewed.' }
+  - { label: Basis, value: 'NTSB/AAR-10/01, public docket, AAIB Bulletin 6/2010, later research' }
+results:
+  - { value: 22 min 47 s, label: 'longest time the speeds and the warning could have disagreed' }
+  - { value: 18 s, label: 'low-speed cue in view, with no sound' }
+  - { value: 10 on 3, label: 'ten barriers resting on three shared conditions' }
+  - { value: '2005', label: 'year a British operator found the same mismatch' }
+methods:
+  - Flight performance reconstruction
+  - Coupled Swiss cheese model
+  - Minimal cut sets and fault tree
+  - STPA, FRAM and bow-tie analysis
+  - Monte Carlo recovery model
+  - Full-text evidence audit
+documents:
+  - { title: 'Beyond the Cockpit: full report', file: colgan-3407-report.pdf, kind: Report, pages: 62, note: 'Models, figures, evidence register, limits and 14 chapters of analysis.' }
+---
+import SpeedReplay from '../../../components/safety/SpeedReplay.astro';
+import Purpose from '../../../components/safety/Purpose.astro';
+import Point from '../../../components/safety/Point.astro';
+import Outcomes from '../../../components/safety/Outcomes.astro';
+import Precursors from '../../../components/safety/Precursors.astro';
+import CoupledDefences from '../../../components/safety/CoupledDefences.astro';
+import LeadTime from '../../../components/safety/LeadTime.astro';
+import SpeedMonitor from '../../../components/safety/SpeedMonitor.astro';
+
+## Motivation
+
+On February 12, 2009, Flight 3407 stalled on approach to Buffalo and struck a house. All 49 people aboard and one person on the ground died.
+
+The NTSB determined that the probable cause was the captain's inappropriate response to the stick shaker. This study accepts that finding. It asks a different question: why was that response the last defence left?
+
+<Purpose />
+
+## What Happened
+
+![Continental Connection Q400 N196WQ on a taxiway](./q400-n196wq.webp "N196WQ, a sister airplane in the same Colgan Air fleet, Baltimore, April 2008. Photo by Rudi Riet, CC BY-SA 2.0, cropped and darkened.")
+
+The crew set landing speeds for an airplane without ice. A switch had set the stall warning for an airplane with ice. The autopilot held altitude by raising the nose as the airplane slowed at about 2.3 kt per second. The warning came at 131 kt, 13 kt above the speed the crew intended to fly.
+
+<SpeedReplay />
+
+The captain pulled, and the wing stalled about two seconds later. The stick pusher, which acts only after the wing has stalled, activated three times. The pull was stronger each time.
+
+### Two settings that nothing compared
+
+The switch told the stall protection system about ice. A word typed into the landing data request told the speed calculation. The crew did the first and not the second. The NTSB recommended a procedure to cross-check them.
+
+<LeadTime />
+
+## Three Points That Stopped Short
+
+These facts are on the public record, but the NTSB's findings do not carry them forward.
+
+<Point n={1} title="Holding still was not safe." record="The simulation result is stated once, in the test section. It is not in the analysis, the 46 findings or the recommendations." adds="Autopilot trim is treated as a hazard at handover. “Don’t pull” is not a sufficient instruction. The recovery needed a nose-down input.">
+
+Had the pilot added power and held the column still, the airplane would still have stalled. It was already trimmed toward the stall when the autopilot let go.
+
+<Outcomes />
+</Point>
+
+<Point n={2} title="It had been found four years earlier." record="A full-text search found no mention of the British operator, the Southampton event or the 2005 notice. Nothing shows that the NTSB, the FAA or Colgan knew of it." adds="The link from the 2005 notice to Flight 3407. Written notices were followed by a recurrence at both operators that used them.">
+
+Routine flight-data monitoring had identified the same switch mismatch in another country. The record shows no route from one operator of the type to the next.
+
+<Precursors />
+</Point>
+
+<Point n={3} title="Ten barriers stood on three conditions." record="The defences are examined one at a time. Three earlier safety measures that weakened other defences are recorded in separate sections and not connected." adds="A dependency count for each barrier, and a test for reforms: does this add a new layer, or strengthen an old one?">
+
+Counting barriers overstated the protection. Within each group the holes did not line up by chance. They were the same hole.
+
+<CoupledDefences />
+</Point>
+
+## Safety Proposals
+
+The main proposal is a monitor that compares the landing speed with the projected stick shaker speed. The airplane already held the quantities it needs.
+
+<SpeedMonitor />
+
+| Proposal | Acts | Side effect to check |
+|---|---|---|
+| Speed and warning consistency monitor | Minutes before | Nuisance messages |
+| Predictive aural low-speed alert | About 10 s before | False alerts in gusts |
+| Switch position and faster shaker sampling recorded | Across the fleet | Retrofit cost |
+| Trim state announced at autopilot disconnect | At handover | More sound at a busy moment |
+| Every safety action reviewed for its effect on other defences | Before adoption | Delay |
+
+## Conclusions
+
+1. The airplane held the information needed to detect the mismatch and did not compare it.
+2. The recovery needed an active nose-down input.
+3. The hazard was known at one operator and did not reach another.
+4. Several later reforms strengthened existing barriers. Few added an independent one.
+
+### Limits
+
+The study does not claim that the NTSB was wrong, that the crew was blameless, or that any single change would have prevented the accident. The Burlington crew met the same mismatch and recovered. The flight data recorder file and the NTSB simulation study could not be opened. The search for earlier work covered the web and open databases only.
+
+Artificial intelligence tools were used for literature search, computation, drafting and typesetting, as the report states. The views are the author's and not those of McMaster University or the NTSB.
+
+### Photo credits
+
+Flight deck: [Doronenko, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cockpit_of_Austrian_Airlines_De_Havilland_Canada_DHC-8-400_OE-LGO.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Airplane: [Rudi Riet, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Continental_Connection_Bombardier_Q400.jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/). Both were cropped and darkened, and the edited versions carry the same licences.

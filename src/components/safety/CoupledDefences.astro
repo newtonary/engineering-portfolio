@@ -1,0 +1,25 @@
+---
+import F from '../charts/ChartFrame.astro';
+const groups = [
+  { x: 40, name: 'Switch state in mind', color: 'var(--silver-2)', items: ['Icing keyword', 'Speed briefing', 'Checklist', 'Icing message'] },
+  { x: 392, name: 'Airspeed watched', color: 'var(--silver-3)', items: ['Pilot scan', 'Low-speed cue', 'Speed callout'] },
+  { x: 664, name: 'Warning leads to unloading', color: 'var(--mark)', items: ['Stick shaker', 'Recovery drill', 'Stick pusher'] },
+];
+const step = 78, y = 190;
+---
+<F title="Ten barriers, grouped by the condition each one needed" note="Adapted from James Reason’s Swiss cheese model. When a condition is lost, every hole in its group opens together. The grouping is one analyst’s judgment; two other codings gave different counts."
+  columns={['Condition', 'Barriers that relied on it']} rows={groups.map((g) => [g.name, g.items.join(', ')])}>
+  <svg viewBox="0 0 940 370" role="img" aria-label="Ten slices in three groups of four, three and three. One line passes through the same hole in every slice.">
+    {groups.map((g) => (
+      <g>
+        <text x={g.x} y="26" class="value" style="font-size:19px">{g.name}</text><line x1={g.x} x2={g.x + step * (g.items.length - 1) + 50} y1="40" y2="40" stroke={g.color} stroke-width="3" />
+        {g.items.map((name, i) => { const a = g.x + i * step; return (
+          <g data-tip={`${name}: ${g.name.toLowerCase()}`}>
+            <path fill-rule="evenodd" d={`M${a} 78l50 -20v230l-50 20zM${a + 25} ${y - 34}a13 34 0 1 0 .1 0zM${a + 14} 106a5 10 0 1 0 .1 0zM${a + 37} 236a5 10 0 1 0 .1 0z`} fill={g.color} opacity={g.color === 'var(--mark)' ? 0.9 : 0.62} />
+            <text x={a + 25} y="332" text-anchor="middle">{name.split(' ')[0]}</text><text x={a + 25} y="350" text-anchor="middle">{name.split(' ').slice(1).join(' ')}</text>
+          </g> ); })}
+      </g>
+    ))}
+    <line x1="4" x2="918" y1={y} y2={y} stroke="#fff" stroke-width="3" /><path d={`M934 ${y}l-20 -9v18z`} fill="#fff" />
+  </svg>
+</F>

@@ -1,0 +1,15 @@
+---
+import F from './ChartFrame.astro';
+const W = 860, L = 10, w = W - 20, x = (mm: number) => L + (w * mm) / 914.4;
+const e: [number, number][] = [[120, 6.9], [370, 10.0], [570, 13.5]];
+const s = 7, base = 210;
+---
+<F title="Predicted position error (1σ) at each pen transition along the 914.4 mm course" columns={['Transition', 'Position (mm)', 'Error, 1σ (mm)']} rows={[['Line 1 start', 120, 6.9], ['Line 1 end', 370, '10.0'], ['Line 2 end', 570, 13.5]]}>
+  <svg viewBox={`0 0 ${W} 250`} role="img" aria-label="Predicted error grows from 6.9 millimetres at the start of line 1 to 10.0 at its end and 13.5 at the end of line 2.">
+    <line class="grid zero" x1={L} x2={W - 10} y1={base} y2={base} />
+    <rect x={x(120)} width={x(370) - x(120)} y={base - 6} height="12" fill="var(--silver-2)" /><rect x={x(470)} width={x(570) - x(470)} y={base - 6} height="12" fill="var(--mark)" />
+    <polyline points={e.map(([m, v]) => `${x(m)},${base - 24 - v * s}`).join(' ')} fill="none" class="ln" stroke="var(--silver-1)" />
+    {e.map(([m, v]) => <g><line x1={x(m)} x2={x(m)} y1={base - 8} y2={base - 24 - v * s} stroke="var(--silver-3)" stroke-dasharray="3 4" /><circle data-tip={`${m} mm: ${v} mm`} cx={x(m)} cy={base - 24 - v * s} r="6" fill="var(--silver-1)" class="ring" /><text class="value" x={x(m)} y={base - 38 - v * s} text-anchor="middle">{v.toFixed(1)} mm</text></g>)}
+    <text x={x(245)} y={base + 28} text-anchor="middle">Line 1, scored 0.5</text><text x={x(520)} y={base + 28} text-anchor="middle">Line 2, missed</text><text x={L} y={base + 28}>Start</text><text x={W - 10} y={base + 28} text-anchor="end">914.4 mm</text>
+  </svg>
+</F>

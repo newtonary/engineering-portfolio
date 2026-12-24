@@ -1,0 +1,68 @@
+---
+title: From Slope to Stokes
+division: applied-mechanics
+order: 4
+status: complete
+goal: To show that the four integral theorems taught in calculus are one theorem, and that free-body diagrams and control volumes are the same idea at work.
+outcome: An expository paper that recovers four classical theorems from one statement, applies it to stress and heat conduction, and marks where it stops applying.
+cover: ./oriented-surface.webp
+coverGround: '#101216'
+coverAlt: A curved surface divided into cells. Interior edges run in opposite directions and cancel, and the red outer boundary remains.
+coverCredit: Every interior edge is crossed twice in opposite directions and cancels. Only the boundary remains.
+facts:
+  - { label: Date, value: 'August 30, 2026' }
+  - { label: Type, value: 'Independent expository paper, 25 pages' }
+  - { label: Credit, value: 'The theorem and its rigorous development belong to established mathematics. The primary source is Michael Spivak, Calculus on Manifolds (1965).' }
+methods:
+  - Vector calculus
+  - Differential forms
+  - Continuum mechanics
+  - Heat conduction and conservation laws
+documents:
+  - { title: From Slope to Stokes, file: from-slope-to-stokes.pdf, kind: Paper, pages: 25, note: 'The Fundamental Theorem as a special case of Generalized Stokes’ Theorem.' }
+---
+
+## Executive Summary
+
+Introductory calculus presents the Fundamental Theorem of Calculus, Green's theorem, the classical Stokes theorem and the divergence theorem as separate results. This paper reconstructs the established argument that they are one:
+
+$$
+\int_{\partial\Omega} \omega = \int_{\Omega} d\omega
+$$
+
+The paper claims no original mathematics. It summarizes the argument developed by Spivak and others in the author's own words, for a mechanical engineering reader.
+
+## Analysis
+
+### The mechanism
+
+An interval is divided into pieces and the change across each piece is added. Every interior point is counted twice with opposite signs and cancels. Only the endpoints remain. The same cancellation occurs along the shared edges of a surface and the shared faces of a volume.
+
+| Domain | Boundary | Local operator | Theorem |
+|---|---|---|---|
+| Interval | Two endpoints | Derivative | Fundamental Theorem |
+| Surface | Closed curve | Curl | Green, classical Stokes |
+| Volume | Closed surface | Divergence | Divergence theorem |
+
+### Engineering application
+
+Cauchy's equation of motion is a balance at a point. Integrated over a body, the divergence theorem converts it into a force balance on the surface:
+
+$$
+\int_V \rho\,\mathbf{a}\,dV = \int_{\partial V} \boldsymbol{\sigma}\mathbf{n}\,dS + \int_V \mathbf{b}\,dV
+$$
+
+This is the free-body diagram. Internal tractions cancel in pairs, and only the forces on the cut surface remain. The heat equation follows the same path to an energy balance on a control volume, which is the starting point of the finite-volume method.
+
+## Conclusions
+
+### Findings
+
+1. The four classical theorems follow from one statement by the choice of region and form.
+2. The free-body diagram and the control volume are applications of that statement.
+3. Variational mechanics reverses the direction. A global condition produces a local equation.
+4. Fractional derivatives depend on the full history of a function, so the cancellation argument does not apply to them.
+
+### Limitations
+
+The cancellation argument is a heuristic and not a proof. The rigorous proof is found in Spivak and in Munkres, *Analysis on Manifolds* (1991). Both are cited in the paper.

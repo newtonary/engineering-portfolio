@@ -1,0 +1,15 @@
+---
+import F from './ChartFrame.astro';
+import { losses, nameplate, netOutput } from '../../data/solar-model';
+const min = 140000, max = 180000, p = (v: number) => ((v - min) / (max - min)) * 100, f = (v: number) => Math.abs(v).toLocaleString('en-CA');
+let run = nameplate;
+const steps = losses.map(([l, d]) => { const a = run; run += d; return { l, d, lo: Math.min(a, run), hi: Math.max(a, run) }; });
+---
+<F title="System losses from nameplate DC to expected AC output (kWh per year)" note="Axis starts at 140,000 kWh so that the individual losses can be read. Loss values are assumptions from the PVWatts default derate stack, adjusted for Ontario snow cover and cold-climate gain."
+  columns={['Step', 'kWh per year', 'Share of nameplate']} rows={[['Nameplate DC', f(nameplate), '100%'], ...steps.map((s) => [s.l, `${s.d < 0 ? '−' : '+'}${f(s.d)}`, `${((s.d / nameplate) * 100).toFixed(1)}%`]), ['Expected AC output', f(netOutput), '83.3%']]}>
+  <div class="fall">
+    <div class="total"><span>Nameplate DC</span><p><b style={`left:0;width:${p(nameplate)}%`}></b></p><em>{f(nameplate)}</em></div>
+    {steps.map((s) => <div><span>{s.l}</span><p><b data-tip={`${s.l}: ${s.d < 0 ? '−' : '+'}${f(s.d)} kWh`} class:list={{ gain: s.d > 0 }} style={`left:${p(s.lo)}%;width:${p(s.hi) - p(s.lo)}%`}></b></p><em>{s.d < 0 ? '−' : '+'}{f(s.d)}</em></div>)}
+    <div class="total"><span>Expected AC output</span><p><b style={`left:0;width:${p(netOutput)}%`}></b></p><em>{f(netOutput)}</em></div>
+  </div>
+</F>
