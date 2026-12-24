@@ -1,0 +1,17 @@
+---
+import F from './ChartFrame.astro';
+const d: [string, number, number][] = [['No load', 0, 181.7], ['49 g', 0.012, 135.3], ['102 g', 0.025, 122.6], ['200 g', 0.049, 77.1], ['285 g', 0.07, 46.1], ['483 g, stalled', 0.118, 0]];
+const W = 860, H = 330, L = 54, R = 40, T = 16, B = 48;
+const x = (v: number) => L + ((W - L - R) * v) / 0.125, y = (v: number) => T + (H - T - B) * (1 - v / 200);
+---
+<F title="Motor speed against applied torque (rpm)" note="Each point is the mean of three trials as stated in the test method. Supply voltage was assumed at 3.0 to 3.2 V and was not recorded."
+  legend={[{ label: 'Measured', color: 'var(--mark)' }, { label: 'Reference line, 0.098 N·m stall', color: 'var(--silver-2)', line: true }]}
+  columns={['Load', 'Torque (N·m)', 'Speed (rpm)']} rows={d.map(([a, t, s]) => [a, t.toFixed(3), s])}>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Speed falls from 181.7 rpm at no load to 46.1 rpm at 0.070 newton metres. The motor stalled at 0.118 newton metres.">
+    {[0, 50, 100, 150, 200].map((v) => <g><line class="grid" x1={L} x2={W - R} y1={y(v)} y2={y(v)} /><text x={L - 10} y={y(v) + 4} text-anchor="end">{v}</text></g>)}
+    {[0, 0.025, 0.05, 0.075, 0.1, 0.125].map((v) => <text x={x(v)} y={H - 26} text-anchor="middle">{v}</text>)}<text x={(L + W - R) / 2} y={H - 6} text-anchor="middle">Torque at the motor (N·m)</text>
+    <line x1={x(0)} y1={y(181.7)} x2={x(0.098)} y2={y(0)} stroke="var(--silver-2)" stroke-width="1.5" stroke-dasharray="6 5" />
+    {d.map(([a, t, s]) => <circle data-tip={`${a}: ${t} N·m, ${s} rpm`} cx={x(t)} cy={y(s)} r="6" fill="var(--mark)" class="ring" />)}
+    <text class="value" x={x(0) + 14} y={y(181.7) - 6}>181.7 rpm, no load</text><text class="value" x={x(0.118)} y={y(0) - 14} text-anchor="middle">Stall, 0.118 N·m</text><text class="value" x={x(0.07) + 14} y={y(46.1) - 6}>46.1 rpm at 0.070 N·m</text>
+  </svg>
+</F>

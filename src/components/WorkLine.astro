@@ -1,0 +1,16 @@
+---
+// One project as a line in a list: title, goal caption, status.
+import { url } from '../data/url';
+import { goalIn, statusLabel, workPath, type Work } from '../data/work';
+interface Props { work: Work; division: string }
+const { work, division } = Astro.props; const d = work.data;
+---
+<a class:list={['line', d.status]} href={url(workPath(work))}>
+  <h3>{d.title}</h3>
+  <p class="goal">{goalIn(work, division)}</p>
+  {d.status !== 'complete' && <p class:list={['status', d.status]}>{statusLabel[d.status]}</p>}
+</a>
+<style>
+  .line { display: block; padding: 18px 0; border-top: 1px solid var(--line); text-decoration: none; }
+  h3 { transition: color 0.2s; } .line:hover h3 { color: var(--red-text); } .goal { margin-top: 7px; font-size: 1.12rem; } .status { margin-top: 6px; }
+</style>

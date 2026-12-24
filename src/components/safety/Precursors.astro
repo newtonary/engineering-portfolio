@@ -1,0 +1,15 @@
+---
+const items = [
+  ['2005', 'United Kingdom', 'Flight-data monitoring at a British operator finds low-speed events caused by this switch mismatch. Crews receive a written notice.'],
+  ['12 Feb 2009', 'Buffalo', 'Flight 3407. Fifty people die.', true],
+  ['3 Mar 2009', 'Southampton', 'The same mismatch at the British operator. The airplane pitches to 12.5° and banks to 43.6°. The crew recovers.'],
+  ['10 Mar 2009', 'Burlington', 'A different Colgan crew, 18 days after a company bulletin. The nose is lowered, power is added, and the airplane lands normally.'],
+  ['June 2010', 'AAIB bulletin', 'The British investigation publishes the 2005 finding, four months after the NTSB adopted its report.'],
+] as const;
+---
+<ol class="line">{items.map(([d, p, t, hot]) => <li class:list={{ hot }}><b>{d}</b><span>{p}</span><p>{t}</p></li>)}</ol>
+<style>
+  .line { list-style: none; margin: 2em 0 0 !important; padding: 0 !important; max-width: none !important; display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; } li { margin: 0 !important; border-top: 3px solid var(--silver-3); padding-top: 14px; } .hot { border-color: var(--mark); }
+  b { display: block; font: 640 clamp(1.6rem, 2.1vw, 1.95rem)/1 var(--display); } span { display: block; margin-top: 6px; } p { margin-top: 8px; color: var(--ink-2); font-size: 0.95rem; line-height: 1.45; }
+  @media (max-width: 1100px) { .line { grid-template-columns: 1fr; } li { border-top: 0; border-inline-start: 3px solid var(--silver-3); padding: 0 0 6px 18px; } }
+</style>

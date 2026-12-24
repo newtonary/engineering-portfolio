@@ -1,0 +1,37 @@
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+import { divisionIds } from './data/divisions';
+
+// Every project, investigation and paper is one folder in src/content/work.
+// The build stops with a clear message if a required field is missing or misspelled.
+const work = defineCollection({
+  loader: glob({ pattern: '*/index.{md,mdx}', base: './src/content/work', generateId: ({ entry }) => entry.split('/')[0] }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      division: z.enum(divisionIds),
+      alsoIn: z.array(z.enum(divisionIds)).default([]),
+      order: z.number().default(50),
+      status: z.enum(['complete', 'preliminary', 'planned']),
+      /** One or two sentences: what the work set out to do. Shown as the caption everywhere. */
+      goal: z.string(),
+      /** Optional second caption, used on the division pages listed in alsoIn. */
+      alsoGoal: z.string().optional(),
+      /** What came out of it, for search results and cards. */
+      outcome: z.string().optional(),
+      cover: image().optional(),
+      /** Set a colour to show the whole image on that ground. Leave out to fill the frame and crop. */
+      coverGround: z.string().optional(),
+      coverAlt: z.string().default(''),
+      coverCredit: z.string().optional(),
+      facts: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
+      results: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
+      methods: z.array(z.string()).default([]),
+      documents: z
+        .array(z.object({ title: z.string(), file: z.string(), kind: z.enum(['Report', 'Drawing', 'Paper', 'Data']), pages: z.number(), note: z.string() }))
+        .default([]),
+    }),
+});
+
+export const collections = { work };

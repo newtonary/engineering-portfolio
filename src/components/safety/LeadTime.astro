@@ -1,0 +1,16 @@
+---
+import F from '../charts/ChartFrame.astro';
+const rows: [string, number, string, boolean][] = [
+  ['Speeds read out, switch at INCR', 1367, '22 min 47 s', true],
+  ['Captain briefs the speeds', 622, '10 min 22 s', true],
+  ['Checklist item “bugs set”', 165, '2 min 45 s', true],
+  ['Low-speed cue enters the tape', 18, '18 s', false],
+  ['Speed trend reaches the cue', 10.6, '10.6 s', false],
+  ['Below the flaps 5 icing minimum', 9, '9.0 s', false],
+];
+const w = (s: number) => (100 * Math.log10(s)) / Math.log10(1500);
+---
+<F title="How long before the stick shaker each sign was available" legend={[{ label: 'Settings disagreed', color: 'var(--mark)' }, { label: 'Speed was falling', color: 'var(--silver-3)' }]}
+  note="Bar length is logarithmic. The first bar assumes that the switch was already at INCR; its position was not recorded.">
+  <div class="hbars">{rows.map(([l, s, t, hot]) => <div><span>{l}</span><b data-tip={`${l}: ${t}`} style={`--w:${w(s)}%`} class:list={{ hot }}></b><em>{t}</em></div>)}</div>
+</F>

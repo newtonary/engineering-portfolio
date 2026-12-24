@@ -1,0 +1,14 @@
+---
+// Shared frame: caption, legend, horizontal scroll on phones, and a data table for every chart.
+interface Props { title: string; note?: string; legend?: { label: string; color: string; line?: boolean }[]; columns?: string[]; rows?: (string | number)[][] }
+const { title, note, legend = [], columns = [], rows = [] } = Astro.props;
+---
+<figure class="chart">
+  <figcaption class="chart-title">{title}</figcaption>
+  {legend.length > 1 && <ul class="legend">{legend.map((l) => <li><i class:list={{ line: l.line }} style={`background:${l.color}`}></i>{l.label}</li>)}</ul>}
+  <div class="scroll"><slot /></div>
+  {note && <p class="chart-note">{note}</p>}
+  {rows.length > 0 && (
+    <details class="data"><summary>Data table</summary><div class="scroll"><table><thead><tr>{columns.map((c) => <th>{c}</th>)}</tr></thead><tbody>{rows.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody></table></div></details>
+  )}
+</figure>

@@ -1,0 +1,14 @@
+---
+import { divisions } from '../data/divisions';
+import { profile } from '../data/profile';
+import { url } from '../data/url';
+const { active } = Astro.props;
+const list = divisions.map((d) => ({ href: url(`${d.id}/`), label: d.short, long: d.name, on: d.id === active }));
+---
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href={url()}>{profile.name}</a>
+    <nav class="bar" aria-label="Divisions"><ul>{list.map((l) => <li><a href={l.href} aria-current={l.on ? 'page' : undefined}>{l.label}</a></li>)}</ul></nav>
+    <details class="menu"><summary>Menu</summary><nav aria-label="Divisions"><ul>{list.map((l) => <li><a href={l.href} aria-current={l.on ? 'page' : undefined}>{l.long}</a></li>)}</ul></nav></details>
+  </div>
+</header>

@@ -1,0 +1,124 @@
+---
+title: Bottle Opener Torque Wrench
+division: engineering-design
+order: 1
+status: complete
+goal: To open a fixed cap at 2 N·m with the least hand force the scoring rules would reward, then to make the same part cheaper without giving up its strength.
+outcome: The tested wrench opened the cap at 16.5 N, within 0.24% of the hand calculation. The redesign removed CAD 13.66 per part, or 20.6%.
+cover: ./cad3-isometric.webp
+coverGround: '#1e1f23'
+coverAlt: Isometric CAD view of the CAD3 wrench, showing the ridged hub, tapered window and transverse slot
+facts:
+  - { label: Date, value: September to December 2026 }
+  - { label: Course, value: 'MECHENG 2C04, McMaster University' }
+  - { label: Role, value: 'Individual project: design, drawings, test, analysis and costing' }
+  - { label: Tools, value: 'Autodesk Inventor, FDM printing in PLA, torque apparatus, DFMA worksheet' }
+results:
+  - { value: 16.5 N, label: measured force at 2 N·m }
+  - { value: 0.24%, label: difference from the hand calculation }
+  - { value: −35.7%, label: 'solid volume, CAD2 to CAD3' }
+  - { value: −20.6%, label: 'unit cost, CAD 66.37 to 52.72' }
+methods:
+  - Weighted decision matrix
+  - Free-body and bending analysis
+  - Uncertainty budget to the GUM
+  - Grubbs, Welch and Levene tests
+  - GD&T to ASME Y14.5
+  - DFMA costing
+  - Monte Carlo safety factor
+  - Net present value
+documents:
+  - { title: 'A1: Concept development and selection', file: wrench-a1-concept-selection.pdf, kind: Report, pages: 8, note: 'Four concepts, sizing, decision matrix and three iterations.' }
+  - { title: 'A2: Test report and design improvements', file: wrench-a2-test-report.pdf, kind: Report, pages: 8, note: 'Ten trials, uncertainty, load path and a trade study.' }
+  - { title: 'A2: Supporting data', file: wrench-a2-supporting-data.pdf, kind: Data, pages: 5, note: 'Shear and moment diagrams, misalignment and raw data.' }
+  - { title: 'A3: Costing report', file: wrench-a3-costing-report.pdf, kind: Report, pages: 24, note: 'Cost model, strength checks, process capability and NPV.' }
+  - { title: 'CAD1: First prototype', file: wrench-cad1-drawing.pdf, kind: Drawing, pages: 1, note: 'Plain bore, solid arm, 130 mm lever.' }
+  - { title: 'CAD2: Tested wrench', file: wrench-cad2-drawing.pdf, kind: Drawing, pages: 1, note: 'Ridged hub, windowed arm and revision history.' }
+  - { title: 'CAD2: Assembly on the apparatus', file: wrench-cad2-assembly.pdf, kind: Drawing, pages: 1, note: 'Exploded view with bill of materials.' }
+  - { title: 'CAD3-1: Cost-reduced wrench', file: wrench-cad3-1-drawing.pdf, kind: Drawing, pages: 1, note: 'Dimensioned part with section and detail views.' }
+  - { title: 'CAD3-2: Geometric tolerances', file: wrench-cad3-2-gdt.pdf, kind: Drawing, pages: 1, note: 'Datums, position, profile and perpendicularity.' }
+  - { title: 'CAD3-3: Tolerance rationale', file: wrench-cad3-3-gdt-annotated.pdf, kind: Drawing, pages: 1, note: 'The same sheet with the reason for each callout.' }
+---
+import WrenchTrials from '../../../components/charts/WrenchTrials.astro';
+import WrenchCost from '../../../components/charts/WrenchCost.astro';
+
+## Executive Summary
+
+Between September and December 2026, a single-piece PLA wrench was designed, printed, tested and redesigned to open a fixed bottle cap apparatus at a torque of 2 N·m. Four concepts were sized and scored. The wrench was selected with 169 of 200 points.
+
+The tested part, CAD2, reached 2 N·m at a mean force of 16.55 N over ten trials. The calculation predicted 16.51 N. The cost-reduced part, CAD3, removed 35.7% of the solid volume and lowered the worksheet cost from CAD 66.37 to CAD 52.72. CAD3 has been analyzed but has not been load tested.
+
+## Factual Information
+
+### Requirements and constraints
+
+The part had to capture the apparatus cap, accept a 15 mm flat force gauge, print in one piece and use less than 40 g of filament. Performance was scored on force, mass, maximum dimension and comfort. The scores for force and mass were capped, so improvement beyond the class average earned nothing.
+
+### Concept selection
+
+A tommy bar, a quad cross, a telescoping tube and a wrench were compared. The tommy bar and the quad cross were rejected because one gauge loads one side only. The telescoping tube was rejected because of its sliding fit and the risk of seizing after printing.
+
+![Hand sketch of the wrench concept with torque direction](./concept-sketch.webp "Concept sketch of the selected wrench, A1.")
+![Printed yellow wrench with the force line marked at 90 degrees to the arm](./printed-load-line.webp "Printed CAD2 wrench. The seat holds the gauge at 90° to the arm.")
+
+### Drawings
+
+| Revision | Principal change | Lever arm |
+|---|---|---|
+| CAD1 | Plain Ø30.50 mm bore, 10 mm solid arm | 130.00 mm |
+| CAD2 | 48 internal ridges, stepped hub, windowed 17 mm arm, Ø15.50 mm gauge seat | 130.20 mm |
+| CAD3 | Shorter hub, tapered window and transverse slot, datums and geometric tolerances | 120.1 mm |
+
+![CAD2 drawing sheet on a dark ground](./drawing-cad2.webp "CAD2, the tested part, with its revision history.")
+![CAD3 drawing sheet with geometric tolerances](./drawing-cad3-gdt.webp "CAD3-2. General tolerance ±0.25 mm, with geometric callouts only where function depends on them.")
+
+## Analysis
+
+### Force and lever arm
+
+Torque was fixed by the apparatus, so force depended on the effective lever arm and the angle of the load:
+
+$$
+F = \frac{T}{r\,\sin\theta}
+$$
+
+A 5 mm deep seat was cut in the arm to capture the gauge. The seat limits misalignment to 5.7° and the force penalty to 0.5%. The effective lever measured 121.3 mm, which is 8.9 mm shorter than the drawing. The load centre most likely sat inboard of the seat centre.
+
+<WrenchTrials />
+
+The combined uncertainty was 0.69%, giving 16.55 ± 0.23 N at a coverage factor of 2. Trial 10 was a marginal outlier under Grubbs' test. No reading was removed.
+
+### Where the material was removed
+
+Material near the arm centreline carries little bending stress. A tapered window and a slot removed it, and the two side walls carried the load. Peak nominal stress in CAD3 was calculated at 2.07 MPa. With a stress concentration factor of 3 at the window corner, the safety factor was 4.0. The 5th percentile from 400,000 Monte Carlo trials was 2.5.
+
+<WrenchCost />
+
+Labour is a fixed charge per build plate, so the full saving came from material. Four parts per plate would lower the CAD3 cost to CAD 32.09.
+
+### Commercial assessment
+
+The redesign was treated as an investment of CAD 765, based on an assumed six hours of engineering and two validation prints. At the worksheet rate it breaks even at 23 parts per year over three years. On a direct cost basis, where the saving is about CAD 0.57 per part, it needs 540 parts per year.
+
+## Conclusions
+
+### Findings
+
+1. The wrench reached 2 N·m at 16.55 N. The hand calculation was within 0.24% of the measurement.
+2. The A1 lever arm was sized on an assumed class-average force of 25 N. The measured average was 14.09 N, which moved the best lever arm from 80 mm to about 142 mm.
+3. The arm is limited by stiffness and tolerance, not by strength.
+4. The printed-material strength governs the safety factor. The ±0.25 mm tolerance has no practical effect on it.
+5. The CAD3 slot leaves a 72.6 mm unsupported roof, which exceeds published bridging limits for FDM.
+6. The 0.045 mm gap between ridges cannot be resolved by a 0.4 mm nozzle.
+
+### Determination
+
+CAD3 is the lower-cost part and is strong enough by calculation. It should not be released until the slot roof and the ridge gap are corrected.
+
+## Recommendations
+
+1. Divide the slot with three 4 mm ribs. The cost is CAD 1.27 and support removal is eliminated.
+2. Add a 1 mm radius at the window corners.
+3. Print a test ring to confirm the ridge gap and the cap fit.
+4. Measure the printer's dimensional bias on the first part and compensate for it.
+5. Weigh and load test CAD3 against the 17.1 to 20.1 g mass estimate and the 16.65 N force prediction.

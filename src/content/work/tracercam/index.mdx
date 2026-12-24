@@ -1,0 +1,115 @@
+---
+title: 'TracerCAM: Cam-Driven Line-Drawing Robot'
+division: engineering-design
+alsoIn: [systems-safety]
+order: 2
+status: complete
+goal: To draw two lines and two gaps on a 914.4 mm course with one motor, no electronics, and the pattern stored on a mechanical cam.
+alsoGoal: To establish why the robot missed its second line, and what has to change before the next run.
+outcome: The robot weighed 136 g, the 6th lightest of 48, and scored 3.5 of 5. The missed second line was traced to creep in the belts that timed the pen.
+cover: ./final-isometric.webp
+coverGround: '#1e1f23'
+coverAlt: Isometric CAD view of the final TracerCAM robot with marker, cam, pulleys and three wheels
+facts:
+  - { label: Date, value: October to December 2026 }
+  - { label: Course, value: 'MECHENG 2C04, McMaster University' }
+  - { label: Team, value: 'Ata Ul Haye Ahmad, Yan Epstein, Arad Kaviani, Noah Flynn (Group 10)' }
+  - { label: Drawing, value: 'P1, front wheel, TPU 95A, drawn by A. U. H. Ahmad' }
+results:
+  - { value: 136 g, label: 'final mass, 7.5% below the estimate' }
+  - { value: 3.5 / 5, label: 'performance score, best run' }
+  - { value: '95×', label: motor torque margin at the axle }
+  - { value: 13.5 mm, label: 'predicted 1σ error at the end of Line 2' }
+methods:
+  - Weighted decision matrix
+  - Motor torque and speed testing
+  - Cam and gear-train design
+  - Position-error budget
+  - Troubleshooting log
+  - Probable cause determination
+  - DFMA costing
+documents:
+  - { title: 'GR1: Concept selection', file: tracercam-gr1-concept-selection.pdf, kind: Report, pages: 15, note: 'Functions, objectives, four concepts and torque estimates.' }
+  - { title: 'GR2: Motor testing', file: tracercam-gr2-motor-testing.pdf, kind: Report, pages: 7, note: 'Measured torque and speed against the motor specification.' }
+  - { title: 'GR3: Prototype testing', file: tracercam-gr3-prototype-testing.pdf, kind: Report, pages: 32, note: 'Failures, final design, cost, test results and probable cause.' }
+---
+import TorqueSpeed from '../../../components/charts/TorqueSpeed.astro';
+import LineError from '../../../components/charts/LineError.astro';
+
+## Executive Summary
+
+Group 10 designed, built and tested a line-drawing robot for a class competition of 48 groups. The robot had to draw a 250 mm line and a 100 mm line, separated by gaps, and leave the paper by the opposite edge. One N20 gearmotor drove the wheels. A cam geared to the axle raised and lowered the marker, so the pattern followed distance travelled and not time.
+
+The robot completed both gaps, drew Line 1 in the outer tolerance zone, missed Line 2 and left by the correct edge. The group determined that Line 2 was missed because the pen timing depended on elastic belts whose errors accumulated with distance.
+
+## Factual Information
+
+### Concept selection
+
+Four concepts were scored against size, performance, creativity, repairability and build effort. The cam-driven car scored 70 and a gear-driven Arduino car scored 69. The cam was selected because it removed the controller, the motor driver and their wiring.
+
+![Hand sketch of the first concept](./concept-sketch.webp "Initial concept, GR1.")
+![Printed prototype with marker and battery](./prototype-marker-side.webp "Final prototype with marker and 9 V pack.")
+
+### Motor test
+
+Suspended masses were applied to the motor through a 25 mm spool. Speed fell in a near-linear relationship with torque. The motor stalled at 0.118 N·m, above the 0.098 N·m specification.
+
+<TorqueSpeed />
+
+The axle needed 0.0011 N·m to move the robot. The motor supplied about 95 times that torque. The calculated wheel-slip limit was 0.0052 N·m, so traction and not motor power was the governing limit at this stage.
+
+### Failures during the build
+
+| Problem | Cause | Corrective action |
+|---|---|---|
+| Cam pattern would repeat almost three times on the course | Wheel-to-cam reduction of about 3 where 8.13 was required | Reduction of 2.71 added; two retrofits were built |
+| Belt could not turn the wheels | Gear-mesh friction exceeded the capacity of one O-ring | Two belts added in parallel |
+| Rear axle fractured | Rotating bending across printed layer lines | Axle printed horizontally at 50% infill |
+| Belt ratio drifted | Stacked belts climbed the groove walls | Wider, straight-walled grooves |
+| Mass rose to 168.3 g | Fourth bearing, second axle, gear pair and battery table | Final layout reduced to 136 g |
+
+![Belts on the orange and teal printed axles](./mod2-belts.webp "Modification 2. Stacked belts raised the radial load on the rear axle.")
+![Modification 2 on a scale reading 168.3 g](./modification-2-scale.webp "Modification 2 at 168.3 g, the heaviest build.")
+![CAD view of the belt-timed retrofit](./retrofit-belts.webp "Modification 3, the belt-timed layout that was tested.")
+
+## Analysis
+
+### Why the error grew with distance
+
+One cam revolution had to cover the full 914.4 mm course:
+
+$$
+L_c = 2\pi\, r_w\, i_t = 2\pi \times 18.19 \times 8.00 = 914.4\ \text{mm}
+$$
+
+One degree of cam rotation therefore moved the pen by 2.54 mm. An error budget combined belt creep, cam indexing, wheel radius, start position and slip.
+
+<LineError />
+
+A constant offset would have degraded every feature equally. The scores fell along the course instead, which is consistent with belt creep. The width of the tolerance zones was not published, so the model explains the order of the scores but cannot predict the exact score.
+
+### Cost
+
+The full unit cost was CAD 179.57. The estimated non-recurring development cost was CAD 255.93, which exceeded the cost of the robot. Most of it followed from finding the reduction error after parts had been printed.
+
+## Conclusions
+
+### Findings
+
+1. The final prototype weighed 136 g, 7.5% below the GR1 estimate, and measured 151.6 mm.
+2. The first cam had a cycle of about 337 mm, so its pattern would have repeated. The error was found on November 5 and was corrected late.
+3. The motor ran at about 0.2% of its measured stall torque. The belts limited the drivetrain.
+4. The mass score was capped below 215 g. The mass removed below that value earned no points.
+5. No full-length dry run was recorded before the design was frozen.
+
+### Probable Cause
+
+The group determined that the probable cause of the missed line was the dependence of the pen program on elastic belt stages, whose creep and indexing errors accumulated with distance. Contributing were (1) an unresolved ambiguity in the rules on repeated marking, (2) the absence of a full-course dry run, (3) a concept matrix decided by one point, and (4) the lack of schedule margin.
+
+## Recommendations
+
+1. Replace the timing belts with a printed gear train at 5.25:1 and shorten the cam cycle to 600 mm. The predicted error at the end of Line 2 falls from 13.5 mm to 6.3 mm.
+2. Resolve scoring ambiguities in writing before a concept is frozen.
+3. Check every iteration with a full-length pencil run before parts are printed.
+4. Record voltage, time and line positions over at least five runs.

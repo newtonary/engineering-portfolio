@@ -1,0 +1,16 @@
+---
+import F from './ChartFrame.astro';
+const d = [16.71, 16.54, 16.49, 16.46, 16.49, 16.51, 16.43, 16.55, 16.47, 16.85];
+const W = 860, H = 300, L = 54, R = 150, T = 16, B = 40, lo = 16.3, hi = 17;
+const x = (i: number) => L + 30 + ((W - L - R - 60) * i) / 9, y = (v: number) => T + (H - T - B) * (1 - (v - lo) / (hi - lo));
+---
+<F title="Peak force to reach 2 N·m, ten consecutive trials (N)" note="Axis starts at 16.3 N. The shaded band is the mean ± one standard deviation, 16.55 ± 0.13 N."
+  columns={['Trial', 'Peak force (N)']} rows={d.map((v, i) => [i + 1, v.toFixed(2)])}>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Ten force readings between 16.43 and 16.85 newtons, against a prediction of 16.51 newtons.">
+    {[16.4, 16.6, 16.8, 17].map((v) => <g><line class="grid" x1={L} x2={W - R} y1={y(v)} y2={y(v)} /><text x={L - 10} y={y(v) + 4} text-anchor="end">{v.toFixed(1)}</text></g>)}
+    <rect x={L} width={W - R - L} y={y(16.681)} height={y(16.419) - y(16.681)} fill="var(--silver-3)" opacity=".18" />
+    <line x1={L} x2={W - R} y1={y(16.51)} y2={y(16.51)} stroke="var(--silver-1)" stroke-width="1.5" stroke-dasharray="6 5" /><text class="value" x={W - R + 10} y={y(16.51) + 4}>16.51 predicted</text>
+    {d.map((v, i) => <g><circle data-tip={`Trial ${i + 1}: ${v.toFixed(2)} N`} cx={x(i)} cy={y(v)} r="6" fill="var(--mark)" class="ring" /><text x={x(i)} y={H - 14} text-anchor="middle">{i === 0 ? 'Trial 1' : i + 1}</text></g>)}
+    <text class="value" x={x(9)} y={y(16.85) - 13} text-anchor="middle">16.85</text>
+  </svg>
+</F>

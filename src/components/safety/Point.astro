@@ -1,0 +1,17 @@
+---
+// One large finding: number, statement, then the graphic and text placed inside it.
+interface Props { n: number; title: string; record: string; adds: string }
+const { n, title, record, adds } = Astro.props;
+---
+<section class="point">
+  <h3><span>{n}</span>{title}</h3>
+  <slot />
+  <dl><div><dt>In the NTSB report</dt><dd>{record}</dd></div><div><dt>What this study adds</dt><dd>{adds}</dd></div></dl>
+</section>
+<style>
+  .point { margin-top: clamp(36px, 4vw, 56px); } .point + :global(.point) { border-top: 1px solid var(--line); padding-top: clamp(32px, 4vw, 52px); }
+  h3 { font-size: clamp(2.5rem, 5.6vw, 4.6rem); line-height: 0.96; max-width: 17ch; } h3 span { color: var(--red-text); margin-inline-end: 0.28em; }
+  .point > :global(p) { margin-top: 1.2em; max-width: 68ch; }
+  dl { margin: 28px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px 40px; } dt { font-weight: 600; } dd { margin: 6px 0 0; color: var(--ink-2); }
+  @media (max-width: 700px) { dl { grid-template-columns: 1fr; } }
+</style>

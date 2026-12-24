@@ -1,0 +1,13 @@
+---
+import F from './ChartFrame.astro';
+import { cashFlow } from '../../data/solar-model';
+const costs = [1.4, 1.6, 1.8, 2.0, 2.2, 2.4], esc = [6, 5, 4, 3, 2, 1];
+const grid = esc.map((e) => costs.map((c) => cashFlow(c, e / 100)));
+const t = (n: number) => Math.max(0, Math.min(1, (n - 80000) / 440000));
+---
+<F title="Nominal payback in years, by installed cost and electricity escalation" note="Cell shade follows 25-year NPV, from CAD 80k (dark) to CAD 521k (bright). NPV is positive in every cell. The outlined cell is the base case.">
+  <table class="heat">
+    <thead><tr><th>Escalation</th>{costs.map((c) => <th>${c.toFixed(2)}/W</th>)}</tr></thead>
+    <tbody>{grid.map((r, i) => <tr><th>{esc[i]}% per year</th>{r.map((g, j) => <td data-tip={`$${costs[j].toFixed(2)}/W at ${esc[i]}%: NPV $${Math.round(g.npv / 1000)}k`} class:list={{ base: esc[i] === 3 && costs[j] === 1.8 }} style={`background:color-mix(in oklab, var(--mark) ${Math.round(12 + t(g.npv) * 68)}%, var(--ground))`}>{g.payback.toFixed(1)}</td>)}</tr>)}</tbody>
+  </table>
+</F>

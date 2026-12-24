@@ -1,0 +1,20 @@
+---
+import F from './ChartFrame.astro';
+import { monthly as m } from '../../data/solar-model';
+const W = 860, H = 320, L = 44, B = 30, T = 12, max = 60, step = (W - L) / 12, bw = 24;
+const y = (v: number) => T + (H - T - B) * (1 - v / max);
+---
+<F title="Monthly facility demand against estimated PV generation, 125 kW DC (MWh)" legend={[{ label: 'Facility demand', color: 'var(--silver-3)' }, { label: 'PV generation', color: 'var(--mark)' }]}
+  columns={['Month', 'Demand (MWh)', 'PV (MWh)', 'Offset']} rows={m.months.map((n, i) => [n, m.demand[i].toFixed(1), m.pv[i].toFixed(1), `${Math.round((m.pv[i] / m.demand[i]) * 100)}%`])}>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Demand peaks in December at 55.9 MWh. PV generation peaks in July at 19.5 MWh and stays below demand in every month.">
+    {[0, 20, 40, 60].map((v) => <g><line class="grid" x1={L} x2={W} y1={y(v)} y2={y(v)} /><text x={L - 10} y={y(v) + 4} text-anchor="end">{v}</text></g>)}
+    {m.months.map((n, i) => { const x = L + step * i + step / 2; return (
+      <g>
+        <rect data-tip={`${n}: demand ${m.demand[i].toFixed(1)} MWh`} x={x - bw - 1} width={bw} y={y(m.demand[i])} height={y(0) - y(m.demand[i])} rx="2" fill="var(--silver-3)" />
+        <rect data-tip={`${n}: PV ${m.pv[i].toFixed(1)} MWh`} x={x + 1} width={bw} y={y(m.pv[i])} height={y(0) - y(m.pv[i])} rx="2" fill="var(--mark)" />
+        <text x={x} y={H - 8} text-anchor="middle">{n}</text>
+        {(i === 6 || i === 11) && <text class="value" x={x + 1 + bw / 2} y={y(m.pv[i]) - 7} text-anchor="middle">{m.pv[i]}</text>}
+        {i === 11 && <text class="value" x={x - bw / 2 - 1} y={y(m.demand[i]) - 7} text-anchor="middle">{m.demand[i]}</text>}
+      </g>); })}
+  </svg>
+</F>

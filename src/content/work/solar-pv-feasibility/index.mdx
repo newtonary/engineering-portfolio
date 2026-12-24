@@ -1,0 +1,111 @@
+---
+title: Solar PV Feasibility Study, 125 kW DC
+division: electromechanical-systems
+order: 3
+status: preliminary
+goal: To determine whether an existing institutional building could support a grid-connected solar system, at what size, and whether the capital would be recovered.
+outcome: A 125 kW DC system was recommended for detailed engineering. It would offset about 28% of annual demand with a 7.6 year nominal payback.
+cover: ./array-render.webp
+coverAlt: Render of rows of solar modules on a roof at night
+coverCredit: Illustrative render. It does not show the facility.
+facts:
+  - { label: Date, value: Summer 2026 }
+  - { label: Setting, value: 'Full-time technical role, institutional facility, Ontario' }
+  - { label: Role, value: 'Load analysis, sizing, cost model and regulatory screen' }
+  - { label: Limits, value: 'Feasibility level. Not stamped and not for construction.' }
+results:
+  - { value: 125 kW, label: recommended DC capacity }
+  - { value: 28%, label: of annual demand offset }
+  - { value: 7.6 yr, label: nominal payback }
+  - { value: '$255,514', label: 25-year NPV at 5% }
+methods:
+  - Interval load analysis
+  - PV yield and loss modelling
+  - CAPEX and OPEX modelling
+  - Net present value and payback
+  - Sensitivity analysis
+  - Code and permitting screen
+---
+import EnergyBalance from '../../../components/charts/EnergyBalance.astro';
+import CapacityLimits from '../../../components/charts/CapacityLimits.astro';
+import LossWaterfall from '../../../components/charts/LossWaterfall.astro';
+import CashFlow from '../../../components/charts/CashFlow.astro';
+import Sensitivity from '../../../components/charts/Sensitivity.astro';
+import SitePlan from '../../../components/charts/SitePlan.astro';
+
+## Executive Summary
+
+During a full-time summer role in 2026, a preliminary technical and economic assessment was conducted for a rooftop and hillside solar PV system at an institutional facility in Ontario. The facility used 532 MWh per year with a metered peak of 100.2 kW.
+
+The assessment determined that a 125 kW DC system was feasible at the preliminary level. Estimated generation was 150 MWh per year. The base case returned a net present value of CAD 255,514 over 25 years. The facility name and address are withheld.
+
+## Factual Information
+
+### Site
+
+The roof measured about 1,008 m² and faced south. An adjacent open area of about 1,070 m² was available. Estimated capacity was 90 kW DC on the roof and 45 kW DC on the hillside.
+
+<SitePlan />
+
+### Demand and generation
+
+Demand peaked in winter and generation peaked in summer. Estimated generation stayed below demand in every month.
+
+<EnergyBalance />
+
+## Analysis
+
+### System size
+
+Site area limited the system size. Demand did not. A size of 125 kW DC was selected because it left 10 kW DC below the site ceiling for shading and setback losses that detailed design has yet to resolve.
+
+<CapacityLimits />
+
+### Expected output
+
+The loss model gave a performance ratio of 0.83 and a yield of 1,186 kWh per kW DC per year. The typical range for this climate is 1,150 to 1,250.
+
+<LossWaterfall />
+
+### Lifecycle cost
+
+Installed cost was taken as CAD 1.80 per watt, or CAD 225,000. Electricity was valued at CAD 0.20 per kWh. Operation and maintenance was assumed at CAD 3,000 per year, rising 2.5% annually, with panel degradation of 0.4% per year.
+
+<CashFlow />
+
+<Sensitivity />
+
+### Regulatory screen
+
+| Area | Preliminary finding | Verification required |
+|---|---|---|
+| Electrical | Feasible in concept; service and bus capacity unverified | Site survey, single-line diagram |
+| Structural | Subject to roof and foundation capacity under snow and wind | Inspection and stamped design |
+| Utility | Feeder and transformer capacity unconfirmed | Distributed energy application |
+| Zoning | Use, setbacks and height need site-specific review | Current zoning provisions |
+| Fire | Manageable through layout, labelling and disconnects | Fire-access review |
+| Building | Permit pathway to be confirmed | Municipal pre-consultation |
+| Permitting | Approval path identified across three authorities | Permit register and schedule |
+
+The screen referenced the Ontario Electrical Safety Code and CSA C22.1, the Ontario Building Code, the Ontario Fire Code, the OEB Distribution System Code and IEEE 1547.
+
+## Conclusions
+
+### Findings
+
+1. A 125 kW DC system would offset about 28% of annual demand.
+2. Nominal payback was 7.6 years and discounted payback was 9.7 years.
+3. Net present value remained positive across installed costs of CAD 1.40 to 2.40 per watt and escalation of 1% to 6% per year.
+4. Generation stayed below demand on a monthly basis. An hourly comparison is still required to confirm that no power would be exported at midday in summer.
+5. Switchboard, breaker, transformer, roof and geotechnical capacity were not verified.
+
+### Determination
+
+The site can support a commercial-scale PV system at the preliminary level. The outcome does not depend on one favourable assumption.
+
+## Recommendations
+
+1. Carry the 125 kW DC configuration into detailed engineering.
+2. Complete the electrical survey, the structural verification and the utility consultation before capital is committed.
+3. Compare hourly generation with interval demand to confirm self-consumption.
+4. Obtain review by licensed professional engineers, the utility and the Electrical Safety Authority before construction.

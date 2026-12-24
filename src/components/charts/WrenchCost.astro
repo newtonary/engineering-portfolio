@@ -1,0 +1,8 @@
+---
+import F from './ChartFrame.astro';
+const rows: [string, number, number, string][] = [['CAD2, tested part', 38.26, 28.11, '66.37'], ['CAD3, cost-reduced', 24.61, 28.11, '52.72']];
+---
+<F title="Cost per part on the DFMA worksheet (CAD)" legend={[{ label: 'Material', color: 'var(--mark)' }, { label: 'Labour', color: 'var(--silver-3)' }]}
+  columns={['Part', 'Material', 'Labour', 'Total']} rows={rows.map(([a, m, l, t]) => [a, m.toFixed(2), l.toFixed(2), t])}>
+  <div class="hbars stacked">{rows.map(([a, m, l, t]) => <div><span>{a}</span><p><b class="hot" data-tip={`Material ${m.toFixed(2)}`} style={`--w:${(m / 72) * 100}%`}></b><b data-tip={`Labour ${l.toFixed(2)}`} style={`--w:${(l / 72) * 100}%`}></b></p><em>{t}</em></div>)}</div>
+</F>
