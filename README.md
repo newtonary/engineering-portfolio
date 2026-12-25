@@ -2,17 +2,11 @@
 
 A static website. GitHub hosts it for free and rebuilds it each time you save a change.
 
-## Publish it the first time
+## Where it lives
 
-You need a free GitHub account and [GitHub Desktop](https://desktop.github.com).
+The site is published at https://newtonary.github.io/engineering-portfolio/. The repository name sets that address, and the resume prints it, so keep the name.
 
-1. Unzip the download. You need the folder named `newtonary.github.io` that has `package.json` directly inside it.
-2. In GitHub Desktop, choose **File > Add local repository**, pick that folder, click **create a repository**, then **Create repository**. Keep the name `newtonary.github.io`.
-3. Click **Publish repository**. Clear **Keep this code private**, because free GitHub Pages needs a public repository.
-4. On github.com, open the repository, then **Settings > Pages**. Set **Source** to **GitHub Actions**.
-5. Open the **Actions** tab, choose **Publish site**, then **Run workflow**. A first run that failed before step 4 can be ignored.
-
-The site appears at `https://newtonary.github.io`. The repository name sets the address, so keep it.
+Every change to the `main` branch republishes the site within a few minutes. The **Actions** tab shows progress under **Publish site**.
 
 ## Update it later
 
