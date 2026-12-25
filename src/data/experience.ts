@@ -1,8 +1,8 @@
 export const roles = [
   {
-    title: 'Technical role, full time',
-    organization: 'Institutional facility, Ontario',
-    period: 'Summer 2026',
+    title: 'Electrical & Network Systems Technician',
+    organization: 'AMJ Community Canada',
+    period: 'May to August 2026',
     planned: false,
     summary:
       'Assigned to determine whether a grid-connected solar PV system was technically and economically feasible on an existing property.',
@@ -16,10 +16,15 @@ export const roles = [
   {
     title: 'Formula Electric',
     organization: 'McMaster University',
-    period: 'To be added',
-    planned: true,
-    summary: 'Team role, subsystem and individual contributions will be entered here.',
-    points: [] as string[],
+    period: '2026 to present',
+    planned: false,
+    summary: 'Powertrain member, research and development. The analysis is still in progress.',
+    points: [
+      'Found that cooling fell short above 55 °C and that the car overheated quickly at speed on the third lap.',
+      'Identified run time as a second heat source in the endurance event.',
+      'Compared battery cells and identified the JP50 as the strongest candidate.',
+      'Comparing 420 V and 600 V systems for a future car.',
+    ],
     work: 'formula-electric',
   },
 ];

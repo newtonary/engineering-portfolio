@@ -8,7 +8,7 @@ goal: To document individual contributions to the car, kept separate from the wo
 
 ## Scope
 
-This page is in preparation. The subsystem, the role and the results will be entered once they can be supported by drawings, calculations or test records.
+This page is in preparation. The work covers powertrain thermal limits, battery cell selection and a comparison of 420 V and 600 V systems. The analysis is still in progress. Results will be entered once they can be supported by calculations or test records.
 
 ## Planned structure
 
