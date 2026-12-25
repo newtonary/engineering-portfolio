@@ -20,9 +20,10 @@ export const roles = [
     planned: false,
     summary: 'Powertrain member, research and development. The analysis is still in progress.',
     points: [
-      'Found that cooling fell short above 55 °C and that the car overheated quickly at speed on the third lap.',
-      'Identified run time as a second heat source in the endurance event.',
-      'Compared battery cells and identified the JP50 as the strongest candidate.',
+      'Refined a MATLAB lap simulation with thermal modelling through repeated iterations with teammates.',
+      'Found in simulation that cooling falls short above 55 °C, with rapid overheating at speed by the third lap.',
+      'Identified endurance run time as a second heat source in the simulation.',
+      'Ranked the Ampace JP50 above five rival battery cells: the Molicel P50B and P45B, Samsung 50S, EVE 50PL and Ampace JP40.',
       'Comparing 420 V and 600 V systems for a future car.',
     ],
     work: 'formula-electric',
