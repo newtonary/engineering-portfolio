@@ -11,6 +11,120 @@ outcome: The retraction loop satisfies Grashof’s rule and cannot lock itself. 
 cover: ./cover.webp
 coverAlt: Computer model of a twin-wheel main landing gear in titanium and graphite with violet light
 coverCredit: Study model inspired by the Q400 main gear. Drawn for this page, not manufacturer data.
+assumptions:
+  basis: 'Every number on this page rests on these 13 statements. The sources in brackets are in the reference list. Where no source exists, the value is my own and is marked as assumed.'
+  method: 'Each statement was tested by at least two routes that do not share a method. All checks were made for this study in December 2026. Two of them changed a conclusion.'
+  items:
+    - name: Plane motion and rigid links
+      claim: The gear moves in one plane, with rigid links and pins that have no play.
+      source: 'Side-view model. Motion described in TSB A14W0177 [4]'
+      checks:
+        - { by: Elastic stretch, found: 'At their highest loads the drag strut stretches 2.0 mm and the brace shortens 0.7 mm. The pivot positions are uncertain by 50 mm, so stretch can be ignored.' }
+        - { by: One tyre carrying the leg, found: 'If one tyre fails, the parked load sits 248 mm off centre and bends the leg sideways with 33 kN·m. That is 38% of the braking moment, and a plane model cannot see it.' }
+      verdict: limited
+      ruling: Good for retraction and for even loads on both tyres. Not valid for side load, turning or a failed tyre.
+    - name: Pivot positions
+      claim: Pivots read from a photograph are good to 50 mm.
+      source: 'Side-on photograph of LN-WDL, with the tyre as the ruler'
+      checks:
+        - { by: Lengths published elsewhere, found: 'The same scale gives 2.03 m to the bottom of the nacelle, against 2.07 to 2.16 m, and a 13.6 m wheelbase, against 13.94 m [2]. Both are short by 2 to 6%.' }
+        - { by: Second photograph, found: 'The drag strut leans 37.4° in a photograph of another Q400, 37.1° in the first and 38.9° in the model.' }
+        - { by: Error carried through, found: 'Random 50 mm errors put the braking load between 321 and 377 kN in the drag strut and between 161 and 294 kN in the brace. Grashof’s result holds in 98.7% of trials.' }
+      verdict: limited
+      ruling: The type of linkage is secure and the drag strut load is good to about 8%. The brace load is the least certain number on the page.
+    - name: Knee offset
+      claim: The locked brace knee sits 6 mm past straight.
+      source: 'Assumed. No published value found'
+      checks:
+        - { by: Other offsets, found: 'At 3, 6 and 12 mm the knee push is 2.4, 4.9 and 9.8 kN. It grows in proportion and never changes direction.' }
+        - { by: Test hardware, found: 'The TSB measured a stop gap of 1.0 mm where the lock indication changed from safe to unsafe [4]. The real margin is small, but this is not the offset itself.' }
+      verdict: open
+      ruling: Conclusions about the lock use the direction of the push. Its size should not be quoted without a drawing.
+    - name: Even landing with lift equal to weight
+      claim: Both main gears touch together, each stops half the landing weight, and lift equals weight.
+      source: '14 CFR 25.473 [6]'
+      checks:
+        - { by: Certification rule, found: 'The rule allows lift up to the airplane weight in this case.' }
+        - { by: Static load, found: 'Half of the landing weight is 138 kN. The planning manual gives 134 kN on one main gear at taxi weight [2], within 3%.' }
+        - { by: Lift removed, found: 'Repeating the drop with half the lift gives a 310 kN peak instead of 194 kN.' }
+      verdict: limited
+      ruling: Right for the certification case. A landing with lift dumped early, or on one gear, is much harder on the strut.
+    - name: Gas law
+      claim: The gas follows a polytropic law with exponent 1.1.
+      source: 'Chai and Mason, for gas and oil that mix [8]'
+      checks:
+        - { by: Slow limit, found: 'An exponent of 1.0 gives a 194 kN peak.' }
+        - { by: Separated gas, found: 'An exponent of 1.35, for gas kept apart from the oil [8], gives 197 kN and 20 mm less stroke.' }
+      verdict: holds
+      ruling: The choice moves the peak load by about 1%, because the peak comes early, when the gas is barely compressed.
+    - name: Orifice damping
+      claim: The oil does not compress, and damping grows with speed squared through one constant orifice.
+      source: 'Form from Milwitzky and Cook [9]. The constant is assumed'
+      checks:
+        - { by: Energy balance, found: 'Oil 34 kJ, gas 24 kJ and tyres 7 kJ add up to the 65 kJ that went in. The integration is sound.' }
+        - { by: Damping changed by half, found: 'The peak rises from 194 kN to 236 kN with less damping and to 226 kN with more.' }
+        - { by: Work and energy, found: 'Handbook efficiencies of 0.80 for the strut and 0.47 for the tyre give a load factor of 1.50, against 1.43.' }
+      verdict: limited
+      ruling: The baseline is close to the best a constant orifice can do. Read 194 kN as a lower estimate and 194 to 236 kN as the range.
+    - name: Bearing friction
+      claim: The piston slides in its bearings without friction.
+      source: 'Simplification. NACA TN 3217 puts the friction coefficient between 0.02 and 0.15 [13]'
+      checks:
+        - { by: Landing with 25% drag, found: 'With bearings 0.5 m apart, friction adds 2 to 16 kN, or 1 to 8% of the peak.' }
+        - { by: Wheel spin-up, found: 'The larger drag load adds 6 to 46 kN, up to a quarter of the strut load at that moment.' }
+      verdict: limited
+      ruling: Acceptable for the peak in a landing. During spin-up a real strut can stick and then slip, which this model does not show.
+    - name: Tyre stiffness
+      claim: The tyres are linear springs without damping.
+      source: 'Line through the rated load in the Goodyear data book [3]'
+      checks:
+        - { by: Flat-tyre radius, found: 'The same line predicts 39,700 lb at the flat-tyre radius. Goodyear lists 44,550 lb.' }
+        - { by: Contact area, found: 'Tyre shape gives 690 cm² [12]. Load divided by pressure also gives 690 cm².' }
+        - { by: Stiffness changed by 15%, found: 'The peak strut load moves by 3%.' }
+      verdict: holds
+      ruling: Good at the loads used here. It is 11% too soft at the point where the tyre bottoms.
+    - name: Axle mass and rigid airframe
+      claim: 260 kg moves with the axle, and the airframe above the gear does not flex.
+      source: Assumed
+      checks:
+        - { by: Mass changed, found: 'With 160 or 360 kg the peak is 193 or 196 kN.' }
+        - { by: Method without an axle mass, found: 'The work-energy estimate ignores the axle mass and lands within 5% of the simulation.' }
+      verdict: limited
+      ruling: The mass does not matter to the peak. Wing bending was not modelled, and no check here covers it.
+    - name: Static equilibrium
+      claim: Members are in equilibrium at the peak load, as if it were applied slowly.
+      source: 'Method used for all load cases'
+      checks:
+        - { by: Virtual work, found: 'Computed from the motion alone, the brace load is 224 kN in braking, the same as from moments. The statics are right.' }
+        - { by: One-mode dynamic model, found: 'Spin-up lasts 38 to 56 ms. The TSB found a gear mode near 20 Hz [4], a 49 ms period. If that mode moves fore and aft, the spin-up load is multiplied by 0.90 to 1.21.' }
+        - { by: Rebound of the same model, found: 'When spin-up ends, the gear springs forward with up to 80% of the vertical load without damping and 68% with 5% damping. The brace goes into tension above 67%.' }
+      verdict: revised
+      ruling: The first draft said load always keeps the lock shut. After spin-up the rebound can cancel that, and the lock springs then have to hold the knee.
+    - name: Friction during spin-up
+      claim: Tyre friction is 0.8 until the wheels reach runway speed, with 11 kg·m² of inertia on each axle.
+      source: 'Coefficient from 14 CFR 25.473 [6]. Inertia assumed'
+      checks:
+        - { by: Upper limit in the rule, found: 'The rule does not require a coefficient above 0.8. Wet runways give less.' }
+        - { by: Inertia changed, found: 'With 8 or 14 kg·m² the drag strut carries 351 or 409 kN.' }
+        - { by: Hard braking, found: 'The planning manual’s braking load [2] gives 347 kN, less than any of the spin-up results.' }
+      verdict: revised
+      ruling: The first draft had braking as the governing case. Spin-up governs the drag strut across the whole inertia range.
+    - name: Tubes and material
+      claim: Members are straight elastic tubes of 300M steel in sizes I chose.
+      source: 'Assumed sizes. Typical handbook strength'
+      checks:
+        - { by: Thick-wall theory, found: 'Lamé gives 95 MPa of hoop stress in the cylinder. The thin-wall formula gives 87 MPa and is outside its range here.' }
+        - { by: Buckling, found: 'The drag strut is slender, so Euler applies: 742 kN against a full rebound of 241 kN. The brace is stocky, so Johnson applies: 1,403 MPa against 124 MPa.' }
+      verdict: limited
+      ruling: The tubes are strong enough in these cases. Joints, corrosion and fatigue are not covered, and those are where real gears failed.
+    - name: Burst tyre as an unbalanced mass
+      claim: A burst tyre acts as one unbalanced mass turning at steady speed.
+      source: '6.5 lb at 12 inches, TSB test [4]'
+      checks:
+        - { by: Test speeds, found: 'The force is 14.5 kN at 1,215 rpm and 18.0 kN at 1,350 rpm. The severe vibration came at the lower speed, so resonance matters more than the size of the force.' }
+        - { by: Speed in the accident, found: '1,215 rpm is 106 kt. The recorder shows 105 kt of airspeed at the collapse, but propeller marks suggest about 120 kt over the ground [4].' }
+      verdict: limited
+      ruling: Fit for the size of the force. It cannot predict the vibration, and the wheel speed at the collapse is not settled.
 facts:
   - { label: Date, value: December 2026 }
   - { label: Subject, value: 'Q400 (DHC-8-400) main landing gear, one side' }
@@ -37,62 +151,17 @@ import LoadCases from '../../../components/gear/LoadCases.astro';
 import Checks from '../../../components/gear/Checks.astro';
 import Stress from '../../../components/gear/Stress.astro';
 
-## Assumptions
+## Cross-Checks of the Main Results
 
-Every number on this page rests on the statements below. They come first because a reader should know what to doubt before reading a result.
-
-| | Assumption | Where it could fail |
-|---|---|---|
-| **Geometry** | | |
-| 1 | The gear moves in one plane, with rigid links and pins that have no play or friction. | Side load and worn bushings |
-| 2 | Pivots read from a photograph are good to 50 mm. | Perspective, hidden pins |
-| 3 | The locked brace knee sits 6 mm past straight. | Not published for this gear |
-| **Landing** | | |
-| 4 | Both main gears touch together, each stops half the landing weight, and lift equals weight. | Bank, bounce, lift dumped early |
-| 5 | The gas follows a polytropic law with exponent 1.1. | Gas and oil that stay separate, near 1.35 |
-| 6 | The oil is incompressible and its flow is turbulent, so damping grows with speed squared at one constant orifice. | Metering pins, foaming, cold oil |
-| 7 | The strut bearings slide without friction. | Drag load that bends the piston |
-| 8 | The tyres are linear springs without damping. | Deflection near the rim |
-| 9 | 260 kg moves with the axle. The airframe above is rigid. | Wing bending |
-| **Loads** | | |
-| 10 | Members are in static equilibrium at the peak load. | Vibration of the gear itself |
-| 11 | Tyre friction is 0.8 until the wheels reach runway speed, with 11 kg·m² of inertia per axle. | Wet runway, different brakes |
-| **Strength and failure** | | |
-| 12 | Tubes are straight, elastic and made of 300M steel in sizes I chose. | Joints, holes, corrosion, fatigue |
-| 13 | A burst tyre acts as one unbalanced mass at steady speed. | Loose tread striking the gear |
-
-## Do the Assumptions Hold?
-
-I checked each main result by at least one route that does not share the first route’s method. Where the routes disagree, the conclusion changes and I say so.
+The assumptions are tested one by one above. This table tests the results that come out of them.
 
 <Checks />
-
-### The photograph
-
-The tyre is my ruler, so I tested it on lengths it did not set. The bottom of the nacelle comes out at 2.03 m, against 2.07 to 2.16 m in the planning manual. The wheelbase comes out at 13.6 m, against 13.94 m. Both are short by 2 to 6%, which fits a camera that is not exactly side-on. In a second photograph of another airplane, the drag strut leans 37.4° from vertical, against 37.1° in the first and 38.9° in the model.
-
-### The strut model
-
-I changed one input at a time at 10 ft/s. The baseline peak is 194 kN.
-
-| Input changed | Peak strut load | Effect |
-|---|---|---|
-| Gas exponent 1.0 or 1.35 | 194 or 197 kN | Up to 1% |
-| Axle mass 160 or 360 kg | 193 or 196 kN | 1% |
-| Tyre stiffness down or up 15% | 188 or 200 kN | 3% |
-| Damping down or up 50% | 236 or 226 kN | Up to 22% |
-
-The gas law hardly matters. The orifice does. Both changes to the damping raise the load, so the baseline is close to the best a constant orifice can do. **194 kN is a lower estimate, and 194 to 236 kN is a fair range.**
 
 ### Two results that changed
 
 **Braking is not the worst case.** I first took hard braking as the largest drag load, because the planning manual gives it. A tyre that touches down without turning also sees full friction until it spins up. With 11 kg·m² that takes 48 ms, and the drag strut reaches 387 kN against 347 kN. Between 8 and 14 kg·m² the range is 351 to 409 kN, so spin-up governs across the range. The 25% drag case in the rule gives only 196 kN and is not a substitute for it.
 
-**The brace is not always in compression.** In the ordinary cases the load presses the lock shut. The sign reverses if a forward load passes 67% of the vertical load. After spin-up the gear springs forward. If it returned all of the spin-up load, the brace would carry 20 kN of tension, which pulls the knee toward straight. Damping makes the real rebound smaller, but the margin is thin and the springs have to cover it.
-
-### What I could not check
-
-The knee offset, the stiffness of the lock springs and the vibration modes of the gear have no second source. Conclusions about the lock therefore rest on direction, not on size. The direction depends only on which side of straight the knee sits.
+**The brace is not always in compression.** In the ordinary cases the load presses the lock shut. The sign reverses if a forward load passes 67% of the vertical load. After spin-up the gear springs forward. A one-mode model with 5% damping returns 68% of the vertical load, which leaves the brace with almost no force. Without damping it carries 20 kN of tension, which pulls the knee toward straight. For that moment the springs have to hold the lock.
 
 ## Take It Apart
 
@@ -114,7 +183,7 @@ It has four jobs. It absorbs the vertical speed at touchdown, passes braking int
 | Rated load of a 16-ply tyre in this size | 73 kN (16,500 lb) at 145 psi | [3] |
 | Hydraulic pressure on the actuator | 3,000 psi | [4], [5] |
 
-Pivot positions are not published. I measured them from a photograph, as described under the assumptions.
+Pivot positions are not published. I measured them from a photograph, as described in assumption A2.
 
 ### Why two wheels
 
@@ -287,5 +356,6 @@ Artificial intelligence tools were used for literature search, computation, mode
 10. [2007 Bombardier Dash 8 landing gear accidents](https://en.wikipedia.org/wiki/2007_Bombardier_Dash_8_landing_gear_accidents), Wikipedia, summary of the Danish findings.
 11. UK Air Accidents Investigation Branch, [Bulletin 5/2011, G-FLBE](https://assets.publishing.service.gov.uk/media/5422f03940f0b6134200029f/Bombardier_Dash_8_Q400__G-FLBE_05-11.pdf).
 12. R. F. Smiley and W. B. Horne, [Mechanical Properties of Pneumatic Tires with Special Reference to Modern Aircraft Tires](https://scispace.com/pdf/mechanical-properties-of-pneumatic-tires-with-special-1c6u0vs6oa.pdf), NACA Technical Note 4110.
+13. W. Flügge and C. W. Coale, [The Influence of Wheel Spin-Up on Landing-Gear Impact](https://ntrs.nasa.gov/api/citations/19930084093/downloads/19930084093.pdf), NACA Technical Note 3217, 1954.
 
 Photograph used for scaling: [LN-WDL, Widerøe](https://commons.wikimedia.org/wiki/File:Wideroe,_LN-WDL,_Bombardier_Dash_8_Q400_(42435285354).jpg), Wikimedia Commons.
