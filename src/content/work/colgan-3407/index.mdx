@@ -6,12 +6,140 @@ status: complete
 goal: To find out how the airplane’s protections were connected, and why so many of them failed together.
 summary: 'An independent systems-safety study of the 2009 stall on approach to Buffalo. It reconstructs the flight performance and identifies which protections depended on the same airplane settings.'
 discipline: 'Flight performance and systems safety'
-outcome: An independent 62-page engineering study. Ten barriers rested on three shared conditions, and the settings behind the warning had disagreed for up to 22 min 47 s.
+outcome: An independent 71-page engineering study. Ten barriers rested on three shared conditions, and the settings behind the warning had disagreed for up to 22 min 47 s.
 # Dark blue, black and red, as on the cover of the report.
 theme: { ground: '#0b111d', mark: '#dc3340', text: '#f2707a', button: '#b81b28' }
 cover: ./flight-deck.webp
 coverAlt: Flight deck of a DHC-8-400 with two control columns and five lit displays
 coverCredit: Flight deck of a DHC-8-400, the accident airplane type. This is another airplane. Photo by Doronenko, CC BY-SA 4.0, cropped and darkened.
+# Shown first on the page. Numbers match chapters 1 and 2 of the report and code/checks.py.
+assumptions:
+  basis: 'Every result here rests on something that was not measured. These are all 28 assumptions in the report, grouped where one test covers several.'
+  method: 'Each was tested by different physics, a different numerical method, or a measurement made by someone else. The tests were added on December 29, 2026, after the first edition. Where models disagree, the conclusion was changed.'
+  items:
+    - name: 'Speed between recorded points'
+      claim: 'The airspeed falls smoothly between the eight published points, with errors of ±0.3 s and ±2.5 kt.'
+      source: 'Report, AS1, AS2'
+      checks:
+        - { by: 'Three other curves', found: 'Straight lines, Akima and cubic splines put 153 kt at 8.9 to 9.4 s before the stick shaker. This study uses 9.0 s.' }
+        - { by: 'Points left out in turn', found: 'Each inner point is predicted from the rest to within 2.3 to 4.3 kt.' }
+        - { by: 'NTSB text', found: 'The NTSB gives about 145 kt at 22:16:21. The curve gives 143.7 kt.' }
+      verdict: holds
+      ruling: 'The times on this page stand.'
+    - name: 'The 18-second cue'
+      claim: 'The top of the low-speed cue is the stick shaker speed, and it stands still while the airplane slows.'
+      source: 'Report, AS3, AS4'
+      checks:
+        - { by: 'Clock times', found: 'The NTSB times give 18.4 s.' }
+        - { by: 'Display range over deceleration', found: '42 kt divided by 2.31 kt per second gives 18.2 s.' }
+        - { by: 'Reconstruction', found: 'The cue should appear when its top is at 130.2 kt. The recorded shaker speed was 131 kt.' }
+      verdict: holds
+      ruling: 'Three routes agree within half a second.'
+    - name: 'When the switch was moved'
+      claim: 'The icing switch was already at INCR when the landing speeds were read out at 21:53:40.'
+      source: 'Report, AS5'
+      checks:
+        - { by: 'Angle of attack', found: 'It proves the position when the stick shaker operated, and at no earlier time.' }
+        - { by: 'Other possible times', found: '10 min 22 s if the switch was moved by the captain’s briefing. 2 min 45 s if by the checklist.' }
+      verdict: open
+      ruling: 'The recorder did not store the switch position. 22 min 47 s is a longest case, so the text says “up to”.'
+    - name: 'Stall speed and weight'
+      claim: 'Approach speeds are 1.23 times the stall speed, stall speed varies with the square root of weight and load factor, the airplane weighed 54,700 lb, and the flaps were at 6.5°.'
+      source: 'Report, AS6 to AS9'
+      checks:
+        - { by: 'British operating-manual values', found: 'Scaled to this weight, they fall within 2 kt of this study’s figures.' }
+        - { by: 'Recorded pull', found: '1.42 g at 125 kt gives a stall speed of 104.9 kt. The NTSB used 107 kt.' }
+        - { by: 'Lifting-line theory', found: '112.1 kt, because it leaves out propeller wash.' }
+      verdict: limited
+      ruling: 'The airplane had 19 to 26 kt in hand at the stick shaker. The margin was sound by every route.'
+    - name: 'Ice'
+      claim: 'Ice changed the lift and drag very little.'
+      source: 'Report, AS10'
+      checks:
+        - { by: 'NTSB simulation', found: 'The motion matched 10 to 20% of the ice used in certification.' }
+        - { by: 'NTSB force extraction', found: 'No measurable loss of lift.' }
+        - { by: 'Recorded load factor', found: 'The wing reached 1.42 g. A clean wing was expected to reach 1.38 g.' }
+      verdict: holds
+      ruling: 'Ice matters here because it was the reason for the switch setting.'
+    - name: 'Warning speed at flaps 15'
+      claim: 'The stick shaker speed is a fixed multiple of the stall speed at every flap setting.'
+      source: 'Report, AS11'
+      checks:
+        - { by: 'Fixed multiple', found: '116 to 117 kt.' }
+        - { by: 'Fixed lift margin', found: '108 to 112 kt.' }
+        - { by: 'Clean warning speed plus the switch shift', found: '115 to 124 kt.' }
+      verdict: revised
+      ruling: 'The models disagree by 16 kt. The 118 kt setting had between 10 kt above the warning and 6 kt below it. The report now says “no dependable margin” where it said “almost no margin”.'
+    - name: 'Point-mass airplane'
+      claim: 'The airplane is a point moving in a vertical plane. Roll, pitch inertia and control forces are left out.'
+      source: 'Report, AS12'
+      checks:
+        - { by: 'Closed-form solution', found: 'The pull stalls the wing after 1.9 s at 126.6 kt. The model gives 1.8 s at 125.8 kt.' }
+        - { by: 'Flight recorder', found: 'Stall at 125 kt.' }
+        - { by: 'NTSB simulation', found: 'Same outcome for level flight with power.' }
+      verdict: limited
+      ruling: 'Good for the first two seconds. It cannot show the held-column stall, which rests on the NTSB simulation alone.'
+    - name: 'Drag, thrust and still air'
+      claim: 'Drag is 12% of weight at the stick shaker, added thrust is 10 to 25% of weight, and the air is still.'
+      source: 'Report, AS13 to AS15'
+      checks:
+        - { by: 'Measured deceleration', found: 'Drag of 12.1% of weight.' }
+        - { by: 'Drag polar for the wing', found: '8 to 10%, without propeller drag.' }
+        - { by: 'Engine power', found: 'Thrust of 16 to 24% of weight at the recorded 75% torque.' }
+      verdict: limited
+      ruling: 'The drag models disagree. Without power the airplane reaches the stall in 8.5 to 16.9 s in place of 10.6 s, and the outcome is the same. Gusts would matter for any alert used in service.'
+    - name: 'Height needed to recover'
+      claim: 'The wings are level and the pilot unloads the wing at once.'
+      source: 'Report, AS16'
+      checks:
+        - { by: 'Point mass', found: '304 to 751 ft with flaps at 10°. 801 to 1,414 ft with flaps up.' }
+        - { by: 'Energy method without thrust', found: '534 to 796 ft, and 1,148 to 1,651 ft with flaps up.' }
+        - { by: 'FAA trial in a Boeing 737 simulator', found: 'About 600 ft on average. About 1,700 ft at worst, with a large roll.' }
+      verdict: revised
+      ruling: 'About 1,570 ft was available. Recovery looks possible with the flaps left alone and the roll contained. With the flaps up it was marginal.'
+    - name: 'How pilots look at the airspeed'
+      claim: 'Looks at the airspeed are random, three seconds is enough to recognize an alert, and the recorder samples the stick shaker every four seconds.'
+      source: 'Report, AS17 to AS19'
+      checks:
+        - { by: 'Regular scan', found: 'It never misses 18 s unless the interval is longer than that.' }
+        - { by: 'NASA simulator study', found: 'Airline pilots looked every 11 to 16 s. A random scan at that rate misses 18 s in 21 to 31% of cases.' }
+        - { by: 'Same NASA study, duration', found: 'Eight of nine speed losses lasted longer than 18 s, although every pilot had looked.' }
+      verdict: limited
+      ruling: 'The scan models disagree, and looking is not the same as noticing. The case for a sound does not depend on which one is right.'
+    - name: 'Ten barriers on three conditions'
+      claim: 'A barrier is lost when any one of its conditions is lost. The author judged which condition each barrier needs.'
+      source: 'Report, AS21, AS22'
+      checks:
+        - { by: 'Every combination listed', found: 'All 32 were tried. Every total loss includes the same three conditions.' }
+        - { by: '48 single changes to the coding', found: 'The count stays at three in 38 and becomes four in 10.' }
+        - { by: 'Two barriers made independent', found: 'The count rises to five.' }
+      verdict: limited
+      ruling: 'Ten barriers behaved as three to five. Three is the best reading and not a proven number.'
+    - name: 'Linked failures'
+      claim: 'Losses of the three conditions are correlated in the way a Gaussian copula describes.'
+      source: 'Report, AS23'
+      checks:
+        - { by: 'Student t copula', found: 'A joint loss of 2.1%, against 1.6% in this study.' }
+        - { by: 'Beta-binomial model', found: '1.5%.' }
+        - { by: 'Common-cause factor', found: '2.5%. Independent losses would give 0.1%.' }
+      verdict: holds
+      ruling: 'Every model puts the joint loss 15 to 25 times higher than independence does. None of these is a probability for Flight 3407.'
+    - name: 'One threshold for the proposed monitor'
+      claim: 'The landing flap setting is known, and one margin separates right settings from wrong ones.'
+      source: 'Report, AS24'
+      checks:
+        - { by: 'Wrong settings, four routes', found: 'Margin from 6 kt below the warning to 10 kt above it.' }
+        - { by: 'Right settings, four routes', found: 'Margin of at least 14 kt.' }
+      verdict: revised
+      ruling: 'The first edition used 10 kt, which one route shows could stay silent. The threshold is now 12 kt.'
+    - name: 'The record and the search'
+      claim: 'The NTSB facts are correct, rules are judged as they stood that day, the three events of 2009 can be compared, nothing is assumed about what the pilots perceived, and earlier work would have been found.'
+      source: 'Report, AS20, AS25 to AS28'
+      checks:
+        - { by: 'Second official source', found: 'The British report agrees on the switch, its speed increments and the stall speeds.' }
+        - { by: 'Search coverage', found: 'Web and open databases only.' }
+      verdict: open
+      ruling: 'The facts agree across sources. Perception cannot be checked, and claims of originality stay provisional.'
 memorial:
   opening: 'In memory of the 49 people aboard Flight 3407 and the one person who died on the ground.'
   closing: 'Life is a precious gift. Fifty people did not come home on February 12, 2009. This work is written with respect for them and for the families who turned their loss into safer flying for everyone else.'
@@ -19,7 +147,7 @@ facts:
   - { label: Date, value: December 2026 }
   - { label: Accident, value: 'February 12, 2009, Clarence Center, New York' }
   - { label: Airplane, value: 'Bombardier DHC-8-400, N200WQ' }
-  - { label: Type, value: 'Independent undergraduate research, 62 pages. Not peer reviewed.' }
+  - { label: Type, value: 'Independent undergraduate research, 71 pages. Not peer reviewed.' }
   - { label: Basis, value: 'NTSB/AAR-10/01, public docket, AAIB Bulletin 6/2010, later research' }
 results:
   - { value: 22 min 47 s, label: 'longest time the speeds and the warning could have disagreed' }
@@ -27,6 +155,7 @@ results:
   - { value: 10 on 3, label: 'ten barriers resting on three shared conditions' }
   - { value: '2005', label: 'year a British operator found the same mismatch' }
 methods:
+  - Assumption register with independent checks
   - Flight performance reconstruction
   - Coupled Swiss cheese model
   - Minimal cut sets and fault tree
@@ -34,7 +163,7 @@ methods:
   - Monte Carlo recovery model
   - Full-text evidence audit
 documents:
-  - { title: 'Beyond the Cockpit: full report', file: colgan-3407-report.pdf, kind: Report, pages: 62, note: 'Models, figures, evidence register, limits and 14 chapters of analysis.' }
+  - { title: 'Beyond the Cockpit: full report', file: colgan-3407-report.pdf, kind: Report, pages: 71, note: 'Assumptions and their checks first, then models, figures, evidence register and limits.' }
 ---
 import SpeedReplay from '../../../components/safety/SpeedReplay.astro';
 import Purpose from '../../../components/safety/Purpose.astro';
@@ -89,7 +218,7 @@ Routine flight-data monitoring had identified the same switch mismatch in anothe
 
 <Point n={3} title="Ten barriers stood on three conditions." record="The defences are examined one at a time. Three earlier safety measures that weakened other defences are recorded in separate sections and not connected." adds="A dependency count for each barrier, and a test for reforms: does this add a new layer, or strengthen an old one?">
 
-Counting barriers overstated the protection. Within each group the holes did not line up by chance. They were the same hole.
+Counting barriers overstated the protection. Other ways of coding them give four or five conditions, never ten. Within each group the holes did not line up by chance. They were the same hole.
 
 <CoupledDefences />
 </Point>
@@ -117,7 +246,7 @@ The main proposal is a monitor that compares the landing speed with the projecte
 
 ### Limits
 
-The study does not claim that the NTSB was wrong, that the crew was blameless, or that any single change would have prevented the accident. The Burlington crew met the same mismatch and recovered. The flight data recorder file and the NTSB simulation study could not be opened. The search for earlier work covered the web and open databases only.
+The study does not claim that the NTSB was wrong, that the crew was blameless, or that any single change would have prevented the accident. The Burlington crew met the same mismatch and recovered. The flight data recorder file and the NTSB simulation study could not be opened. The manufacturer's stick shaker schedule was not available, so the warning speed at flaps 15 is a range. The search for earlier work covered the web and open databases only.
 
 Artificial intelligence tools were used for literature search, computation, drafting and typesetting, as the report states. The views are the author's and not those of McMaster University or the NTSB.
 

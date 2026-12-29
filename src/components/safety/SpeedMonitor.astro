@@ -1,10 +1,10 @@
 ---
-// The proposed check, for the accident weight and flaps 15. Projected shaker speeds are the study's estimates.
+// The proposed check, for the accident weight and flaps 15. Projected shaker speeds are ranges over four independent routes, report chapter 2.
 const cases = {
-  'off-118': ['102 to 104 kt', '14 to 16 kt', 'No message', 'The two settings agree.'],
-  'incr-138': ['116 to 117 kt', '21 to 22 kt', 'No message', 'The two settings agree.'],
-  'incr-118': ['116 to 117 kt', '1 to 2 kt', 'CHECK REF SPEEDS / BUGS', 'This was the accident condition.'],
-  'off-138': ['102 to 104 kt', '34 to 36 kt', 'No message', 'A faster approach than needed, with margin.'],
+  'off-118': ['100 to 104 kt', '14 to 18 kt', 'No message', 'The two settings agree.'],
+  'incr-138': ['108 to 124 kt', '14 to 30 kt', 'No message', 'The two settings agree.'],
+  'incr-118': ['108 to 124 kt', '−6 to 10 kt', 'CHECK REF SPEEDS / BUGS', 'This was the accident condition.'],
+  'off-138': ['100 to 104 kt', '34 to 38 kt', 'No message', 'A faster approach than needed, with margin.'],
 };
 ---
 <figure class="chart monitor" data-cases={JSON.stringify(cases)}>
@@ -14,7 +14,7 @@ const cases = {
     <fieldset><legend>Landing speed set</legend><label><input type="radio" name="bug" value="118" checked />118 kt</label><label><input type="radio" name="bug" value="138" />138 kt</label></fieldset>
     <div class="out" aria-live="polite"><p>Projected shaker <span data-o="0">{cases['incr-118'][0]}</span></p><p>Margin <span data-o="1">{cases['incr-118'][1]}</span></p><b data-o="2" class="on">{cases['incr-118'][2]}</b><p data-o="3">{cases['incr-118'][3]}</p></div>
   </div>
-  <p class="chart-note">The message appears when the margin is under 10 kt. A concept for study. It has not been certified, flight tested or reviewed by the manufacturer.</p>
+  <p class="chart-note">The message appears when the margin is under 12 kt. Ranges cover all four routes tested under Validity of the Assumptions. A concept for study. It has not been certified, flight tested or reviewed by the manufacturer.</p>
 </figure>
 <style>
   .cols { display: grid; grid-template-columns: 1fr 1fr 1.5fr; gap: 24px clamp(20px, 3vw, 40px); } fieldset { border: 0; margin: 0; padding: 0; } legend { color: var(--ink-2); padding: 0; margin-bottom: 8px; } label { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 16px; background: var(--surface-3); margin-top: 2px; cursor: pointer; font-weight: 600; } label:has(:checked) { background: var(--silver-1); color: var(--deep); } input { accent-color: var(--red); width: 18px; height: 18px; }
