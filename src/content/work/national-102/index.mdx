@@ -15,12 +15,93 @@ coverCredit: The five vehicles at their loaded stations. The rear vehicle, the a
 memorial:
   opening: 'In memory of the seven crew members of National Airlines Flight 102.'
   closing: 'Life is a precious gift. Four pilots, two mechanics and a loadmaster left for work on April 29, 2013 and did not come home. This work is written with respect for them and for their families.'
+assumptions:
+  basis: 'Speed, pitch and damage are on record. The loads, angles and strengths are not, so they had to be assumed. The nine assumptions that carry a conclusion are listed first. The report lists all twenty, with what happens if each one is wrong.'
+  method: 'Each quantity was worked out again by methods that use different physics or different inputs. Where they disagree, the wider range was kept and the conclusion was reworded.'
+  items:
+    - name: Load on the straps
+      claim: The straps had to hold about 0.42 g toward the tail at rotation.
+      source: Estimated from recorded speed and pitch. The report gives no value
+      checks:
+        - { by: Speed gain, found: '0.47 g, within 0.39 to 0.49. It reads high once the airplane climbs.' }
+        - { by: Thrust less drag, found: '0.39 g, within 0.32 to 0.41.' }
+        - { by: Forces along the cabin floor, found: '0.35 g, within 0.29 to 0.39.' }
+      verdict: limited
+      ruling: The methods differ by about a quarter. All of them stay between 19 and 33% of the required 1.5 g, so the restraint failed far below its duty in every case.
+    - name: Strap capacity
+      claim: Twelve equal straps could hold 0.90 g.
+      source: Vector sum at the 2,769 lb limit of the floor attachment
+      checks:
+        - { by: Linear program, found: '0.90 g. It shares the inputs, so it confirms the arithmetic only.' }
+        - { by: Strap by strap simulation, found: '0.72 g with no slack and real variation in strength.' }
+        - { by: Fiber bundle theory, found: '0.62 g with no slack.' }
+      verdict: limited
+      ruling: 0.90 g is an ideal. The lower values still exceed every load estimate, so the number of straps alone does not explain the release.
+    - name: Strap angle
+      claim: Every strap sat at 30° to the floor and to the centerline.
+      source: The operator’s own rule. The report gives no measured angles
+      checks:
+        - { by: Solving for the angle, found: 'Straps averaging about 66° above the floor would let go at 0.42 g with no slack at all.' }
+        - { by: Simulation with steeper straps, found: '45 to 65° lowers the capacity to 0.47 g, and 60 to 75° to 0.31 g.' }
+        - { by: Physical evidence, found: 'Loose straps are on record. Some recovered pieces also had angled tears from a sharp object.' }
+      verdict: open
+      ruling: Uneven tension, steep angles and cut straps can each explain the shortfall. This study does not prove which one did.
+    - name: No friction under the pallet
+      claim: The pallet rolled freely.
+      source: It stood on rollers and casters with the floor locks not engaged
+      checks:
+        - { by: Force balance, found: 'Friction would take 0.02 to 0.05 g off the straps.' }
+        - { by: Motion with friction of 0.05, found: 'Travel time rises from 1.35 to 1.43 s, and energy falls by 12%.' }
+      verdict: holds
+      ruling: Any friction would make the shortfall larger, so leaving it out is the cautious choice.
+    - name: Travel to the bulkhead
+      claim: The vehicle covered 149 in under a steady load and arrived with at most 190 kJ.
+      source: Distance from the NTSB report. The load is the estimate in A1
+      checks:
+        - { by: Pitch still rising at 3° per second, found: '1.31 s and 209 kJ.' }
+        - { by: Recorder clock, found: 'Release plus travel gives 4.1 to 7.4 s after rotation. The data stopped at about 7 s.' }
+      verdict: limited
+      ruling: Timing agrees with the recorder. Energy depends on how much the failing straps still held, so it is given as 38 to 190 kJ.
+    - name: Aerodynamic data
+      claim: Published 747-100 data describe this 747-400.
+      source: NASA CR-2144, at a similar speed and flap setting
+      checks:
+        - { by: Four NTSB simulation results, found: 'The short moment budget gives the same verdict in all four.' }
+        - { by: Tail arm, found: '108 ft from published derivatives and 102 ft from geometry.' }
+      verdict: holds
+      ruling: Good enough to rank the effects. It does not replace the full simulation.
+    - name: Stabilizer effect
+      claim: One degree of stabilizer changes the pitching moment coefficient by 0.047 to 0.070.
+      source: Derived here from the elevator data
+      checks:
+        - { by: Tail geometry, found: '0.057, within 0.053 to 0.060.' }
+        - { by: Flap theory, found: '0.051, within 0.045 to 0.058.' }
+        - { by: Backward from the NTSB case, found: 'At least 0.032.' }
+      verdict: holds
+      ruling: Even the lowest value makes the stabilizer four times as important as the shifted weight.
+    - name: Elevator limit
+      claim: Full nose-down elevator is 17° and acts in proportion.
+      source: Not confirmed in a primary source
+      checks:
+        - { by: Five vehicles aft in the NTSB study, found: 'Keeping control there needs at least 13.1°.' }
+        - { by: 15% less effect, found: 'With all hydraulics and 5° of stabilizer the need becomes 81 to 115% of the elevator.' }
+      verdict: revised
+      ruling: The case with all hydraulics working was first called controllable. It is now called marginal. The accident case stays uncontrollable either way.
+    - name: Jackscrew strength
+      claim: The jackscrew is a solid steel bar, far weaker across its axis than along it.
+      source: Height from the NTSB report. Diameter assumed at 3 to 5 in
+      checks:
+        - { by: Plastic hinge, found: '13 to 28 times weaker across.' }
+        - { by: First yield, found: '22 to 48 times.' }
+        - { by: Column buckling, found: '4 to 10 times.' }
+      verdict: revised
+      ruling: The first figure ignored buckling. The safe statement is at least about four times, and the conclusion needs no more than that.
 facts:
   - { label: Date, value: December 2026 }
   - { label: Accident, value: 'April 29, 2013, Bagram, Afghanistan' }
   - { label: Airplane, value: 'Boeing 747-400BCF, N949CA' }
-  - { label: Type, value: 'Independent undergraduate research, 58 pages. Not peer reviewed.' }
-  - { label: Basis, value: 'NTSB/AAR-15/01 (factual sections), NTSB findings and recommendations, FAA guidance, NASA 747 data' }
+  - { label: Type, value: 'Independent undergraduate research, 60 pages. Not peer reviewed.' }
+  - { label: Basis, value: 'NTSB/AAR-15/01, FAA guidance, NASA 747 data' }
 results:
   - { value: 0.42 g, label: 'estimated load when the straps let go, against 1.5 g required' }
   - { value: 12 as 4, label: 'twelve straps doing the work of about four, at the angles the operator assumed' }
@@ -35,7 +116,7 @@ methods:
   - Three-degree-of-freedom flight model
   - Machine learning trial on strap tension
 documents:
-  - { title: 'Twelve Straps: full report', file: national-102-report.pdf, kind: Report, pages: 58, note: 'Models, figures, evidence register, limits, and an opening chapter that tests every key assumption.' }
+  - { title: 'Twelve Straps: full report', file: national-102-report.pdf, kind: Report, pages: 60, note: 'Models, figures, evidence register, limits, and an opening chapter that tests every key assumption.' }
 ---
 import LoadPath from '../../../components/national102/LoadPath.astro';
 import StrapCheck from '../../../components/national102/StrapCheck.astro';
@@ -43,33 +124,7 @@ import ControlBudget from '../../../components/national102/ControlBudget.astro';
 import Agreement from '../../../components/national102/Agreement.astro';
 import Point from '../../../components/safety/Point.astro';
 
-## Assumptions
-
-Every result here rests on something that was not measured. The main assumptions come first. The report lists all twenty.
-
-| Assumption | Basis | If it is wrong |
-|---|---|---|
-| Aft load of 0.42 g at release | Estimated from speed, thrust and recorded pitch | Three methods give 0.29 to 0.49 g, all far below 1.5 g |
-| Straps at 30° to the floor and the centerline | The operator's own figure, not a measurement | Straps averaging about 66° would explain the release with no slack |
-| No friction under the pallet | It rode on rollers | Friction would lower the load, which strengthens the result |
-| Each attachment holds 2,769 lb at any angle | Highest value in the approved manuals | Real limits are lower, so capacity is overstated |
-| 747-100 aerodynamic data fit this 747-400 | Same family and similar speed | Tested against four NTSB simulation results |
-| Full nose-down elevator is 17° | Not confirmed in a primary source | Changes one case only, the one with all hydraulics working |
-
-## Checking the Assumptions
-
-Each key quantity was calculated again by methods that use different physics. Where they disagree, the conclusion was adjusted.
-
 <Agreement />
-
-| Conclusion | After checking |
-|---|---|
-| The restraint failed far below 1.5 g | Holds. Every method gives 19 to 33% of it |
-| The strap count does not explain the release | Holds. Ideal capacity is nearly twice the highest load estimate |
-| Uneven tension was the reason | Not proven. Steep straps alone could give the same result |
-| The stabilizer mattered more than the shifted weight | Holds. Three methods agree, and it is at least four times in any case |
-| Control would be kept with all hydraulics and 5° of stabilizer | Uncertain. It fails if the elevator is 15% less effective at the high end |
-| The jackscrew was far weaker sideways than lengthwise | Holds with a wider range. Four idealizations give 4 to 48 times |
 
 ## Motivation
 
@@ -87,7 +142,7 @@ The recorders stopped within about ten seconds of rotation. The last valid data 
 
 ## Three Points That Go Further
 
-<Point n={1} title="The count does not explain the release." record="The straps fitted, 24 per M-ATV, are compared with the 60 that Boeing’s study required. No value for the load at release was found in the sections read." adds="An estimate of that load, 0.42 g, and a comparison with what twelve straps should have held. Uneven tension or steep strap angles have to be part of the answer.">
+<Point n={1} title="The count does not explain the release." record="The straps fitted, 24 per M-ATV, are compared with the 60 that Boeing’s study required. The report gives no value for the load at release." adds="An estimate of that load, 0.42 g, and a comparison with what twelve straps should have held. Uneven tension, steep angles or cut straps have to be part of the answer.">
 
 The operator credited every strap with its full load in three directions at once. That is 1.73 times what a strap can supply. Corrected, twelve equal straps should still have held 0.90 g. An ordinary rotation asks for about 0.42 g.
 
@@ -103,9 +158,11 @@ The usual explanation is that the cargo slid back and made the tail too heavy. T
 <ControlBudget />
 </Point>
 
-<Point n={3} title="Three protections shared one space." record="The damage to each system is described in detail. No comparison with the 1985 loss of Japan Air Lines 123 was found in the sections read, and no recommendation acts after a load is released." adds="Two 747s lost control because something came through the same bulkhead and cut the systems behind it. The first time it was air. The second time it was cargo.">
+<Point n={3} title="Three protections shared one space." record="The damage to each system is described in detail. A 2008 cargo shift that followed the same path gets one paragraph and is not analyzed. No recommendation acts after a load is released." adds="The path was already known. Cargo had reached the stabilizer drive of another 747 five years earlier, and that airplane landed.">
 
 Four hydraulic systems are independent on a diagram. Their lines run through the same bulkhead, near the jackscrew that holds the stabilizer. Counting systems overstated the protection, because one object could reach several of them.
+
+In February 2008 an Atlas Air 747 freighter was rotating at Lomé, Togo, when an oil well drill shaft slid aft. It went through the aft pressure bulkhead, lodged in the tail and bent the support beam of the stabilizer jackscrew. The crew landed safely. At Bagram the same path was taken by a vehicle, and it struck far more. In 1985 Japan Air Lines 123 lost all four hydraulic systems when air burst through the same bulkhead.
 </Point>
 
 ## Safety Proposals
@@ -126,10 +183,11 @@ A machine learning model was trained on 9,000 simulated strap sets to spot weak 
 2. The restraint failed at about 28% of the load it was meant to hold.
 3. The previous flight had already shown that it was weak.
 4. The vehicle did its damage by what it struck, not by its weight.
-5. Redundant systems should be judged by where they run, not only by how many there are.
+5. The path from cargo to stabilizer had been shown in 2008, on an airplane that landed.
+6. Redundant systems should be judged by where they run, not only by how many there are.
 
 ### Limits
 
-The study does not claim that the NTSB was wrong or that any single change would have prevented the accident. The load at rotation is an estimate. The analysis section of the accident report and the public docket could not be opened, so statements about what the NTSB did not address cover only the sections that were read. The strap simulation uses assumed ranges for angle, stretch and slack.
+The study does not claim that the NTSB was wrong or that any single change would have prevented the accident. The load at rotation is an estimate. Statements about what the NTSB did not address refer to its published report. The public docket could not be opened, and it may contain more. The strap simulation uses assumed ranges for angle, stretch and slack.
 
 Artificial intelligence tools were used for literature search, computation, drafting and typesetting, as the report states. The views are the author's and not those of McMaster University, the NTSB or Boeing.
