@@ -1,0 +1,35 @@
+---
+// Moment budget from the report, chapter 7. Shares are of full nose-down elevator. Stabilizer: 0.055 per degree, range 0.047 to 0.070.
+const parts = [
+  { id: 'cargo', name: 'Vehicle at the jackscrew', note: 'Center of gravity moves from 31.7% to 34.9%' },
+  { id: 'hyd', name: 'Hydraulic systems 1 and 2 lost', note: 'Both left elevators stop working' },
+  { id: 'stab', name: 'Stabilizer displaced 5°', note: 'The jackscrew no longer holds it' },
+];
+---
+<figure class="chart budget">
+  <figcaption class="chart-title">Which failure took control away? Switch each one on.</figcaption>
+  <div class="sw">{parts.map((p) => <label><input type="checkbox" data-k={p.id} /><span><b>{p.name}</b>{p.note}</span></label>)}</div>
+  <div class="bars">
+    <p><span>Nose-down control needed</span><i><b data-need></b><b data-stab class="s"></b></i><em data-nt></em></p>
+    <p><span>Nose-down control left</span><i><b data-left class="l"></b></i><em data-lt></em></p>
+  </div>
+  <p class="verdict" data-v aria-live="polite"></p>
+  <p class="chart-note">Percent of full nose-down elevator. The stabilizer share is an estimate, 59 to 88%, drawn at 69%. The model gives the same verdict as the NTSB simulation in all four cases that could be compared.</p>
+</figure>
+<style>
+  .sw { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; } label { display: flex; gap: 12px; padding: 14px 0; border-top: 2px solid var(--line); cursor: pointer; } label:has(:checked) { border-color: var(--mark); } label b { display: block; color: var(--ink); } label span { color: var(--ink-2); line-height: 1.4; font-size: 0.97rem; } input { width: 22px; height: 22px; flex: none; margin: 1px 0 0; accent-color: var(--mark); }
+  .bars { margin-top: 20px; } .bars p { display: grid; grid-template-columns: 210px 1fr 56px; gap: 16px; align-items: center; padding: 8px 0; max-width: none; } .bars i { display: flex; gap: 2px; height: 24px; background: var(--deep); } .bars b { width: var(--w, 0%); background: #7f9440; transition: width 0.5s var(--ease); } .bars .s { background: var(--mark); } .bars .l { background: var(--silver-2); } .bars em { font-style: normal; font-weight: 600; font-variant-numeric: tabular-nums; text-align: end; }
+  .verdict { margin-top: 12px; font: 640 clamp(1.7rem, 3vw, 2.4rem)/1.05 var(--display); min-height: 2.2em; max-width: none; }
+  @media (max-width: 700px) { .sw { grid-template-columns: 1fr; gap: 0; } .bars p { grid-template-columns: 1fr 56px; gap: 4px 12px; } .bars span { grid-column: 1 / -1; } }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('.budget').forEach((root) => {
+    const on = (k: string) => root.querySelector<HTMLInputElement>(`[data-k=${k}]`)!.checked, $ = (q: string) => root.querySelector<HTMLElement>(q)!;
+    const run = () => {
+      const c = on('cargo') ? 10 : 0, s = on('stab') ? 69 : 0, left = on('hyd') ? 50 : 100, need = c + s;
+      $('[data-need]').style.setProperty('--w', `${c}%`); $('[data-stab]').style.setProperty('--w', `${s}%`); $('[data-left]').style.setProperty('--w', `${left}%`); $('[data-nt]').textContent = `${need}%`; $('[data-lt]').textContent = `${left}%`;
+      $('[data-v]').textContent = need > left ? 'Not controllable. The nose keeps rising against full opposite control.' : s ? 'Controllable, with little to spare.' : need || left < 100 ? 'Controllable.' : 'Nothing has failed.';
+    };
+    root.addEventListener('change', run); run();
+  });
+</script>
