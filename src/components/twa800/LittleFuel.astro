@@ -1,0 +1,8 @@
+---
+import F from '../charts/ChartFrame.astro';
+const rows: [string, number, string, boolean][] = [['Liquid fuel left in the tank', 136, '136 kg', false], ['Fuel present as vapor', 1.5, '1.5 kg', true], ['Vapor burned when the first beam fails', 0.7, '0.5 to 1.0 kg', true]];
+const w = (v: number) => (100 * Math.log10(v / 0.1)) / Math.log10(1500);
+---
+<F title="How much fuel it took" note="Bar length is logarithmic. The first bar is the 300 lb on record. The second uses the sampled mixture at 14,000 ft. The third covers a failure pressure of 20 to 25 psi, with the full pressure rise taken from calculation and from Caltech’s test vessels.">
+  <div class="hbars">{rows.map(([l, v, t, hot]) => <div><span>{l}</span><b data-tip={`${l}: ${t}`} style={`--w:${w(v)}%`} class:list={{ hot }}></b><em>{t}</em></div>)}</div>
+</F>
