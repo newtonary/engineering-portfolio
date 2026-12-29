@@ -1,0 +1,105 @@
+---
+// Replay of the last four and a half minutes, about eight times faster than real time.
+// Values at one-second spacing: BEA final report, Appendix 3 graphs. Speed and angle of attack are this study's reconstruction.
+import data from './flight.json';
+const events: [number, string][] = [
+  [55, 'Cruise at 35,000 ft on autopilot, in the top of a cloud layer.'],
+  [65, 'Ice crystals block the Pitot probes. The displayed speed collapses and the autopilot disconnects.'],
+  [72, 'The nose is raised. The airplane climbs and slows.'],
+  [94, 'The left airspeed display recovers.'],
+  [111, 'Stall warning. It will sound for 54 seconds.'],
+  [130, 'Highest point, 37,924 ft. The stabilizer is trimming nose-up.'],
+  [165, 'The computers reject the angle-of-attack sensors. The warning stops, and the airplane is still stalled.'],
+  [174, 'The nose drops. The sensors are accepted again and the warning returns.'],
+  [180, 'The warning starts and stops as the nose moves. It is on when the stall is less deep.'],
+  [239, 'The nose is up again. The warning is silent for almost a minute.'],
+  [294, 'The nose lowers and the warning sounds for about nine seconds.'],
+  [304, 'Silence again, near 4,000 ft.'],
+  [327.5, 'The recording ends at 02:14:28.'],
+];
+const X = (t: number) => 14 + ((t - 55) / 273) * 472, Y = (h: number) => 112 - (h / 38000) * 96;
+const path = data.alt.map((h, i) => `${i ? 'L' : 'M'}${X(55 + i).toFixed(1)} ${Y(h).toFixed(1)}`).join('');
+---
+<figure class="chart fall" data-flight={JSON.stringify(data)} data-events={JSON.stringify(events)}>
+  <figcaption class="chart-title">From the blocked probes to the sea, as the airplane flew it</figcaption>
+  <div class="deck">
+    <svg class="scene" viewBox="0 0 500 330" role="img" aria-label="Side view of the airplane with its recorded pitch and the direction of the oncoming air. During the fall the air comes from far below the nose.">
+      <defs>
+        <linearGradient id="af-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2b33" /><stop offset="1" stop-color="#061417" /></linearGradient>
+        <marker id="af-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="var(--mark)" /></marker>
+      </defs>
+      <rect width="500" height="330" fill="url(#af-sky)" />
+      <line x1="0" x2="500" y1="165" y2="165" stroke="var(--silver-3)" stroke-dasharray="3 7" opacity=".5" />
+      <g data-air transform="rotate(0 250 165)">{[-44, -22, 0, 22, 44].map((o) => <line x1="458" x2="396" y1={165 + o} y2={165 + o} stroke="var(--mark)" stroke-width={o ? 1.6 : 3} opacity={o ? 0.55 : 1} marker-end="url(#af-arrow)" />)}</g>
+      <path data-arc fill="var(--mark)" opacity=".2" />
+      <g data-plane transform="rotate(0 250 165)">
+        <path d="M128 160C150 153 180 151 220 151H338C362 152 379 158 387 166 379 174 358 178 336 178H214C176 177 146 168 128 160Z" fill="#dff1f4" />
+        <path d="M133 159 116 112H137L172 152Z" fill="#bcdfe5" /><path d="M226 169 290 169 240 186 204 186Z" fill="#8fb9c1" /><path d="M262 178h36c5 0 7 3 7 7s-2 7-7 7h-36c-4-4-4-10 0-14z" fill="#a9cdd4" />
+        <path d="M368 158l10 4h-14z" fill="#0b2a31" />
+        <g data-tail transform="rotate(0 146 161)"><path d="M118 158 168 158 168 163 116 164Z" fill="var(--mark)" /></g>
+      </g>
+      <text x="16" y="26">Oncoming air, relative to the airplane</text><path d="M16 38h30" stroke="var(--mark)" stroke-width="3" />
+      <text x="16" y="312">Stabilizer <tspan data-ths class="value">2.8° nose-up</tspan></text>
+    </svg>
+    <div class="side">
+      <div class="now"><time data-clock>02:09:55</time><span class="lamp" data-lamp>Stall warning off</span></div>
+      <dl>
+        <div><dt>Altitude</dt><dd data-alt></dd></div><div><dt>Climb or descent</dt><dd data-vz></dd></div>
+        <div><dt>Speed, estimated</dt><dd data-cas></dd></div><div><dt>Speed, left display</dt><dd data-shown></dd></div>
+        <div class="wide"><dt>Angle of attack, reconstructed</dt><dd data-alpha></dd></div>
+      </dl>
+      <svg class="trace" viewBox="0 0 500 140" aria-hidden="true">
+        {data.on.map(([a, b]) => <rect x={X(a)} y="8" width={Math.max(1.5, X(b) - X(a))} height="106" fill="var(--mark)" opacity=".26" />)}
+        <path d={path} fill="none" stroke="var(--silver-1)" stroke-width="2.6" /><line class="grid" x1="14" x2="486" y1="114" y2="114" /><circle data-dot r="6" fill="var(--mark)" class="ring" />
+        <text x="14" y="134">Altitude. Shaded: warning sounding</text>
+      </svg>
+    </div>
+  </div>
+  <p class="event" data-event aria-live="polite">{events[0][1]}</p>
+  <div class="controls"><button type="button" class="button" data-play>Play</button><input type="range" min="55" max="328" step="0.5" value="55" aria-label="Time in the sequence" data-seek /></div>
+  <p class="chart-note">Eight times faster than real time. Pitch, altitude and stabilizer are read from the graphs in the BEA report. The speed and angle of attack are calculated here and carry an uncertainty of about 13 kt and 5°. The stabilizer is drawn at its true angle. Just after 02:10:05 the blocked probes also made the altitude read about 300 ft low, so two values are marked as disturbed.</p>
+</figure>
+<style>
+  .deck { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(18px, 2.6vw, 34px); align-items: center; }
+  .chart .scene, .chart .trace { min-width: 0; width: 100%; } .chart .scene text { font-size: 14px; } .chart .trace text { font-size: 14px; }
+  .now { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; font: 500 clamp(1.8rem, 3vw, 2.6rem)/1 var(--display); font-variant-numeric: tabular-nums; }
+  .lamp { font: 600 0.98rem/1 var(--body); color: var(--ink-2); padding: 8px 12px; border: 1px solid var(--line); } .lamp.on { background: var(--mark); color: #04181b; border-color: var(--mark); }
+  dl { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; margin: 18px 0; } dt { color: var(--ink-2); font-size: 0.92rem; } dd { margin: 0; font: 600 1.4rem/1.2 var(--display); font-variant-numeric: tabular-nums; } .wide { grid-column: 1 / -1; } .wide dd { font-size: 2.1rem; color: var(--red-text); }
+  .event { margin: 16px 0 6px; min-height: 3.1em; font-size: 1.1rem; max-width: 70ch; }
+  .controls { display: flex; align-items: center; gap: 20px; } .controls .button { border: 0; font: 600 1rem var(--body); min-width: 112px; justify-content: center; cursor: pointer; } input { flex: 1; min-width: 0; accent-color: var(--mark); min-height: 44px; }
+  @media (max-width: 860px) { .deck { grid-template-columns: 1fr; } }
+</style>
+<script>
+  // Left display: recorded values. Null where the reading was invalid or below the usable range.
+  const shown: [number, string][] = [[55, '275 kt'], [65, '156 kt'], [66.5, '52 kt'], [94, '223 kt'], [109, '216 kt'], [118, '207 kt'], [127, '184 kt'], [142, '161 kt'], [155, '133 kt'], [160, '106 kt'], [165, 'not usable'], [222, '153 kt'], [225, 'falling'], [237, 'not usable']];
+  document.querySelectorAll<HTMLElement>('.fall').forEach((root) => {
+    const f = JSON.parse(root.dataset.flight!), events: [number, string][] = JSON.parse(root.dataset.events!);
+    const $ = <T extends Element>(q: string) => root.querySelector<T>(q)!;
+    const n = f.alt.length, end = 55 + n - 1;
+    const at = (k: string, t: number) => { const u = Math.min(n - 1, Math.max(0, t - 55)), i = Math.min(n - 2, Math.floor(u)); return f[k][i] + (f[k][i + 1] - f[k][i]) * (u - i); };
+    const play = $<HTMLButtonElement>('[data-play]'), seek = $<HTMLInputElement>('[data-seek]');
+    let t = 55, last = 0, running = false;
+    const latest = <T,>(list: [number, T][]) => list.filter(([s]) => s <= t).pop()![1];
+    const draw = () => {
+      const pitch = at('pitch', t), alpha = at('alpha', t), alt = at('alt', t), ths = at('ths', t), vz = Math.round(at('vz', t) / 100) * 100;
+      const gamma = pitch - alpha; // flight path, positive up
+      $('[data-plane]').setAttribute('transform', `rotate(${-pitch} 250 165)`); $('[data-air]').setAttribute('transform', `rotate(${-gamma} 250 165)`); $('[data-tail]').setAttribute('transform', `rotate(${ths} 146 161)`);
+      const p = (deg: number) => `${(250 + 118 * Math.cos((deg * Math.PI) / 180)).toFixed(1)} ${(165 - 118 * Math.sin((deg * Math.PI) / 180)).toFixed(1)}`;
+      $('[data-arc]').setAttribute('d', `M250 165L${p(pitch)}A118 118 0 0 ${alpha > 0 ? 1 : 0} ${p(gamma)}Z`);
+      const s = Math.floor(t) + 540, on = f.on.some(([a, b]: [number, number]) => t >= a && t < b), lamp = $('[data-lamp]');
+      $('[data-clock]').textContent = `02:${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+      lamp.textContent = on ? 'Stall warning sounding' : 'Stall warning off'; lamp.classList.toggle('on', on);
+      $('[data-alt]').textContent = `${(Math.max(0, Math.round(alt / 100) * 100)).toLocaleString('en-CA')} ft`; $('[data-vz]').textContent = `${vz > 0 ? '+' : vz < 0 ? '−' : ''}${Math.abs(vz).toLocaleString('en-CA')} ft/min`;
+      $('[data-cas]').textContent = `${Math.round(at('cas', t))} kt`; $('[data-shown]').textContent = latest(shown); $('[data-alpha]').textContent = `${Math.round(alpha)}°`;
+      if (t > 65 && t < 82) $('[data-vz]').textContent = $('[data-alpha]').textContent = 'disturbed';
+      $('[data-ths]').textContent = `${Math.abs(ths).toFixed(1)}° nose-up`;
+      $('[data-dot]').setAttribute('cx', String(14 + ((t - 55) / 273) * 472)); $('[data-dot]').setAttribute('cy', String(112 - (alt / 38000) * 96));
+      const now = latest(events), line = $('[data-event]'); if (line.textContent !== now) line.textContent = now;
+      seek.value = String(t); play.textContent = running ? 'Pause' : t >= end ? 'Replay' : 'Play';
+    };
+    const step = (now: number) => { if (!running) return; t = Math.min(end, t + (Math.max(0, now - last) / 1000) * 8); last = now; if (t >= end) running = false; draw(); if (running) requestAnimationFrame(step); };
+    play.addEventListener('click', () => { running = !running; if (running) { if (t >= end) t = 55; last = performance.now(); requestAnimationFrame(step); } draw(); });
+    seek.addEventListener('input', () => { running = false; t = Number(seek.value); draw(); });
+    draw();
+  });
+</script>

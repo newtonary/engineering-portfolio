@@ -1,0 +1,11 @@
+---
+// Stabilizer travel after the warning against the whole nose-down authority of the elevator.
+import ChartFrame from '../charts/ChartFrame.astro';
+const k = 34, L = 232;
+---
+<ChartFrame title="The trim moved further than the elevator could answer" note="Degrees of stabilizer. The pale part is the range from the assumed elevator effectiveness of 0.45 to 0.60. Both use attached-flow theory, so this compares scale and does not predict the airplane's motion." columns={['Quantity', 'Degrees of stabilizer']} rows={[['Automatic nose-up trim after the stall warning', '10.6'], ['Full nose-down elevator, as equivalent stabilizer', '6.8 to 9.0']]}>
+  <svg viewBox="0 0 720 128" role="img" aria-label="Stabilizer travel of 10.6 degrees against an elevator authority of 6.8 to 9.0 degrees.">
+    <text x={L - 14} y="30" text-anchor="end">Automatic nose-up trim</text><rect x={L} y="8" width={10.6 * k} height="36" fill="var(--mark)" /><text x={L + 10.6 * k + 10} y="31" class="value">10.6°</text>
+    <text x={L - 14} y="90" text-anchor="end">Full nose-down elevator</text><rect x={L} y="68" width={6.75 * k} height="36" fill="var(--silver-2)" /><rect x={L + 6.75 * k + 2} y="68" width={2.25 * k - 2} height="36" fill="var(--silver-2)" opacity=".4" /><text x={L + 9 * k + 10} y="91" class="value">6.8° to 9.0°</text>
+  </svg>
+</ChartFrame>

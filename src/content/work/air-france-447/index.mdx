@@ -1,0 +1,175 @@
+---
+title: 'Below Sixty Knots: Air France Flight 447'
+division: systems-safety
+entry: 4
+status: complete
+goal: To find out what the airplane’s sensors, stall warning and stabilizer were doing while its crew tried to understand it.
+summary: 'An independent mechanical engineering study of the 2009 high-altitude stall over the Atlantic. It rebuilds airspeed and angle of attack from the flight recorder graphs and tests how the stall warning, automatic trim and Pitot probes depended on each other.'
+discipline: 'Air data icing and high-altitude stall'
+outcome: An independent 64-page study. The stall warning was silent for about 126 of the last 163 seconds of a fully developed stall, and automatic trim moved the tail 10.6° nose-up without a message.
+# Deep ocean teal and pale ice, as on the cover of the report.
+theme: { ground: '#07181b', mark: '#4fc3cf', text: '#8fdde5', button: '#0f6f7a' }
+cover: ./f-gzcp.webp
+coverAlt: Air France Airbus A330-200 F-GZCP parked at a terminal gate
+coverCredit: F-GZCP, the airplane of this study, in normal service at Paris Charles de Gaulle, February 2008. Photo by Hansueli Krapf, CC BY-SA 4.0, darkened with muted color.
+memorial:
+  opening: 'In memory of the 216 passengers and 12 crew of Air France Flight 447.'
+  closing: 'Life is a precious gift. Two hundred and twenty-eight people did not come home on June 1, 2009. This work is written with respect for them, and for the families who waited two years to learn why.'
+assumptions:
+  basis: 'Every number on this page rests on something that was assumed. These seven carry the most weight. The report states thirteen, in its first chapter.'
+  method: 'Each assumption was tested by a second method and, where one could be found, a third, using different physics or different data. Where the methods disagree, the disagreement is shown.'
+  items:
+    - name: Recorder graphs
+      claim: 'Values read from the printed recorder graphs represent the flight recorder.'
+      source: 'BEA final report, Appendix 3. The raw file is not public.'
+      checks:
+        - { by: Tabulated values, found: 'Altitude agrees with the BEA chronology to within about 200 ft, and mostly within 130 ft.' }
+        - { by: Newton’s second law, found: 'Vertical acceleration from the load factor and from the altitude curve differ by 0.10 g, with a correlation of 0.83.' }
+        - { by: Position of the wreck, found: 'Integrated ground track points along 21° to 24°. The BEA gives the wreck on the radial 019.' }
+      verdict: holds
+      ruling: 'Good for motions slower than two or three seconds. Faster peaks are smoothed.'
+    - name: Frozen wind
+      claim: 'The last wind measured before the probes froze, a 15 kt headwind, held until the stall.'
+      source: 'BEA final report, p. 91'
+      checks:
+        - { by: Energy exchange, found: 'Height gained at constant energy gives 418 kt at the stall warning. The wind method gives 413 kt.' }
+        - { by: Lift equation, found: 'Wing lift, load factor and the measured angle give 401 kt.' }
+        - { by: Recovered Pitot probe, found: 'The recorded Mach number gives 400 kt.' }
+      verdict: limited
+      ruling: 'Four methods agree within 5%. The wind method reads about 13 kt high, which is the unsafe side, and it is good for a minute or two only.'
+    - name: Air motion in the fall
+      claim: 'The wind in the fall was steady, between 0 and 20 kt, with no rising or sinking air.'
+      source: 'Assumed here. Wind was not available after the probes failed.'
+      checks:
+        - { by: Wind from the turn, found: 'The airplane turned more than 180° as it fell. Its ground speed fits a steady wind of about 7 kt.' }
+        - { by: Force balance, found: 'A method with no ground speed or wind gives a median angle of attack of 47°, against 51°. The peaks agree, at 57° and 60°.' }
+        - { by: Accepted sensor readings, found: 'These average about 5° lower than the reconstruction in the same seconds. Sinking air would need to reach 10 m/s to explain that.' }
+      verdict: limited
+      ruling: 'The median is given as a range, 46° to 51°. All methods show the warning silent when the stall was deeper.'
+    - name: Air temperature
+      claim: 'The recorded −38.8 °C was the true air temperature at the probes.'
+      source: 'BEA final report, Appendix 2'
+      checks:
+        - { by: Earlier trend, found: 'The air had been a steady 11 °C above standard until 02:09:30, which gives −43 °C.' }
+        - { by: NASA flight tests, found: 'Ice crystals make a temperature probe read high.' }
+        - { by: Voice recorder, found: 'Noise typical of ice crystals begins at 02:09:46, before the airspeeds failed.' }
+      verdict: revised
+      ruling: 'The recorded value was probably false. This reversed an early conclusion that the flight was inside the manufacturer’s ice crystal test range, which stops at −40 °C.'
+    - name: Tail effectiveness
+      claim: 'One degree of elevator is worth 0.45 to 0.60° of stabilizer, and the elevator moves 15° nose-down.'
+      source: 'Typical values. The manufacturer’s data are not public.'
+      checks:
+        - { by: Thin-airfoil theory, found: '0.49 to 0.57 after an allowance for viscous losses, for elevators of 25 to 35% of the chord.' }
+        - { by: Reversing the question, found: 'The elevator would need 18° to 24° of nose-down travel to cancel the trim.' }
+      verdict: limited
+      ruling: 'A comparison of scale, not a prediction. How the tail behaved in the deep stall is unknown.'
+    - name: Probes that fail together
+      claim: 'Two identical probes on a NASA research airplane represent the three on this one.'
+      source: 'NASA NTRS 20240007205'
+      checks:
+        - { by: Counted from each probe, found: '77% and 96% of blockages had a partner on the other probe.' }
+        - { by: Counted by cloud event, found: '74% of events blocked both, with a 95% range of 57 to 86%.' }
+      verdict: limited
+      ruling: 'The value is uncertain. Every count is far from what independent probes would give.'
+    - name: Rate of earlier events
+      claim: 'Flying hours were roughly steady while reports of similar events rose.'
+      source: 'Counts from the BEA final report, pp. 141–142'
+      checks:
+        - { by: Binomial test, found: 'A chance of 0.0003 that the rise was random.' }
+        - { by: Random histories, found: '0.2% of 20,000 simulated histories had a recent window as extreme.' }
+        - { by: Fleet growth, found: 'Monthly flying would need to grow 2.5 times to explain it.' }
+      verdict: open
+      ruling: 'The rise in reports is real. More events and better reporting cannot be told apart with public data.'
+facts:
+  - { label: Date, value: December 2026 }
+  - { label: Accident, value: 'June 1, 2009, South Atlantic Ocean' }
+  - { label: Airplane, value: 'Airbus A330-203, F-GZCP' }
+  - { label: Type, value: 'Independent undergraduate research, 64 pages. Not peer reviewed.' }
+  - { label: Basis, value: 'BEA final and interim reports, flight recorder graphs, BEA report on D-AXLA, NASA ice crystal flight tests' }
+results:
+  - { value: 13 kt, label: 'largest error of a speed estimate that needs no Pitot probe, before the deep stall' }
+  - { value: 23%, label: 'share of the final fall in which the stall warning sounded' }
+  - { value: 10.6°, label: 'automatic nose-up trim after the stall warning' }
+  - { value: 12 on 2, label: 'twelve barriers resting on two shared conditions' }
+methods:
+  - Digitized flight recorder data
+  - Inertial airspeed and angle reconstruction
+  - Monte Carlo uncertainty
+  - Cross-checks by independent physics
+  - Coupled Swiss cheese model
+  - Minimal cut sets, STPA and fault tree
+documents:
+  - { title: 'Below Sixty Knots: full report', file: air-france-447-report.pdf, kind: Report, pages: 64, note: 'Assumptions and their tests, models, figures, evidence register and limits.' }
+---
+import FallReplay from '../../../components/af447/FallReplay.astro';
+import CrossChecks from '../../../components/af447/CrossChecks.astro';
+import WarningSign from '../../../components/af447/WarningSign.astro';
+import TrimTravel from '../../../components/af447/TrimTravel.astro';
+import Point from '../../../components/af447/Point.astro';
+
+## Where the Methods Agree
+
+<CrossChecks />
+
+## Motivation
+
+The BEA, the French investigation bureau, found that ice crystals had probably blocked the airspeed probes, that the crew's inputs destabilized the flight path, and that the crew never recognized the stall. This study accepts those findings. It asks a narrower question: did the machine give its crew a fair picture?
+
+## What Happened
+
+Three probes of one design iced over within seconds of each other. The displayed speed fell from 275 to 52 kt while the airplane was still in normal cruise. The autopilot disconnected and the stall protection was lost. The nose was raised, the airplane traded speed for height, and the wing stalled near 37,500 ft.
+
+<FallReplay />
+
+## Points That Deserve More Attention
+
+<Point title="The airplane never lost its speed" record="The report criticizes the missing message about the speed disagreement. It used ground speed, wind and temperature to check the Mach number after the accident, and does not suggest the same method as an aid in flight." adds="A point-by-point comparison. Ground speed and the last known wind give the recovered airspeeds within 13 kt, when the display had been wrong by about 200 kt.">
+
+It lost three pressure readings. The inertial data needed to reject the false speeds were on board the whole time.
+</Point>
+
+<Point title="Silence meant a deeper stall" record="The report explains that the warning stops when the measured speed is below 60 kt, and asks for a review. It gives the angle of attack in the fall as about 40 degrees on average." adds="The angle rebuilt for every second. The median was about 46° to 51°, with peaks of 55° to 60°. The 40° figure averages only the moments when the sensors were accepted.">
+
+The software treated an airplane falling at 150 kt as if it were parked. Lowering the nose, the correct action, switched the warning back on.
+
+<WarningSign />
+</Point>
+
+<Point title="The tail followed the stick into the stall" record="The third interim report says that automatic trim stayed active and that no warning shows it moving. A text search found no mention of this in the final report's analysis, findings, causes or recommendations." adds="A comparison of scale, and a link to the BEA's own report on an A320 lost near Perpignan six months earlier, where automatic trim also ran nose-up in a stall.">
+
+After the stall warning the stabilizer moved from 3.2° to 13.8° nose-up. The function that stops this in normal flight had been lost with the airspeed.
+
+<TrimTravel />
+</Point>
+
+<Point title="Three probes, one failure" record="The three speed systems are described as independent of each other. The report recommends better knowledge of high clouds and new test criteria." adds="In NASA flight tests on another airplane, 85% of the blockages on two identical probes came in pairs. The replacement ordered in 2009 used two probe designs, and the report does not name that as a principle.">
+
+The manufacturer's own ice crystal test range stopped at −40 °C. Twelve of the thirteen earlier events that the BEA studied were colder.
+</Point>
+
+## Proposals
+
+| Proposal | What it would do | Side effect to check |
+|---|---|---|
+| Inertial estimate of speed and angle of attack | Judge the air data sensors when the probes disagree or fail together | Wind shear can make a good probe look wrong |
+| Stall warning that stays on in flight | Remove the reversed signal | A failed sensor could hold it on |
+| Stop on nose-up trim at the stall warning | Keep the tail ready for recovery | More stick force after a false warning |
+| Different probe designs on each channel | Break the common failure | Two sets of parts and data |
+| Temperature rise as an ice crystal alert | Doubt the probes before they fail | Not every event may show it |
+
+## Conclusions
+
+1. The airplane held enough valid data to know its speed and its angle of attack.
+2. The stall warning gave the wrong sign for the whole fall.
+3. Automatic trim used up more nose-down control than the elevator could give back, on the scale estimated here.
+4. Twelve barriers rested on two shared conditions. Most later changes strengthened those two and did not add a third.
+
+### Limits
+
+The recorder values were read from printed graphs. The raw file is not public, and neither are the manufacturer's data for the stalled airplane. The study does not claim that the BEA was wrong about the cause, that the crew's inputs did not matter, or that any single change would have saved the airplane. It takes no position on the court case.
+
+Artificial intelligence tools were used for literature search, computation, drafting and typesetting, as the report states. The views are the author's and not those of McMaster University, the BEA, Airbus or Air France.
+
+### Photo credits
+
+Airplane: [Hansueli Krapf, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:2008-02-21_14-49-16_F-GZCP.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The photo was darkened and its color muted, and the edited version is shared under the same license.

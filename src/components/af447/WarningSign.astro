@@ -1,0 +1,15 @@
+---
+// Angle of attack with the periods in which the stall warning sounded.
+import ChartFrame from '../charts/ChartFrame.astro';
+import d from './flight.json';
+const x = (t: number) => 50 + ((t - 100) / 229) * 650, y = (a: number) => 236 - (a / 65) * 216;
+const line = d.alpha.map((a, i) => [55 + i, a]).filter(([t]) => t >= 100).map(([t, a], i) => `${i ? 'L' : 'M'}${x(t).toFixed(1)} ${y(a).toFixed(1)}`).join('');
+---
+<ChartFrame title="The warning came on when the stall was less deep" note="From 02:11:45 to the sea the warning sounded for about 38 of 163 seconds. The wing was stalled for all of them. Warning times are read from graphs to about one second." columns={['From 02:11:45 to 02:14:28', 'Warning on', 'Warning off']} rows={[['Time', '38 s', '126 s'], ['Mean angle of attack', '43°', '52°'], ['Mean pitch', '2° nose-down', '6° nose-up']]}>
+  <svg viewBox="0 0 720 272" role="img" aria-label="Angle of attack from 02:10:40 to 02:14:28. After 02:11:45 the shaded warning periods fall on the low points of the curve.">
+    {d.on.filter(([, b]) => b > 100).map(([a, b]) => <rect x={x(a)} y="20" width={Math.max(2, x(b) - x(a))} height="216" fill="var(--mark)" opacity=".28" />)}
+    {[0, 20, 40, 60].map((a) => <g><line class="grid" x1="50" x2="700" y1={y(a)} y2={y(a)} /><text x="42" y={y(a) + 5} text-anchor="end">{a}°</text></g>)}
+    <path d={line} class="ln" stroke="var(--silver-1)" /><text x={x(113)} y="38" class="value">Warning, 54 s</text>
+    {[['02:11', 120], ['02:12', 180], ['02:13', 240], ['02:14', 300]].map(([l, t]) => <text x={x(t as number)} y="260" text-anchor="middle">{l}</text>)}
+  </svg>
+</ChartFrame>
