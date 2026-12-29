@@ -1,0 +1,220 @@
+---
+title: 'The Empty Tank: TWA Flight 800'
+division: systems-safety
+entry: 2
+status: complete
+goal: To follow the heat, the vapor and the altitude that turned a nearly empty fuel tank into one that a small spark could destroy.
+summary: 'An independent thermodynamic study of the 1996 center tank explosion on a Boeing 747. It calculates how the fuel vapor formed, how the climb strengthened it, and how little of it had to burn to break the tank.'
+discipline: 'Combustion and fuel thermodynamics'
+outcome: An independent 62-page engineering study. The climb made the vapor mixture 59 to 71% stronger, and burning a third to two thirds of about 1.5 kg of vapor was enough to break the first beam.
+# Ember: near-black brown, burnt orange and amber, as on the cover of the report.
+theme: { ground: '#17100b', mark: '#f0762b', text: '#f79a55', button: '#b04a0c' }
+cover: ./tank.webp
+coverAlt: Side view of a large fuel tank with a thin film of fuel on its floor, glowing vapor above it and two warm machines beneath it
+coverCredit: The center wing tank with 50 gallons of fuel in a space for 12,890, above two air conditioning packs. Original drawing, simplified.
+memorial:
+  opening: 'In memory of the 230 people aboard TWA Flight 800.'
+  closing: 'Life is a precious gift. 212 passengers and 18 crew left New York for Paris on July 17, 1996 and did not arrive. This work is written with respect for them and for their families, whose loss led to safer fuel tanks for everyone who flies.'
+assumptions:
+  basis: These twelve assumptions carry the calculations. They come from the NTSB report, its laboratory exhibits and the FAA rule of 2008.
+  method: Each one was tested by separate physics, a separate measurement or a published rule. Agreement within about 25% counts as support, because the published vapor data differ by that much. All of these checks are in Chapter 2 of the report.
+  items:
+    - name: The tank breathes freely
+      claim: Pressure inside the tank equals the pressure outside throughout the climb.
+      source: NTSB/AAR-00/03, vent description
+      checks:
+        - { by: Pipe flow through both vents, found: 'A lag of 1.0 mbar at 2,500 ft/min, about 0.1% of the pressure.' }
+        - { by: Caltech test pressure, found: '0.585 bar was used for 14,000 ft, against 0.600 here.' }
+      verdict: holds
+      ruling: The error is far below that of any other input.
+    - name: Vapor pressure of the fuel
+      claim: A nearly empty tank follows the Caltech fit for 3 kg of fuel per cubic meter.
+      source: Caltech FM99-7, equations 23 and 24
+      checks:
+        - { by: Raoult’s law and conservation of mass, found: '10.1 mbar at 50 °C, against 8.5 measured. The predicted molar mass agrees within 1%.' }
+        - { by: Direct measurement in 1997, found: '7.0 mbar at 50 °C, from another batch of fuel.' }
+      verdict: limited
+      ruling: The value used lies between the two. Vapor pressure is known to about 20%, or about 5 °C.
+    - name: One mixture for the whole tank
+      claim: One temperature and one fuel-air ratio describe the vapor space.
+      source: One sampling point was used in flight
+      checks:
+        - { by: Samples from three flights, found: 'The model is within 1, 7 and 8% near 14,000 ft.' }
+        - { by: University of Nevada analysis, found: 'Ratios of 0.036 to 0.066 from 104 to 122 °F. The model gives 0.040 to 0.061.' }
+      verdict: limited
+      ruling: Sound as an average. The gas differed by 26 °F from place to place, and a spark meets the local gas.
+    - name: Evaporation keeps up with the climb
+      claim: Fresh vapor replaces what leaves through the vents.
+      source: Desert Research Institute, flight samples
+      checks:
+        - { by: Natural convection theory, found: 'Vapor pressure should fall to about 70% of equilibrium in a 12-minute climb.' }
+        - { by: Flight samples, found: 'It stayed at 93 to 98% of a constant value.' }
+      verdict: open
+      ruling: The two disagree. The measurement is used, because it was made in the tank three times. How the effect depends on rate of climb is not known.
+    - name: The lean limit
+      claim: The vapor can burn above a fuel-air ratio somewhere between 0.030 and 0.038.
+      source: NTSB/AAR-00/03, page 129, and the work it cites
+      checks:
+        - { by: Le Chatelier’s rule by carbon group, found: 'About 0.038.' }
+        - { by: '45 ± 5 mg of fuel per liter of air', found: '0.034 to 0.042.' }
+        - { by: Flame temperature, found: '1,370 K at 0.030 and 1,610 K at 0.038. Lean flames usually need about 1,500 to 1,600 K.' }
+      verdict: limited
+      ruling: The band is kept and its upper end is favored. On that limit the test tank became flammable during the climb.
+    - name: Heat through the tank floor
+      claim: The floor passes 400 W for each kelvin of temperature difference.
+      source: Caltech note on fuel addition, 1998
+      checks:
+        - { by: Rising warm air plus radiation, found: '370 W/K, about half of it by radiation.' }
+        - { by: Heat lost by the machinery, found: '8 kW from two packs, without the hot ducts, against 14 kW needed.' }
+      verdict: limited
+      ruling: Sound to within a factor of two. Radiation carries about half of the heat, so ventilation alone is not enough.
+    - name: Pressure of a complete burn
+      claim: The gas reaches chemical equilibrium and loses no heat.
+      source: Closed-vessel combustion theory
+      checks:
+        - { by: Energy balance by hand, found: '55.4 psi, against 55.1 from the equilibrium calculation.' }
+        - { by: Caltech test vessels, found: '81 to 85% of the calculated rise.' }
+      verdict: revised
+      ruling: The calculation is an upper limit, so results are given for the measured pressures too.
+    - name: Heating value of the vapor
+      claim: Each kilogram of vapor releases 42.8 MJ.
+      source: Jet A specification
+      checks:
+        - { by: Dulong’s formula, found: '45.4 MJ/kg from the hydrogen content of the vapor, 6% higher.' }
+        - { by: Effect on the result, found: 'Smaller than the heat loss in the test vessels, and in the other direction.' }
+      verdict: holds
+      ruling: No conclusion changes.
+    - name: Spark energy
+      claim: The energy needed follows the Caltech fits, down to a floor of 0.2 mJ.
+      source: Caltech FM99-7, equation 19
+      checks:
+        - { by: Flame thickness theory, found: 'Agrees within a factor of two at 50 °C, and is about 30 times too low at 40 °C.' }
+        - { by: Spread between published fits, found: '10 °C of cooling raises the energy 400 to 3,700 times. The theory gives 10 times.' }
+      verdict: limited
+      ruling: Both agree that a warmer tank ignites more easily. The exact multiple is not used for any design figure.
+    - name: Oxygen limit for inerting
+      claim: A tank below 12% oxygen cannot explode at low altitude.
+      source: FAA rule, 73 FR 42444
+      checks:
+        - { by: Oxygen needed by the leanest flame, found: '11.3%.' }
+        - { by: FAA tests with incendiary rounds, found: '12% protects an airliner about as well as the 9% used for combat airplanes.' }
+      verdict: holds
+      ruling: The FAA value is kept.
+    - name: Strength of the first beam
+      claim: Spanwise beam 3 fails at a pressure difference of 20 to 25 psi.
+      source: Boeing estimates in NTSB/AAR-00/03
+      checks:
+        - { by: Two kinds of stress analysis, found: 'Conventional analysis gives 20 psi and finite elements give 25 psi.' }
+        - { by: Speed of loading, found: 'The pressure rises about ten times more slowly than the beam vibrates, so it can be treated as static.' }
+      verdict: open
+      ruling: Consistent, but every value comes from one source. A separate check needs drawings that are not public.
+    - name: The test flights represent the accident
+      claim: Tests in July 1997 show what the accident tank was like.
+      source: NTSB/AAR-00/03, pages 124 to 130
+      checks:
+        - { by: Flash point of the fuel, found: '116 °F for the test fuel and 114 °F for a sample from another flight from Athens.' }
+        - { by: Repeat flights, found: 'All three show the same gain in the climb, 59 to 71%.' }
+      verdict: holds
+      ruling: Sound for the trend. The accident fuel itself could not be sampled.
+facts:
+  - { label: Date, value: December 2026 }
+  - { label: Accident, value: 'July 17, 1996, off East Moriches, New York' }
+  - { label: Airplane, value: 'Boeing 747-131, N93119' }
+  - { label: Type, value: 'Independent undergraduate research, 62 pages. Not peer reviewed.' }
+  - { label: Basis, value: 'NTSB/AAR-00/03, docket exhibits, Caltech and Sandia laboratory reports, FAA rules' }
+results:
+  - { value: 59 to 71%, label: 'gain in mixture strength between taxi and about 14,000 ft' }
+  - { value: 1.5 kg, label: 'of fuel vapor in the whole tank' }
+  - { value: 1 J to 0.2 mJ, label: 'spark energy needed at the coolest and hottest points measured' }
+  - { value: 7 on 1, label: 'seven barriers, all against ignition' }
+methods:
+  - Vapor pressure and phase equilibrium
+  - Constant-volume combustion at chemical equilibrium
+  - Lumped heat balance with convection and radiation
+  - Spark energy analysis
+  - Seven-way check of the main result
+  - Cut sets, STPA, fault tree, bow-tie and FRAM
+  - Full-text evidence audit
+documents:
+  - { title: 'The Empty Tank: full report', file: twa-800-report.pdf, kind: Report, pages: 62, note: 'Opens with the assumptions and their checks, then 12 chapters of analysis, evidence registers and limits.' }
+---
+import TankReplay from '../../../components/twa800/TankReplay.astro';
+import ClimbMixture from '../../../components/twa800/ClimbMixture.astro';
+import SparkEnergy from '../../../components/twa800/SparkEnergy.astro';
+import LittleFuel from '../../../components/twa800/LittleFuel.astro';
+import OneSide from '../../../components/twa800/OneSide.astro';
+import Point from '../../../components/safety/Point.astro';
+
+## Motivation
+
+Flight 800 was climbing away from New York on a warm evening when its center fuel tank exploded. All 230 people aboard died.
+
+The NTSB found that fuel vapor in the tank had been ignited, most likely by a short circuit that reached the fuel gauge wiring. This study accepts that finding. It asks what had made the tank ready for such a small amount of energy.
+
+## What Happened
+
+![TWA Boeing 747 N93119 taxiing on a sunny day](./n93119-1982.webp "N93119 in May 1982, fourteen years before the accident. Photo by Eduard Marmet, CC BY-SA 3.0, darkened.")
+
+The tank was not needed for the flight, so it held only about 50 gallons. Two air conditioning units beneath it ran for about two and a half hours at the gate. The thin layer of fuel warmed up and part of it became vapor.
+
+<TankReplay />
+
+The heating needed no failure. The air conditioning, the vents and the climb all worked as intended. What remained was a source of energy.
+
+## Three Points That Go Further
+
+<Point n={1} title="The climb loaded the tank." record="The three ratios are printed in Table 7. A full-text search found no discussion of the increase in the analysis, the findings or the recommendations." adds="The increase is divided into its causes. Between 9.5 and 18 °C of cooling would have been needed to cancel it, by seven methods. The vapor cooled by 2 to 3.5 °C.">
+
+As the airplane climbs, air leaves the tank and the fuel keeps giving off vapor. The mixture becomes stronger with no added heat. A tank that is only just safe on the runway is not safe at 14,000 ft.
+
+<ClimbMixture />
+</Point>
+
+<Point n={2} title="Heat made the spark smaller." record="The report gives 0.5 J at 104 °F and less than 0.5 mJ at 122 °F. The test flight measured 127 °F at the accident altitude." adds="Cooling a tank is also a defence against sparks. The present measure, flammable or not, gives no credit for it.">
+
+Fuel vapor and ignition were treated as two separate problems. Temperature connects them. Move the slider to see how much.
+
+<SparkEnergy />
+
+It also took very little fuel. A full tank has almost no room for vapor. A nearly empty one has the most.
+
+<LittleFuel />
+</Point>
+
+<Point n={3} title="More fuel was not a safe answer." record="The NTSB recommended insulation and a minimum fuel quantity. Footnote 249 records ground tests in which the tank was flammable with each of them. The analysis does not mention those tests." adds="Added fuel heats slowly, but at the same temperature it gives off 40% more vapor. At 12,000 lb the two effects nearly cancel after two and a half hours.">
+
+The fuel must be cool as well as plentiful. A minimum quantity needs a maximum temperature beside it.
+</Point>
+
+## Defences on One Side
+
+Safety is often drawn as slices of cheese, one behind another. In this tank the slices stood side by side. Each one guarded a different path to a spark, and nothing stood behind them.
+
+<OneSide />
+
+## Safety Proposals
+
+| Proposal | Acts on | Weakness to check |
+|---|---|---|
+| Count exposure by how easily the tank can be ignited | Credit for cooling | Needs measured spark energies from real faults |
+| Set the temperature limit for the top of the climb and the fuel on board | The gain in the climb | May be too strict for a fast climb |
+| Reflective shield with moving air on both sides | Radiation and warm air together | Not enough alone on a hot day |
+| Keep nitrogen flowing during descent | Outside air coming back in | Supply at low engine power |
+
+## Conclusions
+
+1. Two and a half hours of heating brought the fuel close to the temperature of the bay beneath it.
+2. The climb then made the vapor 59 to 71% stronger.
+3. Heat reduced the spark energy needed. The direction is certain and the exact amount is not.
+4. Burning a third to two thirds of about 1.5 kg of vapor was enough to break the first beam.
+5. The flammability rule of 2008 matters most because it put a different kind of barrier behind all the others.
+
+### Limits
+
+The study offers no new ignition source and does not claim that the NTSB was wrong. No test was carried out. The beam strengths come from one source, and the speed of evaporation in a climb is not settled. The Boeing study of 1980 and the 1998 ground test report could not be opened. The search for earlier work covered the web and the accident report only.
+
+Artificial intelligence tools were used for literature search, computation, drafting and typesetting, as the report states. The views are the author's and not those of McMaster University, the NTSB or the FAA.
+
+### Photo credits
+
+N93119: [Eduard Marmet, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:TWA_Boeing_747-100_N93119_Marmet.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). It was darkened, and the edited version carries the same licence.

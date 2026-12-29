@@ -1,0 +1,38 @@
+---
+// Spark energy needed to light the vapor of a nearly empty tank at 0.585 bar: E = 4e10 exp(-0.636 T), T in Celsius,
+// from Caltech FM99-7 (go limit, 3 kg/m3), with a floor of 0.2 mJ. Change the constants here only.
+const A = 4e10, B = 0.636, FLOOR = 2e-4;
+const W = 760, H = 330, L = 78, R = 18, T = 16, Bm = 44, x = (f: number) => L + ((W - L - R) * (f - 95)) / 40;
+const Y = (e: number) => T + (H - T - Bm) * (1 - (Math.log10(e) + 4) / 5), E = (f: number) => Math.max(FLOOR, A * Math.exp((-B * (f - 32)) / 1.8));
+const pts = Array.from({ length: 81 }, (_, i) => 95 + i / 2).map((f) => `${x(f).toFixed(1)} ${Y(E(f)).toFixed(1)}`).join('L');
+---
+<figure class="chart spark" data-a={A} data-b={B} data-floor={FLOOR}>
+  <figcaption class="chart-title">Spark energy needed to light the vapor near 13,800 ft</figcaption>
+  <div class="read"><p><b data-t>115 °F</b>fuel temperature</p><p><b class="hot" data-e>7 mJ</b>needed to ignite</p></div>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="The energy falls from about 1 joule at 101 degrees Fahrenheit to 0.2 millijoules at 127 degrees.">
+    <rect x={x(101)} y={T} width={x(127) - x(101)} height={H - T - Bm} fill="var(--mark)" opacity=".13" /><text x={(x(101) + x(127)) / 2} y={T + 22} text-anchor="middle" class="value">Range measured in the tank, 101 to 127 °F</text>
+    {[[1, '1 J'], [0.1, '100 mJ'], [0.01, '10 mJ'], [0.001, '1 mJ']].map(([e, s]) => <g><line class="grid" x1={L} x2={W - R} y1={Y(Number(e))} y2={Y(Number(e))} /><text x={L - 10} y={Y(Number(e)) + 5} text-anchor="end">{s}</text></g>)}
+    <line x1={L} x2={W - R} y1={Y(FLOOR)} y2={Y(FLOOR)} stroke="var(--silver-3)" stroke-dasharray="6 5" /><text x={L + 8} y={Y(FLOOR) - 9}>0.2 mJ, the floor assumed for hydrocarbon vapor</text>
+    <path d={`M${pts}`} class="ln" stroke="var(--mark)" style="stroke-width:3.5" />
+    <line data-v x1={x(115)} x2={x(115)} y1={T + 34} y2={H - Bm} stroke="var(--silver-1)" /><circle data-dot cx={x(115)} cy={Y(E(115))} r="8" fill="var(--silver-1)" class="ring" />
+    {[95, 105, 115, 125, 135].map((f) => <text x={x(f)} y={H - 14} text-anchor={f === 95 ? 'start' : f === 135 ? 'end' : 'middle'}>{f} °F</text>)}
+  </svg>
+  <input type="range" min="95" max="135" step="0.5" value="115" aria-label="Fuel temperature in degrees Fahrenheit" data-in />
+  <p class="chart-note">Vertical scale is logarithmic. Curve fitted by Caltech to laboratory sparks in vapor from a nearly empty tank. A simple flame theory gives a much gentler slope, so read the direction with confidence and the exact values with care.</p>
+</figure>
+<style>
+  .read { display: flex; flex-wrap: wrap; gap: 10px 48px; margin-bottom: 14px; color: var(--ink-2); } .read b { display: block; min-width: 4.2em; font: 640 clamp(2.4rem, 4.4vw, 3.8rem)/1 var(--display); color: var(--ink); font-variant-numeric: tabular-nums; } .read .hot { color: var(--red-text); }
+  .chart svg { min-width: 0; } input { width: 100%; accent-color: var(--mark); min-height: 44px; } @media (max-width: 700px) { .chart svg text { font-size: 21px; } }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('.spark').forEach((root) => {
+    const a = Number(root.dataset.a), b = Number(root.dataset.b), floor = Number(root.dataset.floor), $ = <T extends Element>(q: string) => root.querySelector<T>(q)!;
+    const input = $<HTMLInputElement>('[data-in]');
+    const draw = () => {
+      const f = Number(input.value), e = Math.max(floor, a * Math.exp((-b * (f - 32)) / 1.8)), X = 78 + (664 * (f - 95)) / 40, Y = 16 + 270 * (1 - (Math.log10(e) + 4) / 5), mJ = e * 1000;
+      $('[data-t]').textContent = `${f % 1 ? f.toFixed(1) : f} °F`; $('[data-e]').textContent = mJ >= 950 ? `${(mJ / 1000).toPrecision(2)} J` : mJ >= 1 ? `${Number(mJ.toPrecision(mJ < 10 ? 1 : 2))} mJ` : `${mJ.toFixed(1)} mJ`;
+      const d = $('[data-dot]'), v = $('[data-v]'); d.setAttribute('cx', String(X)); d.setAttribute('cy', String(Math.max(16, Y))); v.setAttribute('x1', String(X)); v.setAttribute('x2', String(X));
+    };
+    input.addEventListener('input', draw); draw();
+  });
+</script>

@@ -1,0 +1,91 @@
+---
+// The center wing tank from the gate to the first beam failure, seen from the left side with the nose to the left.
+// Taxi, 10,100 ft and 14,100 ft are vapor samples from the second test flight of July 15, 1997 (NTSB Exhibit 20G).
+// Everything after ignition is a slowed drawing. Its times are not measured.
+const steps = [
+  { t: 0, head: 'At the gate', text: 'The tank holds about 50 gallons in a space built for 12,890. Two air conditioning packs beneath it are running.', alt: '0 ft', temp: 'Heating', mix: null, p: 0 },
+  { t: 6, head: 'Taxi', text: 'Heat from the packs has evaporated part of the thin fuel layer. The mixture is close to the lean limit.', alt: '0 ft', temp: '123 °F', mix: 0.034, p: 0 },
+  { t: 10, head: 'Climbing through 10,100 ft', text: 'Air leaves through the vents as the outside pressure falls. The fuel vapor hardly changes, so the mixture gets richer.', alt: '10,100 ft', temp: '115 °F', mix: 0.046, p: 0 },
+  { t: 14, head: 'Near 14,000 ft', text: 'The mixture is about 60% stronger than it was on the ground. A small spark is now enough to light it.', alt: '14,100 ft', temp: '117 °F', mix: 0.054, p: 0 },
+  { t: 18, head: 'Ignition', text: 'The vapor lights at one point. The NTSB could not establish where. This drawing uses one of the points that were studied.', alt: '13,800 ft', temp: 'Burning', mix: 0.054, p: 4 },
+  { t: 21, head: 'The pressure rises', text: 'The flame spreads through openings in the beams. About a third of the vapor has burned.', alt: '13,800 ft', temp: 'Burning', mix: 0.054, p: 18 },
+  { t: 24, head: 'The first beam fails', text: 'At an estimated 20 to 25 psi, spanwise beam 3 breaks and swings forward into the front spar. The tank was never built to hold this load.', alt: '13,800 ft', temp: 'Burning', mix: 0.054, p: 25 },
+];
+const END = 27;
+// Deterministic scatter, so the page looks the same on each visit.
+const dots = Array.from({ length: 150 }, (_, i) => ({ x: 178 + ((i * 97.31) % 1) * 530 + ((i * 0.6180339) % 1) * 530, y: 96 + ((i * 0.7548776) % 1) * 128 })).map((d) => ({ x: 178 + ((d.x - 178) % 530), y: d.y }));
+const beams = [{ x: 96, n: 'Front spar' }, { x: 176, n: 'Beam 3' }, { x: 282, n: 'Beam 2' }, { x: 396, n: 'Mid spar' }, { x: 540, n: 'Beam 1' }, { x: 710, n: 'Rear spar' }];
+---
+<figure class="chart tank-replay" data-steps={JSON.stringify(steps)} data-end={END}>
+  <figcaption class="chart-title">Inside the center wing tank, from the gate to the first beam failure</figcaption>
+  <svg class="cut" viewBox="0 0 800 380" role="img" aria-label="Side view of the center wing tank with two air conditioning packs beneath it. Fuel vapor builds up, burns, and pushes spanwise beam 3 forward into the front spar.">
+    <defs>
+      <radialGradient id="tw-flame"><stop offset="0" stop-color="#fff3cf" /><stop offset=".35" stop-color="#ffc04a" /><stop offset=".72" stop-color="#f0762b" stop-opacity=".85" /><stop offset="1" stop-color="#b04a0c" stop-opacity="0" /></radialGradient>
+      <linearGradient id="tw-heat" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f0762b" stop-opacity=".75" /><stop offset="1" stop-color="#f0762b" stop-opacity="0" /></linearGradient>
+      <clipPath id="tw-tank"><path d="M176 77L710 96V240H176z" /></clipPath>
+    </defs>
+    <text x="20" y="30" class="dir">Nose</text><path d="M64 25H22m0 0" stroke="none" /><path d="M116 25H66l8 -5m-8 5l8 5" fill="none" stroke="var(--silver-3)" stroke-width="1.5" />
+    <path d="M96 74L710 96V240H96z" fill="var(--deep)" />
+    <text x="136" y="172" text-anchor="middle" class="small">Dry</text><text x="136" y="189" text-anchor="middle" class="small">bay</text>
+    <g clip-path="url(#tw-tank)">
+      <rect data-floor x="176" y="196" width="534" height="44" fill="url(#tw-heat)" opacity="0" />
+      <rect x="176" y="234" width="534" height="6" fill="#d99a2b" />
+      <g data-dots fill="#f2b441">{dots.map((d) => <circle cx={d.x.toFixed(1)} cy={d.y.toFixed(1)} r="2.4" opacity="0" />)}</g>
+      <circle data-flame cx="350" cy="180" r="0" fill="url(#tw-flame)" />
+    </g>
+    <path d="M96 74L710 96M96 240H710" stroke="var(--silver-2)" stroke-width="4" />
+    {beams.map((b) => { const top = 74 + ((b.x - 96) * 22) / 614; return b.n === 'Beam 3'
+      ? <g data-beam><line x1={b.x} x2={b.x} y1={top} y2="240" stroke="var(--silver-1)" stroke-width="5" /></g>
+      : <line data-b={b.n} x1={b.x} x2={b.x} y1={top} y2="240" stroke="var(--silver-2)" stroke-width="4" stroke-dasharray={['Front spar', 'Rear spar'].includes(b.n) ? undefined : '34 7'} />; })}
+    {beams.map((b, i) => <text x={b.x} y="54" text-anchor="middle" class:list={['small', { value: b.n === 'Beam 3' }]}>{b.n}</text>)}
+    <g data-heat opacity="0">{[250, 330, 410, 520, 600, 660].map((x) => <path d={`M${x} 284q-9 -10 0 -19t0 -19`} fill="none" stroke="var(--mark)" stroke-width="3" stroke-linecap="round" />)}</g>
+    {[[230, 210], [500, 200]].map(([x, w]) => <g><rect x={x} y="290" width={w} height="44" rx="8" fill="var(--surface-3)" stroke="var(--mark)" stroke-width="2" /><text x={x + w / 2} y="318" text-anchor="middle">Air conditioning pack</text></g>)}
+    <text x="96" y="318">Heat source</text>
+  </svg>
+  <dl class="gauges"><div><dt>Altitude</dt><dd data-alt>0 ft</dd></div><div><dt>Vapor temperature</dt><dd data-temp>Heating</dd></div>
+    <div class="mix"><dt>Mixture strength</dt><dd data-mix>Not sampled</dd><div class="bar"><i data-mixbar></i><s></s></div><small>Line marks the lean limit, 0.030</small></div>
+    <div class="mix"><dt>Pressure rise</dt><dd data-p>0 psi</dd><div class="bar"><i data-pbar></i><s class="fail"></s></div><small>Line marks 20 psi, lowest failure estimate</small></div></dl>
+  <div class="say" aria-live="polite"><h3 data-head>{steps[0].head}</h3><p data-text>{steps[0].text}</p></div>
+  <div class="controls"><button type="button" class="button" data-play>Play</button><input type="range" min="0" max={END} step="0.05" value="0" aria-label="Position in the sequence" data-seek /></div>
+  <p class="chart-note">Drawing, not to scale. Temperatures and mixture strengths are vapor samples from a 1997 test flight that repeated the conditions of Flight 800. The pressure and the order of failure are estimates. The burning is slowed down many times.</p>
+</figure>
+<style>
+  .chart .cut { min-width: 0; } .chart .cut text { font-size: 16px; } .chart .cut .small { font-size: 14.5px; } .chart .cut .dir { font-size: 15px; }
+  .gauges { display: grid; grid-template-columns: 1fr 1fr 1.5fr 1.5fr; gap: 18px 30px; margin: 18px 0 0; } dt { color: var(--ink-2); font-size: 0.95rem; } dd { margin: 4px 0 0; font: 640 clamp(1.7rem, 2.6vw, 2.3rem)/1 var(--display); font-variant-numeric: tabular-nums; }
+  .bar { position: relative; height: 10px; margin-top: 10px; background: var(--surface-3); } .bar i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--mark); } .bar s { position: absolute; inset-block: -4px; left: 42.9%; width: 2px; background: var(--silver-1); } .bar s.fail { left: 66.7%; } small { display: block; margin-top: 8px; color: var(--ink-2); font-size: 0.85rem; }
+  .say { margin-top: 24px; min-height: 7.4em; } .say p { margin-top: 8px; max-width: 62ch; color: var(--ink-2); }
+  .controls { display: flex; align-items: center; gap: 20px; margin-top: 8px; } .controls .button { border: 0; font: 600 1rem var(--body); min-width: 112px; justify-content: center; cursor: pointer; } input { flex: 1; accent-color: var(--mark); min-height: 44px; }
+  @media (max-width: 760px) { .gauges { grid-template-columns: 1fr 1fr; } .say { min-height: 10em; } .chart .cut text, .chart .cut .small { font-size: 21px; } .chart .cut .small:not(.value) { display: none; } }
+</style>
+<script>
+  type Step = { t: number; head: string; text: string; alt: string; temp: string; mix: number | null; p: number };
+  document.querySelectorAll<HTMLElement>('.tank-replay').forEach((root) => {
+    const steps: Step[] = JSON.parse(root.dataset.steps!), end = Number(root.dataset.end), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const $ = <T extends Element>(q: string) => root.querySelector<T>(q)!;
+    const dots = [...root.querySelectorAll('[data-dots] circle')], play = $<HTMLButtonElement>('[data-play]'), seek = $<HTMLInputElement>('[data-seek]');
+    const clamp = (v: number) => Math.min(1, Math.max(0, v)), ease = (v: number) => v * v * (3 - 2 * v);
+    let t = 0, last = 0, running = false;
+    const draw = () => {
+      const i = steps.findLastIndex((s) => s.t <= t + 1e-6), s = steps[i], n = steps[i + 1] ?? s, u = n === s ? 0 : clamp((t - s.t) / (n.t - s.t));
+      const heat = clamp(t / 4), burn = clamp((t - 18) / 6), fall = ease(clamp((t - 24) / 1.6));
+      const m = t < 6 ? (t / 6) * 0.034 : t < 14 ? s.mix! + ((n.mix ?? s.mix!) - s.mix!) * u : 0.054, p = t < 18 ? 0 : s.p + (n.p - s.p) * u;
+      $('[data-head]').textContent !== s.head && ($('[data-head]').textContent = s.head, $('[data-text]').textContent = s.text);
+      $('[data-alt]').textContent = s.alt; $('[data-temp]').textContent = s.temp; $('[data-mix]').textContent = t < 6 ? 'Not sampled' : m.toFixed(3); $('[data-p]').textContent = `${Math.round(p)} psi`;
+      $<HTMLElement>('[data-mixbar]').style.width = `${t < 6 ? 0 : (m / 0.07) * 100}%`; $<HTMLElement>('[data-pbar]').style.width = `${(p / 30) * 100}%`;
+      $('[data-heat]').setAttribute('opacity', String(heat * (running && !still ? 0.75 + 0.25 * Math.sin(t * 5) : 1))); $('[data-floor]').setAttribute('opacity', String(heat * 0.8));
+      const r = burn * 400, show = (m / 0.054) * dots.length;
+      dots.forEach((d, k) => { const x = Number(d.getAttribute('cx')), y = Number(d.getAttribute('cy')), burned = burn > 0 && Math.hypot(x - 350, y - 180) < r * 0.8; d.setAttribute('opacity', k < show && !burned ? '0.9' : '0'); });
+      $('[data-flame]').setAttribute('r', r.toFixed(1)); $('[data-beam]').setAttribute('transform', `rotate(${-28 * fall} 176 240)`);
+      const hot = p >= 20 ? 'var(--mark)' : 'var(--silver-1)'; $('[data-beam] line').setAttribute('stroke', hot); $('[data-b="Front spar"]').setAttribute('stroke', fall > 0.95 ? 'var(--mark)' : 'var(--silver-2)');
+      seek.value = String(t); play.textContent = running ? 'Pause' : t >= end ? 'Replay' : 'Play';
+    };
+    const step = (now: number) => { if (!running) return; t = Math.min(end, t + Math.max(0, now - last) / 1000); last = now; if (t >= end) running = false; draw(); if (running) requestAnimationFrame(step); };
+    play.addEventListener('click', () => {
+      // With reduced motion the button moves one step at a time.
+      if (still) { const n = steps.find((s) => s.t > t + 1e-6); t = n ? (n.t === 24 ? end : n.t) : 0; draw(); play.textContent = t >= end ? 'Start again' : 'Next step'; return; }
+      running = !running; if (running) { if (t >= end) t = 0; last = performance.now(); requestAnimationFrame(step); } draw();
+    });
+    seek.addEventListener('input', () => { running = false; t = Number(seek.value); draw(); });
+    draw(); if (still) play.textContent = 'Next step';
+  });
+</script>

@@ -1,0 +1,14 @@
+---
+// Vapor samples from three sample sets in July 1997, NTSB Exhibit 20G, Table 3-10: [altitude in thousand ft, fuel-air mass ratio].
+import F from '../charts/ChartFrame.astro';
+const S: [string, string, [number, number][]][] = [['Sample set 1', 'var(--silver-3)', [[0, 0.030], [10.3, 0.045], [14.1, 0.049]]], ['Sample set 2, repeat of Flight 800', 'var(--mark)', [[0, 0.034], [10.1, 0.046], [14.1, 0.054]]], ['Sample set 3', '#f2b441', [[0, 0.028], [10, 0.036], [14.6, 0.048]]]];
+const W = 760, H = 330, L = 56, R = 20, T = 14, B = 44, x = (a: number) => L + ((W - L - R) * a) / 15, y = (f: number) => T + ((H - T - B) * (0.06 - f)) / 0.04;
+---
+<F title="Fuel vapor in the tank air, measured in flight" legend={S.map(([label, color]) => ({ label, color }))} note="Mass of fuel vapor per unit mass of air. The points are samples. The lines only join them.">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="In all three sample sets the mixture became 59 to 71 percent stronger between taxi and about 14,000 feet.">
+    <rect x={L} y={y(0.03)} width={W - L - R} height={H - B - y(0.03)} fill="var(--surface-3)" opacity=".6" /><text x={W - R - 8} y={y(0.03) + 22} text-anchor="end">Too lean to burn</text>
+    {[0.02, 0.03, 0.04, 0.05, 0.06].map((v) => <g><line class="grid" x1={L} x2={W - R} y1={y(v)} y2={y(v)} /><text x={L - 8} y={y(v) + 5} text-anchor="end">{v.toFixed(2)}</text></g>)}
+    {S.map(([n, c, p]) => <g><path class="ln" d={`M${p.map(([a, f]) => `${x(a)} ${y(f)}`).join('L')}`} stroke={c} style={n.includes('800') ? 'stroke-width:4' : ''} />{p.map(([a, f]) => <circle cx={x(a)} cy={y(f)} r="7" fill={c} class="ring" data-tip={`${n}, ${(a * 1000).toLocaleString('en-US')} ft: ${f.toFixed(3)}`} />)}</g>)}
+    {[0, 5, 10, 15].map((a) => <text x={x(a)} y={H - 14} text-anchor={a === 0 ? 'start' : a === 15 ? 'end' : 'middle'}>{a === 0 ? 'Taxi' : `${a},000 ft`}</text>)}
+  </svg>
+</F>
