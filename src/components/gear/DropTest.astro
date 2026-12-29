@@ -1,0 +1,38 @@
+---
+// Drop test of the sized strut. The integration is drop() in model.ts and runs in the browser.
+import { strut } from './model';
+const W = 760, H = 380, L = 62, R = 18, T = 18, B = 50, X = 0.42, Y = 320;
+const x = (s: number) => L + ((W - L - R) * s) / X, y = (f: number) => T + (H - T - B) * (1 - f / Y);
+---
+<figure class="chart droptest" data-w={W}>
+  <figcaption class="chart-title">Drop test: load on the strut against stroke</figcaption>
+  <div class="top"><label for="sink">Sink rate at touchdown</label><output data-v>10.0 ft/s</output><input id="sink" type="range" min="1" max="14" step="0.5" value="10" data-sink /></div>
+  <div class="scroll"><svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Load against stroke for the chosen sink rate, with the gas spring curve beneath it.">
+    {[0, 80, 160, 240, 320].map((v) => <g><line class="grid" x1={L} x2={W - R} y1={y(v)} y2={y(v)} /><text x={L - 10} y={y(v) + 5} text-anchor="end">{v}</text></g>)}
+    {[0, 100, 200, 300, 400].map((v) => <text x={x(v / 1000)} y={H - 26} text-anchor="middle">{v}</text>)}<text x={(L + W - R) / 2} y={H - 6} text-anchor="middle">Strut stroke (mm). Load in kN</text>
+    <line x1={x(strut.S)} x2={x(strut.S)} y1={y(0)} y2={y(Y)} stroke="var(--silver-3)" stroke-dasharray="6 5" /><text x={x(strut.S) - 8} y={y(0) - 12} text-anchor="end">End of stroke</text>
+    <path data-area fill="var(--mark)" opacity=".16" /><path data-gas class="ln" stroke="var(--silver-2)" stroke-dasharray="7 5" /><path data-load class="ln" stroke="var(--mark)" style="stroke-width:3" /><circle data-peak r="6" fill="var(--mark)" class="ring" />
+  </svg></div>
+  <ul class="legend"><li><i class="line" style="background:var(--mark)"></i>Gas plus orifice</li><li><i class="line" style="background:var(--silver-2)"></i>Gas alone</li></ul>
+  <dl class="out"><div><dt>Peak strut load</dt><dd data-o="F"></dd></div><div><dt>Stroke used</dt><dd data-o="s"></dd></div><div><dt>Gear load factor</dt><dd data-o="n"></dd></div><div><dt>Strut efficiency</dt><dd data-o="e"></dd></div></dl>
+  <p class="chart-note" data-say aria-live="polite"></p>
+</figure>
+<style>
+  .top { display: grid; grid-template-columns: auto 1fr; gap: 4px 18px; align-items: baseline; margin-bottom: 14px; } .top output { font: 640 1.9rem/1 var(--display); } .top input { grid-column: 1 / -1; width: 100%; min-height: 44px; accent-color: var(--mark); }
+  .chart .legend { margin-top: 12px !important; } .out { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 16px 24px; margin: 16px 0 0; } .out dt { color: var(--ink-2); font-size: 0.95rem; } .out dd { margin: 0; font: 640 2.1rem/1.05 var(--display); font-variant-numeric: tabular-nums; }
+</style>
+<script>
+  import { airForce, drop, strut } from './model';
+  const root = document.querySelector<HTMLElement>('.droptest')!, $ = <T extends Element>(q: string) => root.querySelector<T>(q)!, sink = $<HTMLInputElement>('[data-sink]');
+  const x = (s: number) => 62 + (680 * s) / 0.42, y = (f: number) => 18 + 312 * (1 - Math.min(f, 320e3) / 320e3), pt = (s: number, f: number) => `${x(s).toFixed(1)} ${y(f).toFixed(1)}`;
+  let gas = ''; for (let s = 0; s <= 0.4 && airForce(s) < 320e3; s += 0.004) gas += `${gas ? 'L' : 'M'}${pt(s, airForce(s))}`; $('[data-gas]').setAttribute('d', gas);
+  const draw = () => {
+    const ft = Number(sink.value), r = drop(ft * 0.3048), live = r.out.filter((p) => p.s > 0), top = live.reduce((a, b) => (b.F > a.F ? b : a), live[0]);
+    const end = live.findIndex((p) => p.s >= r.smax - 1e-4), run = live.slice(0, end + 1); const d = run.map((p, i) => `${i ? 'L' : 'M'}${pt(p.s, p.F)}`).join('');
+    $('[data-load]').setAttribute('d', d); $('[data-area]').setAttribute('d', `${d}L${x(run[run.length - 1].s)} ${y(0)}L${x(0)} ${y(0)}Z`); $('[data-peak]').setAttribute('cx', String(x(top.s))); $('[data-peak]').setAttribute('cy', String(y(top.F)));
+    const set = (k: string, v: string) => { $(`[data-o="${k}"]`).textContent = v; };
+    set('F', `${Math.round(r.Fmax / 1000)} kN`); set('s', `${Math.round(Math.min(r.smax, strut.S) * 1000)} mm`); set('n', r.n.toFixed(2)); set('e', `${Math.round(r.eff * 100)}%`); $('[data-v]').textContent = `${ft.toFixed(1)} ft/s`;
+    $('[data-say]').textContent = r.bottomed ? 'The strut reaches the end of its stroke. The rest of the energy goes straight into the structure.' : ft > 10 ? 'Above the 10 ft/s limit case. The rule asks for no failure at 12 ft/s.' : ft === 10 ? 'The limit case in 14 CFR 25.473: 10 ft/s at design landing weight.' : ft <= 3 ? 'Close to an ordinary airline touchdown.' : 'Inside the limit case.';
+  };
+  sink.addEventListener('input', draw); draw();
+</script>

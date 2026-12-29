@@ -1,0 +1,86 @@
+---
+// The clickable model. Text for each part is in parts.ts, dimensions and loads in model.ts, geometry in scene.ts.
+import { Image } from 'astro:assets';
+import { parts } from './parts';
+import { cases } from './model';
+import poster from '../../content/work/landing-gear/cover.webp';
+const kN = (v: number) => `${Math.round(Math.abs(v) / 1000)} kN`;
+const labels = Object.fromEntries(cases.map((c) => [c.id, { yoke: `${kN(Math.hypot(...c.O2))} at the trunnion`, cylinder: `${kN(c.axial)} compression`, drag: `${kN(c.drag)} ${c.drag > 0 ? 'tension' : 'compression'}`, brace: `${kN(c.brace)} ${c.brace > 0 ? 'tension' : 'compression'}`, wheels: `${kN(c.V)} up${c.H ? `, ${kN(c.H)} ${c.H > 0 ? 'aft' : 'forward'}` : ''}` }]));
+---
+<figure class="gear" data-parts={JSON.stringify(parts)} data-labels={JSON.stringify(labels)}>
+  <div class="stage" data-stage>
+    <Image src={poster} alt="Twin-wheel main landing gear seen from the front quarter" class="poster" widths={[800, 1600]} sizes="(max-width: 960px) 100vw, 1100px" loading="eager" />
+    {parts.map((p, i) => <button type="button" class="mark" data-mark={p.id} aria-label={`${i + 1}. ${p.name}`}><i>{i + 1}</i><span data-tag data-name={p.name}>{p.name}</span></button>)}
+    <div class="zoom"><button type="button" data-zoom="0.75" aria-label="Zoom in">+</button><button type="button" data-zoom="1.33" aria-label="Zoom out">−</button></div>
+    <p class="state" data-state>Loading the model</p>
+  </div>
+  <div class="ctl">
+    <div class="row"><button type="button" class="button" data-retract>Retract the gear</button><input type="range" min="0" max="100" value="0" step="0.5" aria-label="Gear travel, down to stowed" data-travel /><button type="button" class="button quiet" data-land>Land at 10 ft/s</button></div>
+    <div class="row cases" role="group" aria-label="Show load paths"><span>Load paths</span><button type="button" data-case="" aria-pressed="true">Off</button>{cases.map((c) => <button type="button" data-case={c.id} aria-pressed="false">{c.name}</button>)}</div>
+    <p class="legend2" data-legend hidden><i class="t"></i>Tension<i class="c"></i>Compression<span>Brightness follows the force.</span></p>
+  </div>
+  <div class="info">
+    <ol class="list">{parts.map((p, i) => <li><button type="button" data-part={p.id} aria-pressed="false"><b>{i + 1}</b>{p.name}</button></li>)}</ol>
+    <div class="panel" data-panel aria-live="polite">
+      <div data-empty><h3>Pick a part</h3><p>Click the model, a marker or a name. Drag to turn the view.</p></div>
+      <div data-full hidden><h3 data-f="name"></h3><p data-f="role"></p><dl data-f="key"></dl><h4>How it works</h4><p data-f="engineering"></p><h4>How it fails</h4><p data-f="fails"></p><button type="button" class="back" data-back>Back to the whole gear</button></div>
+    </div>
+  </div>
+  <figcaption class="chart-note">Study model inspired by the Q400 main gear. Pivot positions are scaled from photographs. Part shapes and the lock arrangement are simplified, and it is not manufacturer data.</figcaption>
+</figure>
+<style>
+  :global(.prose) figure.gear { margin-block: 1.4em 2em; }
+  .stage { position: relative; height: clamp(440px, 62vw, 740px); background: var(--deep); overflow: hidden; border: 1px solid var(--line); }
+  .stage :global(canvas) { position: absolute; inset: 0; display: block; cursor: grab; } .stage :global(canvas:active) { cursor: grabbing; }
+  :global(.prose) figure.gear .poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.8; } .stage.ready .poster { display: none; }
+  .mark { position: absolute; left: 0; top: 0; padding: 0; border: 0; background: none; color: var(--ink); font: 600 0.9rem/1 var(--body); cursor: pointer; visibility: hidden; } .ready .mark { visibility: visible; } .failed .mark, .failed :global(canvas) { visibility: hidden !important; }
+  .mark i { position: absolute; left: -13px; top: -13px; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: #17181dd9; box-shadow: inset 0 0 0 1px var(--silver-3); font-style: normal; font-size: 0.82rem; font-variant-numeric: tabular-nums; transition: background 0.2s, box-shadow 0.2s; }
+  .mark i::after { content: ''; position: absolute; inset: -8px; } .mark span { position: absolute; left: 20px; top: -13px; padding: 6px 9px; background: #17181df0; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.2s; } .mark.flip span { left: auto; right: 20px; }
+  .mark:hover span, .mark:focus-visible span, .mark.on span, .mark.load span { opacity: 1; } .mark:hover, .mark.on { z-index: 3; } .mark:hover i, .mark.on i { background: var(--red); box-shadow: 0 0 18px var(--mark); }
+  .picked .mark:not(.on) i { opacity: 0.45; } .loaded .mark:not(.load) { visibility: hidden; }
+  .zoom { position: absolute; right: 14px; bottom: 14px; display: grid; gap: 4px; } .zoom button { width: 44px; height: 44px; border: 0; background: #22242bd9; color: var(--ink); font: 400 1.5rem/1 var(--body); cursor: pointer; } .zoom button:hover { background: var(--red); }
+  .state { position: absolute; left: 18px; bottom: 16px; color: var(--ink-2); font-size: 0.95rem; font-variant-numeric: tabular-nums; pointer-events: none; }
+  .ctl { background: var(--surface); padding: 16px clamp(16px, 2vw, 24px); display: grid; gap: 12px; } .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; } .row input { flex: 1 1 160px; min-height: 44px; accent-color: var(--mark); } .row .button { border: 0; font: 600 1rem var(--body); cursor: pointer; justify-content: center; } .row .button.quiet { color: var(--ink); } [data-retract] { min-width: 168px; }
+  .cases { gap: 6px; } .cases span { color: var(--ink-2); margin-inline-end: 8px; } .cases button { min-height: 44px; padding: 0 14px; border: 0; background: var(--surface-3); color: var(--ink-2); font: 500 0.95rem var(--body); cursor: pointer; } .cases button:hover { color: var(--ink); } .cases button[aria-pressed='true'] { background: var(--ink); color: var(--deep); }
+  .legend2 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--ink-2); font-size: 0.95rem; } .legend2[hidden] { display: none; } .legend2 i { width: 18px; height: 4px; } .legend2 .t { background: #54d6ff; } .legend2 .c { background: var(--mark); margin-inline-start: 14px; } .legend2 span { margin-inline-start: 14px; }
+  .info { display: grid; grid-template-columns: minmax(210px, 270px) 1fr; background: var(--surface-2); } :global(.prose) .list { list-style: none; padding: 10px 0; margin: 0; background: var(--surface); } :global(.prose) .list li { margin: 0; }
+  .list button { display: flex; width: 100%; min-height: 44px; align-items: center; gap: 12px; padding: 8px clamp(16px, 2vw, 24px); border: 0; background: none; color: var(--ink-2); font: 400 1rem/1.25 var(--body); text-align: start; cursor: pointer; } .list b { width: 1.4em; color: var(--red-text); font-weight: 600; font-variant-numeric: tabular-nums; } .list button:hover { color: var(--ink); } .list button[aria-pressed='true'] { color: var(--ink); background: var(--surface-3); }
+  .panel { padding: clamp(20px, 2.6vw, 34px); min-height: 440px; } .panel h3 { margin: 0 0 12px; font-size: clamp(1.9rem, 2.6vw, 2.5rem); } .panel h4 { margin: 20px 0 4px; font: 600 1rem/1.3 var(--body); color: var(--red-text); } .panel p { color: var(--ink-2); max-width: 58ch; }
+  .panel dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px 24px; margin: 20px 0 0; max-width: 520px; } .panel :global(dt) { color: var(--ink-2); font-size: 0.94rem; line-height: 1.3; } .panel :global(dd) { margin: 0; font: 640 1.9rem/1.05 var(--display); }
+  .back { margin-top: 22px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font: 600 1rem var(--body); text-decoration: underline; text-underline-offset: 0.25em; cursor: pointer; }
+  @media (min-width: 1200px) { .gear { width: min(calc(100vw - 2 * var(--gutter) - 230px - clamp(32px, 5vw, 88px)), 1122px); } }
+  @media (max-width: 760px) { .stage { height: 118vw; max-height: 560px; } .info { grid-template-columns: 1fr; } .panel { order: -1; min-height: 0; } :global(.prose) .list { display: grid; grid-template-columns: 1fr 1fr; } .list button { padding-inline: 14px; } .row .button { flex: 1 1 45%; } .row input { order: 3; flex-basis: 100%; } .mark i { width: 22px; height: 22px; left: -11px; top: -11px; font-size: 0.75rem; } .loaded .mark span { font-size: 0.78rem; padding: 4px 6px; } }
+</style>
+<script>
+  import type { Part } from './parts';
+  const root = document.querySelector<HTMLElement>('.gear')!, $ = <T extends Element = HTMLElement>(q: string) => root.querySelector<T>(q)!, $$ = (q: string) => [...root.querySelectorAll<HTMLElement>(q)];
+  const parts: Part[] = JSON.parse(root.dataset.parts!), labels: Record<string, Record<string, string>> = JSON.parse(root.dataset.labels!);
+  const stage = $('[data-stage]'), state = $('[data-state]'), slider = $<HTMLInputElement>('[data-travel]'), retract = $('[data-retract]');
+  type View = ReturnType<typeof import('./scene').start>; let view: View | null = null, wanted: string | null = null, up = false;
+  const show = (id: string | null) => {
+    const p = parts.find((x) => x.id === id); stage.classList.toggle('picked', !!p); $('[data-empty]').hidden = !!p; $('[data-full]').hidden = !p;
+    $$('[data-mark]').forEach((m) => m.classList.toggle('on', m.dataset.mark === id)); $$('[data-part]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.part === id)));
+    if (!p) return; for (const k of ['name', 'role', 'engineering', 'fails'] as const) $(`[data-f="${k}"]`).textContent = p[k];
+    $('[data-f="key"]').replaceChildren(...p.key.map(([a, b]) => { const d = document.createElement('div'), t = document.createElement('dt'), v = document.createElement('dd'); t.textContent = a; v.textContent = b; d.append(t, v); return d; }));
+  };
+  const tags = (id: string) => { stage.classList.toggle('loaded', !!id); $('[data-legend]').hidden = !id; $$('[data-case]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.case === id)));
+    $$('[data-mark]').forEach((m) => { const s = labels[id]?.[m.dataset.mark!], t = m.querySelector<HTMLElement>('[data-tag]')!; m.classList.toggle('load', !!s); t.textContent = s ?? t.dataset.name!; }); };
+  const pick = (id: string | null) => { if (view) { tags(''); view.setCase(null); view.select(id); } else { wanted = id; show(id); } };
+  $$('[data-part], [data-mark]').forEach((b) => b.addEventListener('click', () => { const id = b.dataset.part ?? b.dataset.mark!; pick(b.classList.contains('on') || b.getAttribute('aria-pressed') === 'true' ? null : id); if (b.dataset.part && innerWidth <= 760) stage.scrollIntoView({ block: 'start', behavior: 'smooth' }); }));
+  $('[data-back]').addEventListener('click', () => pick(null)); root.addEventListener('keydown', (e) => { if (e.key === 'Escape') pick(null); });
+  $$('[data-zoom]').forEach((b) => b.addEventListener('click', () => view?.zoomBy(Number(b.dataset.zoom))));
+  $$('[data-case]').forEach((b) => b.addEventListener('click', () => { up = false; retract.textContent = 'Retract the gear'; tags(b.dataset.case!); view?.setCase(b.dataset.case || null); }));
+  retract.addEventListener('click', () => { if (!view) return; up = !up; tags(''); retract.textContent = up ? 'Extend the gear' : 'Retract the gear'; view.travelTo(up ? 1 : 0); });
+  slider.addEventListener('input', () => { if (!view) return; tags(''); up = Number(slider.value) > 50; retract.textContent = up ? 'Extend the gear' : 'Retract the gear'; view.setTravel(Number(slider.value) / 100); });
+  $('[data-land]').addEventListener('click', () => { up = false; retract.textContent = 'Retract the gear'; tags(''); view?.land(3.048); });
+  const load = async () => {
+    try {
+      const { start } = await import('./scene');
+      view = start(stage, { reduced: matchMedia('(prefers-reduced-motion: reduce)').matches, onPick: show, onFrame: ({ travel, load, busy }) => {
+        if (document.activeElement !== slider || busy) slider.value = String(travel * 100);
+        const s = travel === 0 ? (busy ? `Wheel load ${Math.round(load / 1000)} kN, seven times slower than real` : 'Down and locked') : travel < 0.08 ? 'Unlocking' : travel < 1 ? `Folding, ${Math.round(((travel - 0.08) / 0.92) * 100)}%` : 'Stowed'; if (state.textContent !== s) state.textContent = s; } });
+      stage.classList.add('ready'); if (wanted) view.select(wanted);
+    } catch { stage.classList.add('failed'); state.textContent = 'This browser cannot draw the 3D model. The part list below still works.'; }
+  };
+  new IntersectionObserver(([e], io) => { if (e.isIntersecting) { io.disconnect(); load(); } }, { rootMargin: '400px' }).observe(stage);
+</script>

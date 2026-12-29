@@ -1,0 +1,12 @@
+---
+import { checks, sections as s, steel, stress as q } from './model';
+const mm = (t: { D: number; w: number }) => `${Math.round(t.D * 1000)} × ${Math.round(t.w * 1000)} mm`, MPa = (v: number) => Math.round(v / 1e6), f = (v: number) => (steel.Ftu / (1.5 * v)).toFixed(1);
+const rows = [
+  ['Cylinder at the drag strut joint', 'Hard braking', mm(s.cylinder), `${Math.round(q.cylinder.M / 1000)} kN·m`, q.cylinder.s],
+  ['Axle at the piston', 'Landing, 10 ft/s', mm(s.axle), `${Math.round(q.axle.M / 1000)} kN·m`, q.axle.s],
+  ['Drag strut tube', 'Wheel spin-up', mm(s.dragStrut), `${Math.round(q.drag.F / 1000)} kN`, q.drag.s],
+  ['Brace link', 'Wheel spin-up', mm(s.braceLink), `${Math.round(-q.brace.F / 1000)} kN`, q.brace.s],
+  ['Cylinder wall, hoop', 'Landing, 10 ft/s', mm(s.cylinder), `${(q.hoop.p / 1e6).toFixed(0)} MPa oil`, checks.lame],
+] as [string, string, string, string, number][];
+---
+<div class="scroll"><table><thead><tr><th>Part</th><th>Governing case</th><th>Tube, outside × wall</th><th>Load</th><th>Stress</th><th>Strength ÷ ultimate load</th></tr></thead><tbody>{rows.map((r) => <tr><td>{r[0]}</td><td>{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td><td>{MPa(r[4])} MPa</td><td>{f(r[4])}</td></tr>)}</tbody></table></div>

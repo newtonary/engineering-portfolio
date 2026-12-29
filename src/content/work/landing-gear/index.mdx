@@ -1,0 +1,291 @@
+---
+title: 'Main Landing Gear: Loads, Shock Strut and Four-Bar Retraction'
+division: applied-mechanics
+entry: 2
+status: complete
+theme: { ground: '#141519', mark: '#8f62ff', text: '#b9a2ff', button: '#6a45d6' }
+goal: To work out how a twin-wheel main gear takes a landing, folds into a nacelle, and stays locked down.
+summary: 'An engineering study of a twin-wheel main landing gear modelled on the Q400, with a 3D model that opens part by part. It sizes the shock strut, solves the retraction linkage with Grashof’s rule, and traces landing and braking loads into the airframe.'
+discipline: 'Landing gear loads and kinematics'
+outcome: The retraction loop satisfies Grashof’s rule and cannot lock itself. A second loop that fails the rule supplies the dead point that holds the gear down.
+cover: ./cover.webp
+coverAlt: Computer model of a twin-wheel main landing gear in titanium and graphite with violet light
+coverCredit: Study model inspired by the Q400 main gear. Drawn for this page, not manufacturer data.
+facts:
+  - { label: Date, value: December 2026 }
+  - { label: Subject, value: 'Q400 (DHC-8-400) main landing gear, one side' }
+  - { label: Type, value: 'Independent study with an interactive model. Not peer reviewed.' }
+  - { label: Basis, value: 'Airport planning manual, type certificate data sheet, TSB A14W0177, Danish and UK reports, 14 CFR 25' }
+results:
+  - { value: 194 kN, label: 'peak strut load in a 10 ft/s landing' }
+  - { value: 387 kN, label: 'drag strut tension while the tyres spin up' }
+  - { value: 155 mm, label: 'margin by which the main loop passes Grashof’s rule' }
+  - { value: 14.5 kN, label: 'rotating force from one burst tyre at 1,215 rpm' }
+methods:
+  - Four-bar position analysis
+  - Grashof classification
+  - Virtual work
+  - Two-mass drop simulation
+  - Static equilibrium of linkages
+  - Dimensions scaled from photographs
+---
+import GearModel from '../../../components/gear/GearModel.astro';
+import Travel from '../../../components/gear/Travel.astro';
+import FourBar from '../../../components/gear/FourBar.astro';
+import DropTest from '../../../components/gear/DropTest.astro';
+import LoadCases from '../../../components/gear/LoadCases.astro';
+import Checks from '../../../components/gear/Checks.astro';
+import Stress from '../../../components/gear/Stress.astro';
+
+## Assumptions
+
+Every number on this page rests on the statements below. They come first because a reader should know what to doubt before reading a result.
+
+| | Assumption | Where it could fail |
+|---|---|---|
+| **Geometry** | | |
+| 1 | The gear moves in one plane, with rigid links and pins that have no play or friction. | Side load and worn bushings |
+| 2 | Pivots read from a photograph are good to 50 mm. | Perspective, hidden pins |
+| 3 | The locked brace knee sits 6 mm past straight. | Not published for this gear |
+| **Landing** | | |
+| 4 | Both main gears touch together, each stops half the landing weight, and lift equals weight. | Bank, bounce, lift dumped early |
+| 5 | The gas follows a polytropic law with exponent 1.1. | Gas and oil that stay separate, near 1.35 |
+| 6 | The oil is incompressible and its flow is turbulent, so damping grows with speed squared at one constant orifice. | Metering pins, foaming, cold oil |
+| 7 | The strut bearings slide without friction. | Drag load that bends the piston |
+| 8 | The tyres are linear springs without damping. | Deflection near the rim |
+| 9 | 260 kg moves with the axle. The airframe above is rigid. | Wing bending |
+| **Loads** | | |
+| 10 | Members are in static equilibrium at the peak load. | Vibration of the gear itself |
+| 11 | Tyre friction is 0.8 until the wheels reach runway speed, with 11 kg·m² of inertia per axle. | Wet runway, different brakes |
+| **Strength and failure** | | |
+| 12 | Tubes are straight, elastic and made of 300M steel in sizes I chose. | Joints, holes, corrosion, fatigue |
+| 13 | A burst tyre acts as one unbalanced mass at steady speed. | Loose tread striking the gear |
+
+## Do the Assumptions Hold?
+
+I checked each main result by at least one route that does not share the first route’s method. Where the routes disagree, the conclusion changes and I say so.
+
+<Checks />
+
+### The photograph
+
+The tyre is my ruler, so I tested it on lengths it did not set. The bottom of the nacelle comes out at 2.03 m, against 2.07 to 2.16 m in the planning manual. The wheelbase comes out at 13.6 m, against 13.94 m. Both are short by 2 to 6%, which fits a camera that is not exactly side-on. In a second photograph of another airplane, the drag strut leans 37.4° from vertical, against 37.1° in the first and 38.9° in the model.
+
+### The strut model
+
+I changed one input at a time at 10 ft/s. The baseline peak is 194 kN.
+
+| Input changed | Peak strut load | Effect |
+|---|---|---|
+| Gas exponent 1.0 or 1.35 | 194 or 197 kN | Up to 1% |
+| Axle mass 160 or 360 kg | 193 or 196 kN | 1% |
+| Tyre stiffness down or up 15% | 188 or 200 kN | 3% |
+| Damping down or up 50% | 236 or 226 kN | Up to 22% |
+
+The gas law hardly matters. The orifice does. Both changes to the damping raise the load, so the baseline is close to the best a constant orifice can do. **194 kN is a lower estimate, and 194 to 236 kN is a fair range.**
+
+### Two results that changed
+
+**Braking is not the worst case.** I first took hard braking as the largest drag load, because the planning manual gives it. A tyre that touches down without turning also sees full friction until it spins up. With 11 kg·m² that takes 48 ms, and the drag strut reaches 387 kN against 347 kN. Between 8 and 14 kg·m² the range is 351 to 409 kN, so spin-up governs across the range. The 25% drag case in the rule gives only 196 kN and is not a substitute for it.
+
+**The brace is not always in compression.** In the ordinary cases the load presses the lock shut. The sign reverses if a forward load passes 67% of the vertical load. After spin-up the gear springs forward. If it returned all of the spin-up load, the brace would carry 20 kN of tension, which pulls the knee toward straight. Damping makes the real rebound smaller, but the margin is thin and the springs have to cover it.
+
+### What I could not check
+
+The knee offset, the stiffness of the lock springs and the vibration modes of the gear have no second source. Conclusions about the lock therefore rest on direction, not on size. The direction depends only on which side of straight the knee sits.
+
+## Take It Apart
+
+<GearModel />
+
+## The Gear and Its Job
+
+The Q400 is a high-wing turboprop. Its main gear hangs from the engine nacelles, so each leg spans about two metres from the nacelle to the runway and still has to fold into the space behind the engine. Each leg carries two wheels on one axle and retracts aft.
+
+It has four jobs. It absorbs the vertical speed at touchdown, passes braking into the wing, holds the airplane up while parked, and disappears in flight.
+
+| Published value | Figure | Source |
+|---|---|---|
+| Maximum landing weight | 28,123 kg (62,000 lb) | [1] |
+| Largest static load on one main gear | 134 kN (30,169 lb) | [2] |
+| Largest braking load on one main gear, friction 0.8 | 107 kN (24,135 lb) | [2] |
+| Tyres, optional size | 34 × 10.75-16 at 141 psi loaded | [1], [2] |
+| Distance between tyre centres | 496 mm (19.54 in) | [2] |
+| Rated load of a 16-ply tyre in this size | 73 kN (16,500 lb) at 145 psi | [3] |
+| Hydraulic pressure on the actuator | 3,000 psi | [4], [5] |
+
+Pivot positions are not published. I measured them from a photograph, as described under the assumptions.
+
+### Why two wheels
+
+Two tyres halve the load on each contact patch and keep one tyre working if the other fails. At taxi weight each tyre carries 67 kN, which is 91% of its rating. The cost is bending in the axle, because each tyre sits 248 mm to one side of the piston.
+
+## Folding the Gear
+
+Seen from the side, the gear is a four-bar linkage. The nacelle is the fixed link. The yoke swings from the nacelle, the shock strut hangs from the yoke, and the drag strut ties the lower end of the shock strut to the forward wheel well.
+
+| Link | Role | Length between pins |
+|---|---|---|
+| Yoke | Crank | 0.75 m |
+| Nacelle | Fixed link | 1.43 m |
+| Shock strut, upper pin to drag strut pin | Coupler | 1.66 m |
+| Drag strut | Output | 2.18 m |
+
+As the yoke turns 76° forward, the shock strut turns 74° the other way. The wheel moves 1.25 m aft and 2.7 m up. The TSB describes the same motion on the real airplane, with the brace folding upward to move the bottom of the yoke forward [4].
+
+<Travel />
+
+### Grashof’s rule
+
+A four-bar loop has a link that can turn fully only if the shortest and longest links together are no longer than the other two.
+
+$$
+s + l \le p + q
+$$
+
+$$
+0.750 + 2.183 = 2.933 \;\le\; 1.432 + 1.656 = 3.088 \text{ m}
+$$
+
+The gear passes with 155 mm to spare. The shortest link is the yoke and it is joined to the fixed link, so the loop is a crank rocker with the yoke as crank.
+
+I moved every pivot at random by up to 50 mm in each direction, 20,000 times. The result held in 98.7% of the trials.
+
+This has a consequence for safety. **A crank never reaches a dead point.** Nothing in the main loop stops the yoke from turning, so the loop cannot hold the airplane up. Another part has to.
+
+<FourBar />
+
+### Where to push
+
+The transmission angle is the angle between the shock strut and the drag strut. Designers usually keep it above 40° when one link drives another. Here it starts at 31° and falls to 13° at about 69% of travel. A push through that joint would mostly load the pins.
+
+The airplane avoids the problem. Its actuator sits between the yoke and the top of the shock strut [5] and closes the angle between them directly. By virtual work, the pull it needs is
+
+$$
+F = \frac{\mathrm{d}(mgh)}{\mathrm{d}L}
+$$
+
+For an assumed 420 kg of moving parts, the best lever angles I found keep the pull between 26 and 36 kN. At 3,000 psi that takes about 17 cm² of piston area. The mass is the weak point. Landing gear is usually 3 to 6% of takeoff weight [8], and the upper end would nearly double the pull.
+
+## Locking It Down
+
+The stabilizer brace runs from the forward wheel well to the yoke in two hinged halves [4]. With the yoke and the nacelle it forms a second four-bar loop. Its links are 0.56, 0.57, 0.59 and 1.20 m.
+
+$$
+0.560 + 1.204 = 1.764 \;>\; 0.572 + 0.589 = 1.161 \text{ m}
+$$
+
+This loop fails Grashof’s rule by 603 mm. No link can turn fully, so the loop must stop at a dead point, where the two halves of the brace lie in a straight line. The gear parks there. The first loop moves the gear and the second one stops it.
+
+The knee sits slightly past straight, against a stop. Load on the wheel compresses the brace, and compression pushes the knee further into the stop. The sideways push is small.
+
+$$
+F_\text{knee} = P\,h\left(\frac{1}{a} + \frac{1}{b}\right)
+$$
+
+With the knee 6 mm past centre, a brace load of 231 kN gives 4.9 kN at the knee, about 2%. That is all the lock links have to react.
+
+The same equation shows the hazard. Move the knee 6 mm to the other side of the line and the force has the same size and the opposite sign. The load that held the lock now opens it.
+
+## Meeting the Runway
+
+The certification rule sets a descent rate of 10 ft/s (3.05 m/s) at landing weight [6] and a reserve test at 12 ft/s without failure [7]. The first case puts 65 kJ into each leg in about a quarter of a second.
+
+I sized the strut with standard preliminary rules [8]: 1,500 psi of gas pressure when parked, a quarter of that when extended, and three times that when compressed. The static load then fixes the bore at 129 mm. I assumed a stroke of 400 mm. Gas is the spring. Oil forced through an orifice is the damper.
+
+$$
+F = p_0 A\left(\frac{V_0}{V_0 - A s}\right)^{n} + C\,\dot{s}\,|\dot{s}|
+$$
+
+The form follows Milwitzky and Cook [9]. I solved it with two moving masses, a linear tyre and lift equal to weight. The damping constant is equivalent to an orifice about 19 mm across.
+
+<DropTest />
+
+At 10 ft/s the strut uses 339 mm, the load peaks at 194 kN and the gear load factor is 1.43. At 12 ft/s it uses 365 mm and does not bottom.
+
+The oil turns 34 kJ into heat, the gas stores 24 kJ and the tyres hold 7 kJ. These add up to the energy that went in, which checks the integration. The oil matters most, because a gear with gas alone would throw the airplane back into the air.
+
+## Where the Load Goes
+
+The shock strut carries vertical load well and fore-and-aft load badly. The drag strut supplies the missing direction. I took moments about the upper strut pin for the drag strut, then about the yoke pivot for the brace.
+
+<LoadCases />
+
+1. Friction governs the drag strut, not vertical load. Spin-up gives 387 kN and hard braking 347 kN, both with less vertical load than the landing peak.
+2. Braking bends the cylinder most, because its force acts at the ground, 0.66 m below the drag strut joint. Spin-up friction reaches the strut at the axle, which is higher.
+3. Spin-up and braking put the drag strut in tension, and a tie cannot buckle. A full rebound would compress it with 241 kN, a third of its Euler load.
+4. The brace is in compression in all five cases, so the load keeps the lock shut. A rebound stronger than 67% of the vertical load would reverse that.
+
+### Stress check
+
+The tube sizes below are mine, chosen to be plausible. The material is 300M steel, taken at 1,930 MPa ultimate. The last column compares that with 1.5 times the stress.
+
+<Stress />
+
+Every part passes with a wide margin, which means static strength in the side view is not what sizes a real gear. Side load, turning, fatigue over tens of thousands of landings and stiffness against shimmy all ask for more metal.
+
+### Stopping
+
+On brakes alone, stopping 28,123 kg from 118 kt puts 13 MJ into each of the four main wheels. That is about 400 times each wheel’s share of the vertical energy at touchdown.
+
+## When the Lock Lets Go
+
+### Edmonton, 2014
+
+A main tyre burst on takeoff, most likely after striking a hard object. On landing, the right main gear collapsed. The TSB found that the damaged tyre spun at a speed close to a natural frequency of the gear, and that vibration let the lock links overcome their springs [4].
+
+The published imbalance is 6.5 lb at 12 inches. Its rotating force is
+
+$$
+F = m r \omega^2 = 0.899 \times 127.2^2 = 14.5 \text{ kN}
+$$
+
+This force turns 20 times a second and equals 11% of the static load on the leg. The TSB test found the severe resonance at 1,215 rpm. With the rolling radius from its own figures, 429 mm, that is 106 kt. The recorder shows an airspeed of about 105 kt when the airplane rolled onto its right side, though propeller marks on the runway suggested a ground speed nearer 120 kt.
+
+The lock is strong against load and weak against motion. Every case in the table above pushes the knee shut. Resonance moves the knee itself, and the TSB measured a stop gap of only 0.041 inch (1 mm) where the indication changed from safe to unsafe.
+
+The actuator cannot take over. If the brace opens under the parked load, my geometry asks it to resist more than ten times what a 3,000 psi cylinder of this size can give. The TSB says the same in words: the actuator moves the gear and is not designed to hold it. It failed in compression [4].
+
+### Three other events
+
+| Event | What failed | In terms of the linkage |
+|---|---|---|
+| Aalborg and Vilnius, September 2007 | Corroded threads at the actuator rod end [10] | The driving link was lost |
+| Copenhagen, October 2007 | A loose O-ring blocked the actuator’s restrictor [5] | The loop jammed part way |
+| Paris, November 2010 | A grease nipple stopped the lock from closing [11] | The knee did not reach its stop |
+
+None of these was a failure of the shock strut. All of them were in the mechanism that moves the gear or locks it.
+
+## What I Would Look At Next
+
+1. **Test the lock with the wheel turning.** A vibration case with one tyre failed would cover the Edmonton event. The TSB noted that no specific requirement for such testing existed.
+2. **Raise the knee frequency.** Stiffer lock links or stronger springs would move the resonance above landing wheel speed. The unlock actuator would need more force in return.
+3. **Measure the knee.** A sensor that reports distance past centre, rather than near or far, would show wear and trapped debris before the lock is lost.
+
+These follow from a simplified model. They are questions for a designer with the real drawings.
+
+## Limits
+
+- Pivot error of 50 mm moves the braking load in the brace between 161 and 294 kN. The brace figures are the least certain on this page.
+- The stroke, tube sizes, moving mass, lever angles of the actuator and 6 mm knee offset are assumed.
+- Loads are static and in the side view. Side load, turning, towing, one-wheel landing, fatigue and shimmy are not included.
+- The strut is sized to the published loads. It is not a copy of the Q400 strut.
+
+Artificial intelligence tools were used for literature search, computation, modelling and drafting. The study is not connected with De Havilland Canada, the TSB or McMaster University.
+
+## References
+
+1. EASA, [Type Certificate Data Sheet EASA.IM.A.191, DHC-8](https://www.easa.europa.eu/en/downloads/7257/en).
+2. Bombardier, [Q400 Airport Planning Manual](https://customer.aero.bombardier.com/webd/BAG/CustSite/BRAD/RACSDocument.nsf/51aae8b2b3bfdf6685256c300045ff31/ec63f8639ff3ab9d85257c1500635bd8/$FILE/ATTNBEOB.pdf/D8400-APM.pdf), figures 7-1 and 7-2.
+3. Goodyear Aviation, [Aircraft Tire Data Book, 2018](https://www.goodyearaviation.com/resources/pdf/databook-6-2018.pdf).
+4. Transportation Safety Board of Canada, [Aviation Investigation Report A14W0177](https://www.bst.gc.ca/eng/rapports-reports/aviation/2014/a14w0177/a14w0177.html).
+5. Accident Investigation Board Denmark, [report on the October 2007 Copenhagen landing](https://www.ft.dk/samling/20091/almdel/TRU/bilag/215/796651.pdf).
+6. [14 CFR 25.473](https://www.law.cornell.edu/cfr/text/14/25.473), Landing load conditions and assumptions. The 25% drag case is from [25.479](https://www.law.cornell.edu/cfr/text/14/25.479).
+7. [14 CFR 25.723](https://www.law.cornell.edu/cfr/text/14/25.723), Shock absorption tests.
+8. S. T. Chai and W. H. Mason, [Landing Gear Integration in Aircraft Conceptual Design](https://vtechworks.lib.vt.edu/bitstreams/1d8f105d-8e66-4397-ac35-8fb48a158ac1/download), Virginia Tech, 1996.
+9. B. Milwitzky and F. E. Cook, [Analysis of Landing-Gear Behavior](https://ntrs.nasa.gov/citations/19930092181), NACA Report 1154, 1953.
+10. [2007 Bombardier Dash 8 landing gear accidents](https://en.wikipedia.org/wiki/2007_Bombardier_Dash_8_landing_gear_accidents), Wikipedia, summary of the Danish findings.
+11. UK Air Accidents Investigation Branch, [Bulletin 5/2011, G-FLBE](https://assets.publishing.service.gov.uk/media/5422f03940f0b6134200029f/Bombardier_Dash_8_Q400__G-FLBE_05-11.pdf).
+12. R. F. Smiley and W. B. Horne, [Mechanical Properties of Pneumatic Tires with Special Reference to Modern Aircraft Tires](https://scispace.com/pdf/mechanical-properties-of-pneumatic-tires-with-special-1c6u0vs6oa.pdf), NACA Technical Note 4110.
+
+Photograph used for scaling: [LN-WDL, Widerøe](https://commons.wikimedia.org/wiki/File:Wideroe,_LN-WDL,_Bombardier_Dash_8_Q400_(42435285354).jpg), Wikimedia Commons.
