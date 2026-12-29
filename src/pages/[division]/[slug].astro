@@ -25,6 +25,7 @@ const toc = [...(d.assumptions ? [{ slug: 'assumptions', text: 'Assumptions' }, 
     <h1>{d.title}</h1>
     <p class="goal">{d.goal}</p>
     {d.link && <a class="button read" href={d.link.href} target="_blank" rel="noopener">{d.link.label}</a>}
+    {d.jump && <a class="button read" href={`#${d.jump.to}`}>{d.jump.label}</a>}
     {d.documents.length > 0 && <a class="button read" href={d.documents.length === 1 ? url(`documents/${d.documents[0].file}`) : '#documents'}>{d.documents.length === 1 ? `Read the full ${d.documents[0].kind.toLowerCase()}, PDF` : `View all ${d.documents.length} documents`}</a>}
   </header>
   {d.cover && <figure class="cover" style={`view-transition-name: cover-${w.id}`}><Image src={d.cover} alt={d.coverAlt} style={d.coverGround && `object-fit: contain; background: ${d.coverGround}`} widths={[800, 1400, 2000]} sizes="100vw" loading="eager" />{d.coverCredit && <figcaption class="wrap">{d.coverCredit}</figcaption>}</figure>}

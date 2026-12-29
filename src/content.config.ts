@@ -43,6 +43,8 @@ const work = defineCollection({
       outcome: z.string().optional(),
       /** A page or app outside this site, shown as the main button. */
       link: z.object({ label: z.string(), href: z.url() }).optional(),
+      /** Button at the top that scrolls to a section of the same page. `to` is the heading's id, such as take-it-apart. */
+      jump: z.object({ label: z.string(), to: z.string() }).optional(),
       /** Optional colours for this page only. ground: background, mark: graphics, text: small accent text, button: filled button. */
       theme: z.object({ ground: hex, mark: hex, text: hex, button: hex }).optional(),
       cover: image().optional(),
