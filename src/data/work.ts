@@ -15,4 +15,4 @@ export const inDivision = (all: Work[], id: DivisionId) => all.filter((w) => w.d
 /** Projects filed elsewhere that also belong to this division. */
 export const crossListed = (all: Work[], id: DivisionId) => all.filter((w) => w.data.alsoIn.includes(id));
 export const workPath = (w: Work) => `${w.data.division}/${w.id}/`;
-export const statusLabel = { complete: 'Complete', preliminary: 'Preliminary study', active: 'In development', planned: 'In preparation' } as const;
+export const statusLabel = { complete: 'Complete', preliminary: 'Preliminary study', active: 'Live, in development', planned: 'In preparation' } as const;
