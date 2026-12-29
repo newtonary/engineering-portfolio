@@ -22,6 +22,21 @@ const work = defineCollection({
       summary: z.string(),
       /** Principal discipline or method in a few words, shown beside the number. */
       discipline: z.string(),
+      /** Shown before anything else on the page: every assumption, then two or three independent checks of each. */
+      assumptions: z.object({
+        /** Where the assumptions come from. */
+        basis: z.string(),
+        /** How they were checked, and what was added after the original work. */
+        method: z.string(),
+        items: z.array(z.object({
+          name: z.string(),
+          claim: z.string(),
+          source: z.string(),
+          checks: z.array(z.object({ by: z.string(), found: z.string() })).min(2).max(3),
+          verdict: z.enum(['holds', 'limited', 'revised', 'open']),
+          ruling: z.string(),
+        })).min(1),
+      }).optional(),
       /** Only for accidents: shown before and after the page. */
       memorial: z.object({ opening: z.string(), closing: z.string() }).optional(),
       /** What came out of it, for search results and cards. */

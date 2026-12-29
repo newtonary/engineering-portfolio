@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Documents from '../../components/Documents.astro';
+import Assumptions from '../../components/Assumptions.astro';
 import Memorial from '../../components/Memorial.astro';
 import { division } from '../../data/divisions';
 import { allWork, number, statusLabel, workPath } from '../../data/work';
@@ -15,7 +16,7 @@ export const getStaticPaths = async () => {
 const { w, next } = Astro.props;
 const d = w.data, home = division(d.division);
 const { Content, headings } = await render(w);
-const toc = headings.filter((h) => h.depth === 2);
+const toc = [...(d.assumptions ? [{ slug: 'assumptions', text: 'Assumptions' }, { slug: 'validity', text: 'Validity of the Assumptions' }] : []), ...headings.filter((h) => h.depth === 2)];
 ---
 <Base title={d.title} description={d.outcome ?? d.goal} active={d.division} type="article" theme={d.theme && themeStyle(d.theme, w.id)} ground={d.theme?.ground}>
   <header class="wrap head">
@@ -35,7 +36,7 @@ const toc = headings.filter((h) => h.depth === 2);
     </div>
     <div class="body">
       {toc.length > 2 && <nav class="toc" aria-label="Contents"><ul>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}{d.documents.length > 0 && <li><a href="#documents">Full documents</a></li>}</ul></nav>}
-      <div class="prose"><Content /></div>
+      <div>{d.assumptions && <Assumptions data={d.assumptions} />}<div class="prose"><Content /></div></div>
     </div>
     {d.documents.length > 0 && <section id="documents"><h2>Full documents</h2><p class="lead">This page is a summary. The complete analysis, calculations and references are in the PDF{d.documents.length > 1 && 's'} below.</p><Documents documents={d.documents} /></section>}
     {d.memorial && <Memorial text={d.memorial.closing} end />}

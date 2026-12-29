@@ -12,6 +12,20 @@ discipline: Principal discipline or method
 # theme: { ground: '#17191c', mark: '#dc3340', text: '#f0616b', button: '#c51e2b' }   # colours for this page only
 # cover: ./cover.webp
 # coverAlt: What the cover image shows.
+# Shown first on the page. Any page with analysis needs this. Two or three checks for each assumption, by different methods.
+# assumptions:
+#   basis: Where these assumptions come from.
+#   method: How they were checked, and which checks were added after the original work.
+#   items:
+#     - name: Short name
+#       claim: What was assumed, in one sentence.
+#       source: Report and section it comes from
+#       checks:
+#         - { by: Method one, found: 'What it gave, with numbers.' }
+#         - { by: Method two, found: 'What it gave.' }
+#         - { by: Method three, found: 'What it gave.' }
+#       verdict: holds             # holds, limited, revised or open
+#       ruling: What the checks mean for the result.
 # Accident studies only, shown at the start and the end of the page:
 # memorial:
 #   opening: 'In memory of ...'
