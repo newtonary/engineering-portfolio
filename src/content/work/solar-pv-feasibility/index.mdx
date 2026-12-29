@@ -27,6 +27,55 @@ methods:
   - Net present value and payback
   - Sensitivity analysis
   - Code and permitting screen
+assumptions:
+  basis: "These are the assumptions behind the output, savings and net present value. They come from the 2026 feasibility study."
+  method: "Each assumption was tested by up to three methods that do not share the same inputs or physics. These checks were made for this page and are not part of the original study."
+  items:
+    - name: "Annual output"
+      claim: "The array produces 150 MWh per year, or about 1,200 kWh per kW."
+      source: "Loss model and cost model"
+      checks:
+        - { by: "Loss model", found: "The study's own loss stack gives 148.2 MWh, 1.2% less than the value used in the cost model." }
+        - { by: "Published resource data", found: "Figures based on Natural Resources Canada data give 1,166 kWh per kW for Ontario and 1,152 to 1,199 for five of its cities. That is 144 to 150 MWh." }
+        - { by: "Effect on value", found: "At 1,155 kWh per kW, the net present value falls from CAD 255,514 to CAD 234,962." }
+      verdict: limited
+      ruling: "The output sits at the top of the published range. The value could be 8% lower for this reason alone."
+    - name: "All output is used on site"
+      claim: "Every kilowatt-hour replaces purchased electricity."
+      source: "Monthly energy balance"
+      checks:
+        - { by: "Monthly balance", found: "Generation stays below demand in every month. A monthly total cannot show what happens at noon." }
+        - { by: "Average load", found: "The mean load from May to August is 49 to 57 kW. A 125 kW array can exceed that around midday." }
+        - { by: "Hourly model", found: "Sun position, varied cloud and three assumed load shapes give 82 to 94% use on site. Exports occur in about 590 to 1,170 hours per year." }
+      verdict: revised
+      ruling: "Some export should be expected. If exports earned nothing, the net present value would be about CAD 158,000 to 225,000. Net metering would recover part of the difference. Metered hourly data is needed to settle it."
+    - name: "Electricity value"
+      claim: "Each kilowatt-hour is worth CAD 0.20 in the first year and rises 3% per year."
+      source: "Cost model"
+      checks:
+        - { by: "Break-even price", found: "The project breaks even at a first-year value of CAD 0.107 per kWh." }
+        - { by: "Levelized cost", found: "The array produces energy at CAD 0.144 per kWh over 25 years. This does not depend on the tariff." }
+        - { by: "Bill structure", found: "Net metering credits cover charges that depend on energy use. Fixed and demand charges are not reduced in the same way, so the full average rate may overstate the saving." }
+      verdict: limited
+      ruling: "The margin is real but it is the most sensitive input. At CAD 0.15 the net present value falls to CAD 118,495. The rate has to be split into energy and demand charges."
+    - name: "Cash-flow method"
+      claim: "A 5% discount rate over 25 years, with one inverter replacement and no tax or incentives."
+      source: "Cost model"
+      checks:
+        - { by: "Closed form", found: "Growing annuities give CAD 255,514, the same as the year-by-year model." }
+        - { by: "Rate of return", found: "The internal rate of return is 13.4%, well above the 5% discount rate." }
+        - { by: "Second inverter", found: "A second replacement in year 22 lowers the value to CAD 246,968." }
+      verdict: holds
+      ruling: "Three methods agree on the arithmetic. Tax, incentives and financing are outside the study."
+    - name: "No single input decides the result"
+      claim: "The result does not depend on one favourable assumption."
+      source: "Sensitivity table, 36 cases"
+      checks:
+        - { by: "One input at a time", found: "The value stays positive at CAD 2.40 per watt, at 1% escalation, at CAD 0.15 per kWh and with a lower yield." }
+        - { by: "Two inputs together", found: "The worst corner of the study's table is still positive, at CAD 80,260." }
+        - { by: "All inputs together", found: "CAD 2.40 per watt, 1% escalation, CAD 0.15 per kWh, 90% use on site and the lower yield give a loss of CAD 76,617." }
+      verdict: limited
+      ruling: "The result survives any one of these changes. It does not survive all of them at once, so price, cost and hourly load must be confirmed before capital is committed."
 ---
 import EnergyBalance from '../../../components/charts/EnergyBalance.astro';
 import CapacityLimits from '../../../components/charts/CapacityLimits.astro';
@@ -98,16 +147,16 @@ The screen referenced the Ontario Electrical Safety Code and CSA C22.1, the Onta
 1. A 125 kW DC system would offset about 28% of annual demand.
 2. Nominal payback was 7.6 years and discounted payback was 9.7 years.
 3. Net present value remained positive across installed costs of CAD 1.40 to 2.40 per watt and escalation of 1% to 6% per year.
-4. Generation stayed below demand on a monthly basis. An hourly comparison is still required to confirm that no power would be exported at midday in summer.
+4. Generation stayed below demand on a monthly basis. An hourly check made for this page indicates that some power would be exported around midday, so metered hourly data is required.
 5. Switchboard, breaker, transformer, roof and geotechnical capacity were not verified.
 
 ### Determination
 
-The site can support a commercial-scale PV system at the preliminary level. The outcome does not depend on one favourable assumption.
+The site can support a commercial-scale PV system at the preliminary level. The outcome survives any one adverse change that was tested. It does not survive all of them together.
 
 ## Recommendations
 
 1. Carry the 125 kW DC configuration into detailed engineering.
 2. Complete the electrical survey, the structural verification and the utility consultation before capital is committed.
-3. Compare hourly generation with interval demand to confirm self-consumption.
+3. Compare hourly generation with interval demand to measure how much power would be exported.
 4. Obtain review by licensed professional engineers, the utility and the Electrical Safety Authority before construction.

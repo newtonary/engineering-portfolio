@@ -22,6 +22,37 @@ methods:
   - Physical modelling
   - Three-dimensional visualization
   - Public aviation data
+assumptions:
+  basis: "These assumptions belong to the level-flight example on this page. The example is a teaching model and is separate from the application."
+  method: "Each assumption was tested by up to three methods, using standard flight mechanics."
+  items:
+    - name: "Steady, level flight"
+      claim: "Lift equals weight."
+      source: "Level-flight example"
+      checks:
+        - { by: "Climb", found: "In a steady 3° climb, lift is 99.9% of weight." }
+        - { by: "Turn", found: "In a 30° bank, lift must be 1.15 times weight and the stall speed rises by 7%." }
+        - { by: "Newton's second law", found: "Any vertical acceleration adds directly to the lift needed, so gusts and pull-ups are outside the example." }
+      verdict: limited
+      ruling: "The assumption is good for cruise and gentle climbs. It is not valid in turns or gusts."
+    - name: "Standard atmosphere"
+      claim: "Air density depends only on altitude."
+      source: "Level-flight example"
+      checks:
+        - { by: "Formula", found: "The standard equation gives 0.3164 kg/m³ at 39,000 ft." }
+        - { by: "Hydrostatic integration", found: "Adding up the weight of the air layer by layer gives the same value to four figures." }
+        - { by: "Gas law", found: "Density varies inversely with absolute temperature. A day 15 °C warmer than standard lowers sea-level density by about 5%." }
+      verdict: limited
+      ruling: "The calculation is correct for a standard day. Real flights need the measured temperature and pressure."
+    - name: "Low-speed aerodynamics"
+      claim: "The lift slope is constant and compressibility is left out."
+      source: "Level-flight example"
+      checks:
+        - { by: "Mach number", found: "At 250 kt and 10,000 ft the airplane flies at Mach 0.39. At 480 kt and 39,000 ft it reaches Mach 0.84." }
+        - { by: "Prandtl-Glauert rule", found: "The lift slope is about 9% higher in the first case and 83% higher in the second." }
+        - { by: "Range of that rule", found: "The rule is not reliable near Mach 1, so the second figure shows only that the simple model has failed." }
+      verdict: limited
+      ruling: "The angles shown are reasonable at low speed and low altitude. At cruise the real angle is smaller than the example shows."
 ---
 import LevelFlight from '../../../components/northstar/LevelFlight.astro';
 

@@ -6,7 +6,7 @@ status: complete
 goal: To open a fixed cap at 2 N·m with the least hand force the scoring rules would reward, then to make the same part cheaper without giving up its strength.
 summary: 'A hand tool designed to open a fixed cap at 2 N·m. The work covers concept selection, bending and bearing stress checks, a ten-trial force test, and a redesign costed and drawn to GD&T.'
 discipline: 'Mechanical design, testing and cost'
-outcome: The tested wrench opened the cap at 16.5 N, within 0.24% of the hand calculation. The redesign removed CAD 13.66 per part, or 20.6%.
+outcome: The tested wrench opened the cap at 16.5 N, within 1% of statics at the drawn lever arm. The redesign removed CAD 13.66 per part, or 20.6%.
 cover: ./cad3-isometric.webp
 coverGround: '#1e1f23'
 coverAlt: Isometric CAD view of the CAD3 wrench, showing the ridged hub, tapered window and transverse slot
@@ -17,7 +17,7 @@ facts:
   - { label: Tools, value: 'Autodesk Inventor, FDM printing in PLA, torque apparatus, DFMA worksheet' }
 results:
   - { value: 16.5 N, label: measured force at 2 N·m }
-  - { value: 0.24%, label: difference from the hand calculation }
+  - { value: 0.7%, label: difference from statics at the drawn lever arm }
   - { value: −35.7%, label: 'solid volume, CAD2 to CAD3' }
   - { value: −20.6%, label: 'unit cost, CAD 66.37 to 52.72' }
 methods:
@@ -29,6 +29,64 @@ methods:
   - DFMA costing
   - Monte Carlo safety factor
   - Net present value
+assumptions:
+  basis: "These are the assumptions that carry the force, strength and cost results. They come from reports A1 to A3."
+  method: "Each assumption was tested by up to three methods that do not share the same inputs or physics. These checks were made for this page and are not part of the original coursework. Where a check disagrees with a report, the page gives the revised value."
+  items:
+    - name: "Lever arm"
+      claim: "The gauge force acts at one point, 121.3 mm from the hub axis, at 90° to the arm."
+      source: "Report A2, sections 3 to 5"
+      checks:
+        - { by: "Source of the number", found: "The 121.3 mm value was worked back from the measured force. Predicting the same force from it is circular, so the 0.24% agreement in A2 proves only that the arithmetic closes." }
+        - { by: "Drawing geometry", found: "On the CAD2 drawing, the 130.20 mm dimension ends at the centre of the rounded end. The gauge seat is centred 120.2 mm from the hub. Statics then gives 16.66 N. The measured mean is 0.7% lower." }
+        - { by: "Uncertainty", found: "An error of 1 mm in the lever changes the force by 0.14 N. The 0.11 N difference is inside that and inside the ±0.23 N of the test." }
+      verdict: revised
+      ruling: "The statics are sound. The 8.9 mm load shift proposed in A2 is not needed, because the seat was never at 130.2 mm. The independent agreement is 0.7%, not 0.24%."
+    - name: "The arm bends as one beam"
+      claim: "The two walls beside the window act as one section, so the peak nominal stress in CAD3 is 2.07 MPa."
+      source: "Report A3, section 3.1"
+      checks:
+        - { by: "Beam theory", found: "Repeating the report's method gives 2.10 MPa. With the window filled in, beam theory and finite elements agree within 4%, which validates the checking method." }
+        - { by: "Frame model", found: "The walls are joined only at their ends, so each one also bends on its own as it carries shear. This gives 8.7 MPa near the handle end of the slot." }
+        - { by: "Finite elements", found: "A plane-stress model gives 7.7 MPa, measured 3 mm clear of the corners. Doubling the elements across each wall changed the result by 0.1%." }
+      verdict: revised
+      ruling: "The window has no web to carry shear, so plane sections do not stay plane across it. The stress is about 3.7 times the reported value, and its peak moves from the hub end to the handle end."
+    - name: "Printed strength"
+      claim: "Printed PLA can carry 25 MPa, half of the moulded value, and the section is solid."
+      source: "Reports A1 and A3"
+      checks:
+        - { by: "Published tests", found: "Harpool et al. (2021) measured 43 MPa for solid printed PLA. Afrose et al. (2016) reported 38.7 MPa for bars printed flat. Both are above 25 MPa." }
+        - { by: "Mass balance", found: "The printed CAD2 weighed 26.6 g. At 1.24 g/cm³ that fills 51% of the solid volume, so the part is a shell with sparse infill." }
+        - { by: "Hollow section", found: "With a 0.8 mm shell and 19% infill, the wall stress beside the slot rises by 14% in bending and 37% in direct load." }
+      verdict: limited
+      ruling: "The 25 MPa limit is cautious for flat printing. The solid section is not, and it uses part of that margin."
+    - name: "Ridge load sharing"
+      claim: "Twelve of the 48 ridges carry the torque."
+      source: "Reports A2 and A3"
+      checks:
+        - { by: "Worst case", found: "If one ridge carried all of the torque, its safety factor would still be 2.1 in bending." }
+        - { by: "Physical test", found: "CAD2 reached 2 N·m ten times without slipping." }
+        - { by: "Print resolution", found: "The gap between ridges is 0.045 mm at the tip, and a 0.4 mm nozzle cannot form it. The number of separate ridges in the printed part is unknown." }
+      verdict: limited
+      ruling: "Strength does not depend on the sharing. Grip does depend on the ridges printing as separate features."
+    - name: "Ten independent, normal readings"
+      claim: "The ten force readings are independent and normally distributed."
+      source: "Report A2, section 2"
+      checks:
+        - { by: "Order test", found: "Force shows no trend with trial number (Spearman p = 0.96), so drift is not visible." }
+        - { by: "Normality test", found: "Shapiro-Wilk gives p = 0.01. The readings are skewed by trials 1 and 10." }
+        - { by: "Method without normality", found: "A bootstrap of 200,000 samples gives a 95% interval of 16.48 to 16.63 N. The Student interval is 16.46 to 16.64 N." }
+      verdict: limited
+      ruling: "The readings are not normal, so the Grubbs result should carry little weight. The mean and its interval are unaffected."
+    - name: "Worksheet cost"
+      claim: "Material costs CAD 15 per cubic inch of solid volume."
+      source: "Course worksheet, report A3"
+      checks:
+        - { by: "Unit conversion", found: "The rate equals CAD 738 per kilogram, about 25 times an assumed retail filament price of CAD 30." }
+        - { by: "Direct cost", found: "Counting filament, energy and wear, the saving is CAD 0.57 per part and not CAD 13.66." }
+        - { by: "Break-even", found: "The redesign pays back at 23 parts per year on one basis and 540 on the other." }
+      verdict: limited
+      ruling: "The 20.6% saving is valid on the course worksheet. It should not be read as a market price."
 documents:
   - { title: 'A1: Concept development and selection', file: wrench-a1-concept-selection.pdf, kind: Report, pages: 8, note: 'Four concepts, sizing, decision matrix and three iterations.' }
   - { title: 'A2: Test report and design improvements', file: wrench-a2-test-report.pdf, kind: Report, pages: 8, note: 'Ten trials, uncertainty, load path and a trade study.' }
@@ -48,7 +106,7 @@ import WrenchCost from '../../../components/charts/WrenchCost.astro';
 
 Between September and December 2026, a single-piece PLA wrench was designed, printed, tested and redesigned to open a fixed bottle cap apparatus at a torque of 2 N·m. Four concepts were sized and scored. The wrench was selected with 169 of 200 points.
 
-The tested part, CAD2, reached 2 N·m at a mean force of 16.55 N over ten trials. The calculation predicted 16.51 N. The cost-reduced part, CAD3, removed 35.7% of the solid volume and lowered the worksheet cost from CAD 66.37 to CAD 52.72. CAD3 has been analyzed but has not been load tested.
+The tested part, CAD2, reached 2 N·m at a mean force of 16.55 N over ten trials. Statics at the drawn seat position gives 16.66 N. The cost-reduced part, CAD3, removed 35.7% of the solid volume and lowered the worksheet cost from CAD 66.37 to CAD 52.72. CAD3 has been analyzed but has not been load tested. A later check found that its arm stress is higher than report A3 states.
 
 ## Factual Information
 
@@ -84,7 +142,7 @@ $$
 F = \frac{T}{r\,\sin\theta}
 $$
 
-A 5 mm deep seat was cut in the arm to capture the gauge. The seat limits misalignment to 5.7° and the force penalty to 0.5%. The effective lever measured 121.3 mm, which is 8.9 mm shorter than the drawing. The load centre most likely sat inboard of the seat centre.
+A 5 mm deep seat was cut in the arm to capture the gauge. The seat limits misalignment to 5.7° and the force penalty to 0.5%. The test gives an effective lever of 121.0 mm. The seat is centred 120.2 mm from the hub on the drawing.
 
 <WrenchTrials />
 
@@ -92,7 +150,17 @@ The combined uncertainty was 0.69%, giving 16.55 ± 0.23 N at a coverage factor 
 
 ### Where the material was removed
 
-Material near the arm centreline carries little bending stress. A tapered window and a slot removed it, and the two side walls carried the load. Peak nominal stress in CAD3 was calculated at 2.07 MPa. With a stress concentration factor of 3 at the window corner, the safety factor was 4.0. The 5th percentile from 400,000 Monte Carlo trials was 2.5.
+Material near the arm centreline carries little bending stress. A tapered window and a slot removed it, and the two side walls carried the load. Report A3 treated the walls as one beam. It gave a peak nominal stress of 2.07 MPa and a safety factor of 4.0 with a stress concentration factor of 3.
+
+That model leaves out the bending of each wall between its ends. A frame model and a finite element model, both made for this page, give 8.7 and 7.7 MPa:
+
+| Method | CAD2, tested | CAD3, redesign |
+|---|---|---|
+| Walls as one beam | 0.8 MPa | 2.1 MPa |
+| Frame model | 4.2 MPa | 8.7 MPa |
+| Finite elements | 3.6 MPa | 7.7 MPa |
+
+Against the 25 MPa limit, the finite element stress leaves a factor of 3.2. If the same corner factor of 3 is applied, the factor falls to 1.1. The Monte Carlo result in A3 rests on the lower stress and no longer applies.
 
 <WrenchCost />
 
@@ -106,21 +174,21 @@ The redesign was treated as an investment of CAD 765, based on an assumed six ho
 
 ### Findings
 
-1. The wrench reached 2 N·m at 16.55 N. The hand calculation was within 0.24% of the measurement.
+1. The wrench reached 2 N·m at 16.55 N. Statics at the drawn lever arm was within 0.7% of the measurement.
 2. The A1 lever arm was sized on an assumed class-average force of 25 N. The measured average was 14.09 N, which moved the best lever arm from 80 mm to about 142 mm.
-3. The arm is limited by stiffness and tolerance, not by strength.
+3. The walls of the CAD3 arm bend individually. This raises the peak stress to about 3.7 times the value in report A3.
 4. The printed-material strength governs the safety factor. The ±0.25 mm tolerance has no practical effect on it.
 5. The CAD3 slot leaves a 72.6 mm unsupported roof, which exceeds published bridging limits for FDM.
 6. The 0.045 mm gap between ridges cannot be resolved by a 0.4 mm nozzle.
 
 ### Determination
 
-CAD3 is the lower-cost part and is strong enough by calculation. It should not be released until the slot roof and the ridge gap are corrected.
+CAD3 is the lower-cost part. It should not be released until the window corners, the slot roof and the ridge gap are corrected and the part has been load tested.
 
 ## Recommendations
 
 1. Divide the slot with three 4 mm ribs. The cost is CAD 1.27 and support removal is eliminated.
-2. Add a 1 mm radius at the window corners.
+2. Add a radius of at least 1 mm at the window corners. This now governs strength.
 3. Print a test ring to confirm the ridge gap and the cap fit.
 4. Measure the printer's dimensional bias on the first part and compensate for it.
 5. Weigh and load test CAD3 against the 17.1 to 20.1 g mass estimate and the 16.65 N force prediction.

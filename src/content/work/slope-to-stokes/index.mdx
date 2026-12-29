@@ -20,6 +20,45 @@ methods:
   - Differential forms
   - Continuum mechanics
   - Heat conduction and conservation laws
+assumptions:
+  basis: "The theorem is exact, but only under stated conditions. These are the conditions and the physical assumptions that the applications add."
+  method: "Each assumption was tested by up to three methods. The numerical checks were made for this page and are not in the paper."
+  items:
+    - name: "Smooth field"
+      claim: "The field has continuous derivatives everywhere on the region and its boundary."
+      source: "Paper, statement of the theorem"
+      checks:
+        - { by: "Boundary integral", found: "For a test field on a curved surface, the integral around the edge is 4.488197." }
+        - { by: "Surface integral", found: "The curl integrated over the same surface is 4.488197." }
+        - { by: "Counterexample", found: "A vortex has zero curl everywhere except at its centre, yet its circulation is 2π. The theorem fails if the centre is ignored." }
+      verdict: holds
+      ruling: "The two sides agree to six decimals where the condition is met. They disagree where it is broken, so the condition is necessary in practice."
+    - name: "Oriented region with a boundary"
+      claim: "The region is compact and has one consistent orientation."
+      source: "Paper, statement of the theorem"
+      checks:
+        - { by: "Cell sum", found: "Adding the circulation around 128, 2,048 and 32,768 cells gives 4.361, 4.480 and 4.488. The interior edges cancel and the sum approaches the exact value." }
+        - { by: "Counterexample", found: "A Möbius strip has no consistent orientation. Neighbouring cells meet with the same sign somewhere, and that edge does not cancel." }
+      verdict: holds
+      ruling: "The cancellation argument depends on orientation. Every body and control volume used on this page has one."
+    - name: "Matter is continuous"
+      claim: "Stress and heat flux are smooth fields at every point of the body."
+      source: "Engineering application"
+      checks:
+        - { by: "Length scale", found: "A continuum needs a region much larger than the spacing of atoms, about 0.3 nm in metals, and much smaller than the part." }
+        - { by: "Failure of smoothness", found: "At a shock wave or a crack the fields jump. The integral balance still holds, but the differential equation does not." }
+        - { by: "Engineering practice", found: "Finite-volume methods solve the integral balance for this reason." }
+      verdict: limited
+      ruling: "The assumption is safe for ordinary machine parts. At cracks and shocks, the integral form is the one to keep."
+    - name: "Internal forces and fluxes cancel"
+      claim: "What leaves one cell enters the next, so only the outer surface remains."
+      source: "Free-body and control-volume argument"
+      checks:
+        - { by: "Physical law", found: "For stress, this is Newton's third law across an internal surface." }
+        - { by: "Energy balance", found: "In a 40-cell model of a heated rod, 0.636620 units of heat are produced and 0.636620 leave through the ends." }
+        - { by: "Exact solution", found: "The same model gives a peak temperature within 0.05% of the exact solution." }
+      verdict: holds
+      ruling: "The balance closes to six decimals, whatever the error inside the cells."
 documents:
   - { title: From Slope to Stokes, file: from-slope-to-stokes.pdf, kind: Paper, pages: 25, note: 'The Fundamental Theorem as a special case of Generalized Stokes’ Theorem.' }
 ---

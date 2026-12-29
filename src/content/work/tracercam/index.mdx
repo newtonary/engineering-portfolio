@@ -29,6 +29,55 @@ methods:
   - Troubleshooting log
   - Probable cause determination
   - DFMA costing
+assumptions:
+  basis: "These are the assumptions that carry the timing, traction and motor results. They come from reports GR1 to GR3."
+  method: "Each assumption was tested by up to three methods that do not share the same inputs or physics. These checks were made for this page and are not part of the original group reports."
+  items:
+    - name: "One cam revolution per course"
+      claim: "A pattern that repeats along the course would be accepted, so the cam did not have to span the full 914.4 mm."
+      source: "Report GR3, section 7"
+      checks:
+        - { by: "Kinematics", found: "The first reduction of 3 gives a cycle of about 337 mm. The pattern would have started again two more times." }
+        - { by: "Scoring template", found: "Points are given only for lines and spaces inside the cut-outs, so a repeated line cannot score." }
+        - { by: "Final geometry", found: "A wheel radius of 18.19 mm and a reduction of 8.00 give 914.3 mm per revolution, within 0.1 mm of the course." }
+      verdict: revised
+      ruling: "The assumption was wrong and was corrected in November. The late correction added the belt stages that caused the timing error."
+    - name: "Independent position errors"
+      claim: "Six error sources are independent and combine as a root sum of squares, with 2% belt creep."
+      source: "Report GR3, section 6.2 and appendix C"
+      checks:
+        - { by: "Repeat calculation", found: "The six terms give 6.9 mm at the start of Line 1 and 13.5 mm at the end of Line 2, as reported." }
+        - { by: "Monte Carlo", found: "400,000 trials give the same 13.5 mm. If creep can only delay the pen, the mean error becomes 9 mm late, with a 5 to 95% range of −6 to 27 mm." }
+        - { by: "Worst case", found: "If all six errors add in one direction, the pen is 26.7 mm out at the end of Line 2." }
+      verdict: limited
+      ruling: "Creep acts in one direction, so it is a bias and not scatter. The order of the scores is still explained. The size of the error is not proven, because creep was estimated and never measured."
+    - name: "Creep caused the missed line"
+      claim: "Timing error that grows with distance caused the miss, and not a fixed offset."
+      source: "Report GR3, section 9"
+      checks:
+        - { by: "Score pattern", found: "The score fell along the course: half marks for Line 1, none for Line 2. A fixed offset would affect both lines alike." }
+        - { by: "Error shares", found: "Creep supplies 71% of the variance at the end of Line 2. Without it the error is 7.3 mm." }
+        - { by: "Alternative cause", found: "Tread compression also grows with distance, but gives only 3.1 mm at that point." }
+      verdict: limited
+      ruling: "Creep is the most probable cause. One scored run and unpublished tolerance zones cannot rule out a combination. Measured line positions over five runs would settle it."
+    - name: "Wheels roll without slip"
+      claim: "The driven wheels do not slip, with a margin of 4.7."
+      source: "Reports GR1 and GR3"
+      checks:
+        - { by: "Steady running", found: "The margin stays above 1 unless friction falls to 0.25 and marker drag rises five times." }
+        - { by: "Start-up torque", found: "The belts can pass about 31 mN·m to the axle at 1 N of tension. The wheels slip at 4.8 mN·m, so slip at the start is possible." }
+        - { by: "Start-up energy", found: "If the wheels reach full speed at once, the robot loses up to 8.3 mm before it catches up. The error model allowed 2.5 mm." }
+      verdict: limited
+      ruling: "The assumption holds in steady running but not at the start. The larger start slip raises the predicted error at Line 2 from 13.5 to 15.8 mm."
+    - name: "Linear motor"
+      claim: "Motor speed falls in a straight line with torque."
+      source: "Report GR2"
+      checks:
+        - { by: "Least squares", found: "The five measured points fit a line with R² = 0.97 and a stall torque of 0.093 N·m." }
+        - { by: "Direct stall test", found: "The motor stalled at 0.118 N·m, 27% above the fitted line." }
+        - { by: "Use in the robot", found: "The robot needs 0.2% of the stall torque on either value." }
+      verdict: holds
+      ruling: "The line is approximate near stall. The robot never works there, so the conclusion does not change."
 documents:
   - { title: 'GR1: Concept selection', file: tracercam-gr1-concept-selection.pdf, kind: Report, pages: 15, note: 'Functions, objectives, four concepts and torque estimates.' }
   - { title: 'GR2: Motor testing', file: tracercam-gr2-motor-testing.pdf, kind: Report, pages: 7, note: 'Measured torque and speed against the motor specification.' }
@@ -110,7 +159,7 @@ The group determined that the probable cause of the missed line was the dependen
 
 ## Recommendations
 
-1. Replace the timing belts with a printed gear train at 5.25:1 and shorten the cam cycle to 600 mm. The predicted error at the end of Line 2 falls from 13.5 mm to 6.3 mm.
+1. Replace the timing belts with a printed gear train at 5.25:1 and shorten the cam cycle to 600 mm. The predicted error at the end of Line 2 falls from 13.5 mm to 6.3 mm. A slow start is also needed to limit wheel slip.
 2. Resolve scoring ambiguities in writing before a concept is frozen.
 3. Check every iteration with a full-length pencil run before parts are printed.
 4. Record voltage, time and line positions over at least five runs.
