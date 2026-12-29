@@ -1,0 +1,18 @@
+---
+// Every headline result, reached by independent routes. Values are computed in model.ts.
+import { cases, checks as c, landing, stress } from './model';
+const k = (v: number) => `${Math.round(Math.abs(v) / 1000)} kN`, by = (id: string) => cases.find((q) => q.id === id)!, br = by('braking'), su = by('spinup');
+const rows: [string, string, string, string, string][] = [
+  ['Gear load factor, 10 ft/s', `Time integration: ${landing.n.toFixed(2)}`, `Work and energy with handbook efficiencies of 0.80 and 0.47: ${c.nEnergy.toFixed(2)}`, `Impulse: mean ground force ${k(c.mean)} over ${(c.tStop * 1000).toFixed(0)} ms, below the ${k(landing.ftmax)} peak as it must be`, 'Agree within 5%'],
+  ['Brace load, braking', `Moments about each pin: ${k(br.brace)}`, `Virtual work from the motion alone: ${k(c.vw(br.H, br.V, br.at))}`, `Pivots moved by 50 mm: ${k(c.brace[1])} to ${k(c.brace[0])}`, 'Method agrees. Geometry sets the error'],
+  ['Drag strut load, braking', `Moments about the strut pin: ${k(br.drag)}`, `Pivots moved by 50 mm: ${k(c.drag[0])} to ${k(c.drag[1])}`, `Spin-up friction instead of braking: ${k(su.drag)}`, 'Disagree. Spin-up governs'],
+  ['Main loop is a crank rocker', 'Grashof’s rule: passes by 155 mm', 'Yoke turned through 360° in 3,600 steps: the loop closes at every one', 'Pivots moved at random, 20,000 trials: 98.7% pass', 'Agree'],
+  ['Tyre stiffness', 'Straight line through the rated load', `Same line carried to the flat-tyre radius: ${(Math.round(c.bottomLb / 100) * 100).toLocaleString('en-CA')} lb. Goodyear lists 44,550 lb`, `Contact area: ${Math.round(c.patch.shape * 1e4)} cm² from tyre shape [12], ${Math.round(c.patch.pressure * 1e4)} cm² from load over pressure`, 'Good to rated load, 11% soft at the limit'],
+  ['Wheel speed at resonance', '1,215 rpm and a 429 mm rolling radius: 106 kt', 'Flight recorder at the collapse: 105 kt airspeed', 'Propeller strike marks: about 120 kt over the ground [4]', 'Consistent with the recorder, not with the marks'],
+  ['Cylinder hoop stress', `Thin wall: ${Math.round(stress.hoop.s / 1e6)} MPa`, `Lamé thick wall: ${Math.round(c.lame / 1e6)} MPa`, 'Wall is 17% of the inner radius, so the thin-wall formula is outside its range', 'Use Lamé, 9% higher'],
+];
+---
+<div class="scroll checks"><table><thead><tr><th>Result</th><th>First route</th><th>Second route</th><th>Third route</th><th>Verdict</th></tr></thead><tbody>{rows.map((r) => <tr>{r.map((x) => <td>{x}</td>)}</tr>)}</tbody></table></div>
+<style>
+  .checks table { min-width: 860px; } .checks td { width: 22%; line-height: 1.4; } .checks td:first-child { width: 15%; font-weight: 600; } .checks td:last-child { color: var(--red-text); width: 17%; }
+</style>

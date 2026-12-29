@@ -1,0 +1,62 @@
+---
+// Four-bar bench: change a link and see what Grashof's rule and the drawn mechanism say.
+import { links } from './model';
+const rows = [['yoke', 'Yoke', 0.4, 1.6], ['ground', 'Nacelle, pin to pin', 0.8, 2], ['strut', 'Shock strut', 1.1, 2.2], ['drag', 'Drag strut', 1.4, 2.8]] as const;
+---
+<figure class="chart bench" data-links={JSON.stringify(links)}>
+  <figcaption class="chart-title">Retraction loop on the bench</figcaption>
+  <div class="two">
+    <svg viewBox="-2.9 -1.75 5 4.9" role="img" aria-label="The four-bar loop turning. A crank turns fully, a rocker stops and reverses.">
+      <path data-path fill="none" stroke="var(--mark)" stroke-width=".014" opacity=".55" /><path data-ring fill="none" stroke="var(--line)" stroke-width=".014" />
+      <line data-l="ground" /><line data-l="drag" /><line data-l="strut" /><line data-l="yoke" />
+      {['O2', 'O4', 'A', 'B'].map((k) => <circle data-p={k} r={k[0] === 'O' ? 0.075 : 0.055} class:list={{ fixed: k[0] === 'O' }} />)}
+      {['Yoke', 'Shock strut', 'Drag strut'].map((k) => <text data-t={k}>{k}</text>)}
+    </svg>
+    <div>
+      {rows.map(([k, n, a, b]) => <label><span>{n}</span><output data-o={k}></output><input type="range" min={a} max={b} step="0.01" value={links[k].toFixed(2)} data-k={k} /></label>)}
+      <p class="sum"><span data-sum></span></p><p class="kind" data-kind aria-live="polite"></p><p class="what" data-what></p>
+      <div class="btn"><button type="button" class="button" data-run>Pause</button><button type="button" class="button quiet" data-reset>Gear lengths</button></div>
+    </div>
+  </div>
+  <p class="chart-note">Side view, front of the airplane to the left. The yoke is driven. In the airplane the brace and the nacelle limit it to about 76° of this motion.</p>
+</figure>
+<style>
+  .two { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(20px, 3vw, 40px); align-items: center; } .chart.bench svg { min-width: 0; background: var(--deep); }
+  .bench line { stroke-linecap: round; stroke-width: 0.075; stroke: var(--silver-2); } .bench line[data-l='yoke'] { stroke: var(--mark); stroke-width: 0.1; } .bench line[data-l='ground'] { stroke: var(--silver-3); stroke-width: 0.025; stroke-dasharray: 0.07 0.07; } .bench line[data-l='strut'] { stroke: var(--silver-1); stroke-width: 0.1; }
+  .bench circle { fill: var(--deep); stroke: var(--silver-1); stroke-width: 0.03; } .bench circle.fixed { fill: var(--silver-1); } .chart.bench svg text { font: 500 0.17px var(--body); fill: var(--ink); paint-order: stroke; stroke: var(--deep); stroke-width: 0.05px; }
+  label { display: grid; grid-template-columns: 1fr auto; padding: 4px 0; } label output { font-weight: 600; font-variant-numeric: tabular-nums; } label input { grid-column: 1 / -1; min-height: 36px; accent-color: var(--mark); width: 100%; }
+  .sum { margin-top: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; } .kind { margin-top: 6px; font: 640 1.8rem/1.05 var(--display); } .what { margin-top: 6px; color: var(--ink-2); min-height: 4.8em; } .btn { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; } .btn .button { border: 0; font: 600 1rem var(--body); cursor: pointer; } .btn .quiet { color: var(--ink); }
+  @media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
+</style>
+<script>
+  import { grashof, meet, type Links, type P } from './model';
+  const root = document.querySelector<HTMLElement>('.bench')!, $ = <T extends Element>(q: string) => root.querySelector<T>(q)!, all = <T extends Element>(q: string) => [...root.querySelectorAll<T>(q)];
+  const base: Links = JSON.parse(root.dataset.links!), l: Links = { ...base }, O2: P = [0, 0], tilt = Math.atan2(-0.68, -1.26);
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let q = -1.73, way = -1, side: 1 | -1 = 1, on = !still, seen = false, last = 0, raf = 0;
+  const O4 = (): P => [l.ground * Math.cos(tilt), l.ground * Math.sin(tilt)], A = (t: number): P => [l.yoke * Math.cos(t), l.yoke * Math.sin(t)];
+  const solve = (t: number, s: 1 | -1) => meet(A(t), l.strut, O4(), l.drag, s);
+  // Same assembly branch as the gear: at the down position the lower pin lies below both pivots
+  const low = () => { const a = solve(-1.73, 1), b = solve(-1.73, -1); side = a && b && a[1] > b[1] ? -1 : 1; };
+  const what: Record<string, string> = {
+    yoke: 'The yoke can turn right round. The loop never locks by itself, so another part has to hold the gear.', ground: 'Both the yoke and the drag strut can turn right round.', strut: 'Only the shock strut could turn fully against its neighbours. Yoke and drag strut rock.', drag: 'The drag strut becomes the crank and the yoke rocks.', none: 'No link turns fully. The yoke stops at a dead point, where strut and drag strut line up.' };
+  const labelAt = (k: string, p: P, r: P, dx = 0.09) => { const t = $(`[data-t="${k}"]`); t.setAttribute('x', String((p[0] + r[0]) / 2 + dx)); t.setAttribute('y', String(-(p[1] + r[1]) / 2)); };
+  const draw = () => {
+    const a = A(q), b = solve(q, side); if (!b) return; const c = O4(), line = (k: string, p: P, r: P) => { const e = $(`[data-l="${k}"]`); e.setAttribute('x1', String(p[0])); e.setAttribute('y1', String(-p[1])); e.setAttribute('x2', String(r[0])); e.setAttribute('y2', String(-r[1])); };
+    line('ground', O2, c); line('yoke', O2, a); line('strut', a, b); line('drag', b, c); for (const [k, p] of Object.entries({ O2, O4: c, A: a, B: b })) { const e = $(`[data-p="${k}"]`); e.setAttribute('cx', String(p[0])); e.setAttribute('cy', String(-p[1])); }
+    labelAt('Yoke', O2, a); labelAt('Shock strut', a, b); labelAt('Drag strut', b, c, -0.1);
+  };
+  const read = () => {
+    const g = grashof(l), v = Object.values(l).sort((a, b) => a - b); for (const k of Object.keys(l) as (keyof Links)[]) $(`[data-o="${k}"]`).textContent = `${l[k].toFixed(2)} m`;
+    $('[data-sum]').textContent = `Shortest + longest = ${(v[0] + v[3]).toFixed(2)} m, other two = ${(v[1] + v[2]).toFixed(2)} m`; $('[data-kind]').textContent = g.kind; $('[data-what]').textContent = what[g.margin < 0 ? 'none' : g.shortest];
+    low(); if (!solve(q, side)) { for (let i = 0; i < 630; i++) { q = -1.73 + ((i % 2 ? 1 : -1) * i) / 200; if (solve(q, side)) break; } }
+    let d = '', pen = false; for (let i = 0; i <= 360; i++) { const b = solve((i * Math.PI) / 180, side); if (b) { d += `${pen ? 'L' : 'M'}${b[0].toFixed(3)} ${(-b[1]).toFixed(3)}`; pen = true; } else pen = false; } $('[data-path]').setAttribute('d', d);
+    const r = l.yoke; $('[data-ring]').setAttribute('d', `M${-r} 0a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`); draw();
+  };
+  const step = (now: number) => { raf = 0; if (!on || !seen) return; const dt = Math.min(0.05, (now - last) / 1000); last = now; const n = q + way * dt * 0.9; if (solve(n, side)) q = n; else { way = -way; side = side === 1 ? -1 : 1; if (!solve(q + way * 0.02, side)) side = side === 1 ? -1 : 1; } draw(); raf = requestAnimationFrame(step); };
+  const go = () => { if (!raf && on && seen) { last = performance.now(); raf = requestAnimationFrame(step); } $('[data-run]').textContent = on ? 'Pause' : 'Run'; };
+  all<HTMLInputElement>('[data-k]').forEach((i) => i.addEventListener('input', () => { l[i.dataset.k as keyof Links] = Number(i.value); read(); }));
+  $('[data-run]').addEventListener('click', () => { on = !on; go(); });
+  $('[data-reset]').addEventListener('click', () => { Object.assign(l, base); all<HTMLInputElement>('[data-k]').forEach((i) => (i.value = base[i.dataset.k as keyof Links].toFixed(2))); q = -1.73; way = -1; read(); });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; go(); }).observe(root); read(); go();
+</script>

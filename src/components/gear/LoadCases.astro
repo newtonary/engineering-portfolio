@@ -1,0 +1,16 @@
+---
+import F from '../charts/ChartFrame.astro';
+import { cases, kneePush } from './model';
+const k = (v: number) => Math.round(v / 1000), M = 440;
+const bars = cases.flatMap((c) => [{ c: c.name, n: 'Drag strut', v: k(c.drag) }, { c: '', n: 'Brace', v: k(c.brace) }]);
+const W = 860, rowH = 36, H = bars.length * rowH + 46, L = 340, R = 30, x = (v: number) => L + ((W - L - R) * (v + 260)) / (M + 260);
+---
+<F title="Axial force in the drag strut and the brace (kN)" note="Tension is to the right, compression to the left. Static equilibrium of the side view, per main gear."
+  legend={[{ label: 'Drag strut', color: 'var(--silver-2)' }, { label: 'Stabilizer brace', color: 'var(--mark)' }]}
+  columns={['Case', 'Up (kN)', 'Aft (kN)', 'Drag strut (kN)', 'Brace (kN)', 'Yoke pivot (kN)', 'Knee push (kN)']} rows={cases.map((c) => [c.name, k(c.V), k(c.H), k(c.drag), k(c.brace), k(Math.hypot(...c.O2)), (kneePush(c.brace) / 1000).toFixed(1)])}>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Wheel spin-up gives the largest forces: 387 kilonewtons of tension in the drag strut and 231 of compression in the brace.">
+    <line x1={x(0)} x2={x(0)} y1="4" y2={H - 40} class="zero" />
+    {bars.map((b, i) => { const y = 8 + i * rowH; return <g><text x="0" y={y + 19} class="value">{b.c}</text><text x={L - 88} y={y + 19}>{b.n}</text><rect x={Math.min(x(0), x(b.v))} y={y + 2} width={Math.abs(x(b.v) - x(0))} height="24" fill={b.n === 'Brace' ? 'var(--mark)' : 'var(--silver-2)'} /><text class="value" x={b.v > 0 ? x(b.v) + 8 : x(0) + 8} y={y + 19}>{b.v}</text></g>; })}
+    <text x={x(0) - 10} y={H - 12} text-anchor="end">Compression</text><text x={x(0) + 10} y={H - 12}>Tension</text>
+  </svg>
+</F>
