@@ -21,19 +21,19 @@ assumptions:
   items:
     - name: Load on the straps
       claim: The straps had to hold about 0.42 g toward the tail at rotation.
-      source: Estimated from recorded speed and pitch. The report gives no value
+      source: Worked out from recorded speeds, times and pitch. The NTSB report gives no value
       checks:
-        - { by: Speed gain, found: '0.47 g, within 0.39 to 0.49. It reads high once the airplane climbs.' }
+        - { by: Recorded speeds and callout times, found: '0.41 g from 80 to 171 kt, and 0.38 g over the last 10 seconds. Range 0.33 to 0.45.' }
         - { by: Thrust less drag, found: '0.39 g, within 0.32 to 0.41.' }
         - { by: Forces along the cabin floor, found: '0.35 g, within 0.29 to 0.39.' }
       verdict: limited
-      ruling: The methods differ by about a quarter. All of them stay between 19 and 33% of the required 1.5 g, so the restraint failed far below its duty in every case.
+      ruling: The methods differ by up to a sixth. The full range is 19 to 30% of the required 1.5 g, so the restraint failed far below its duty in every case. The recorder’s own acceleration trace was not available.
     - name: Strap capacity
       claim: Twelve equal straps could hold 0.90 g.
-      source: Vector sum at the 2,769 lb limit of the floor attachment
+      source: Vector sum at the 2,769 lb limit of the floor attachment, from the NTSB report
       checks:
         - { by: Linear program, found: '0.90 g. It shares the inputs, so it confirms the arithmetic only.' }
-        - { by: Strap by strap simulation, found: '0.72 g with no slack and real variation in strength.' }
+        - { by: Strap by strap simulation, found: '0.72 g with no slack. With 6 in of slack it falls to 0.55 g, or 0.47 g for the low stretch one strap maker lists.' }
         - { by: Fiber bundle theory, found: '0.62 g with no slack.' }
       verdict: limited
       ruling: 0.90 g is an ideal. The lower values still exceed every load estimate, so the number of straps alone does not explain the release.
@@ -101,7 +101,7 @@ facts:
   - { label: Accident, value: 'April 29, 2013, Bagram, Afghanistan' }
   - { label: Airplane, value: 'Boeing 747-400BCF, N949CA' }
   - { label: Type, value: 'Independent undergraduate research, 60 pages. Not peer reviewed.' }
-  - { label: Basis, value: 'NTSB/AAR-15/01, FAA guidance, NASA 747 data' }
+  - { label: Basis, value: 'NTSB/AAR-15/01 and its cockpit transcript, FAA guidance, NASA 747 data' }
 results:
   - { value: 0.42 g, label: 'estimated load when the straps let go, against 1.5 g required' }
   - { value: 12 as 4, label: 'twelve straps doing the work of about four, at the angles the operator assumed' }
@@ -144,7 +144,7 @@ The recorders stopped within about ten seconds of rotation. The last valid data 
 
 <Point n={1} title="The count does not explain the release." record="The straps fitted, 24 per M-ATV, are compared with the 60 that Boeing’s study required. The report gives no value for the load at release." adds="An estimate of that load, 0.42 g, and a comparison with what twelve straps should have held. Uneven tension, steep angles or cut straps have to be part of the answer.">
 
-The operator credited every strap with its full load in three directions at once. That is 1.73 times what a strap can supply. Corrected, twelve equal straps should still have held 0.90 g. An ordinary rotation asks for about 0.42 g.
+The operator credited every strap with its full load in three directions at once. That is 1.73 times what a strap can supply. The international standard for air cargo straps also treats a typical 5,000 lb rating as the breaking load and sets the working limit at 3,333 lb. The operator allowed 3,750 lb. Corrected for angle and floor strength, twelve equal straps should still have held 0.90 g. An ordinary rotation asks for about 0.42 g.
 
 <StrapCheck />
 
@@ -162,7 +162,7 @@ The usual explanation is that the cargo slid back and made the tail too heavy. T
 
 Four hydraulic systems are independent on a diagram. Their lines run through the same bulkhead, near the jackscrew that holds the stabilizer. Counting systems overstated the protection, because one object could reach several of them.
 
-In February 2008 an Atlas Air 747 freighter was rotating at Lomé, Togo, when an oil well drill shaft slid aft. It went through the aft pressure bulkhead, lodged in the tail and bent the support beam of the stabilizer jackscrew. The crew landed safely. At Bagram the same path was taken by a vehicle, and it struck far more. In 1985 Japan Air Lines 123 lost all four hydraulic systems when air burst through the same bulkhead.
+In February 2008 an Atlas Air 747 freighter was rotating at Lomé, Togo, when an oil well drill shaft slid aft. It went through the aft pressure bulkhead, lodged in the tail and bent the support beam of the stabilizer jackscrew. The crew landed safely, and an accident archive lists the airplane as written off. At Bagram the same path was taken by a vehicle, and it struck far more. In 1985 Japan Air Lines 123 lost all four hydraulic systems when air burst through the same bulkhead.
 </Point>
 
 ## Safety Proposals
@@ -188,6 +188,6 @@ A machine learning model was trained on 9,000 simulated strap sets to spot weak 
 
 ### Limits
 
-The study does not claim that the NTSB was wrong or that any single change would have prevented the accident. The load at rotation is an estimate. Statements about what the NTSB did not address refer to its published report. The public docket could not be opened, and it may contain more. The strap simulation uses assumed ranges for angle, stretch and slack.
+The study does not claim that the NTSB was wrong or that any single change would have prevented the accident. The load at rotation is worked out from recorded speeds, times and pitch, not read from the recorder’s acceleration trace. Statements about what the NTSB did not address refer to its published report. The public docket could not be opened, and it may contain more. The strap simulation uses assumed ranges for angle, stretch and slack.
 
 Artificial intelligence tools were used for literature search, computation, drafting and typesetting, as the report states. The views are the author's and not those of McMaster University, the NTSB or Boeing.
