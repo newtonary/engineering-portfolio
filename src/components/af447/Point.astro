@@ -1,0 +1,8 @@
+---
+const { title, record, adds } = Astro.props as { title: string; record: string; adds: string };
+---
+<section class="point"><h3>{title}</h3><slot /><dl><div><dt>In the BEA final report</dt><dd>{record}</dd></div><div><dt>What this study adds</dt><dd>{adds}</dd></div></dl></section>
+<style>
+  .point { border-top: 1px solid var(--line); padding-top: 28px; margin-top: 40px; } dl { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 40px; margin: 24px 0 0; } dt { color: var(--red-text); font-weight: 600; margin-bottom: 6px; } dd { margin: 0; color: var(--ink-2); }
+  @media (max-width: 700px) { dl { grid-template-columns: 1fr; } }
+</style>
