@@ -2,13 +2,19 @@
 # Copy this folder into src/content/work and rename it. The folder name becomes the web address.
 title: Project title
 division: engineering-design   # engineering-design, systems-safety, applied-mechanics or electromechanical-systems
-order: 20                      # lower numbers appear first
+entry: 9                       # catalogue number inside the division, 9 is shown as 01.09. Use the next free one
 status: planned                # planned, preliminary or complete
 goal: One sentence that states what the work set out to do.
+summary: Two sentences for the catalogue. What the work is, the engineering problem, and the method.
+discipline: Principal discipline or method
 # Remove the # in front of a line to use it.
 # outcome: One or two sentences that state what came out of it.
 # cover: ./cover.webp
 # coverAlt: What the cover image shows.
+# Accident studies only, shown at the start and the end of the page:
+# memorial:
+#   opening: 'In memory of ...'
+#   closing: 'Life is a precious gift. ...'
 facts:
   - { label: Date, value: 'Month to month, year' }
   - { label: Role, value: 'What you did yourself' }

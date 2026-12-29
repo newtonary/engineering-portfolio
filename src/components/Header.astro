@@ -3,12 +3,15 @@ import { divisions } from '../data/divisions';
 import { profile } from '../data/profile';
 import { url } from '../data/url';
 const { active } = Astro.props;
-const list = divisions.map((d) => ({ href: url(`${d.id}/`), label: d.short, long: d.name, on: d.id === active }));
+const list = [
+  ...divisions.map((d) => ({ href: url(`${d.id}/`), no: d.number, label: d.short, long: d.name, on: d.id === active })),
+  { href: `${url()}#about`, no: '07', label: 'About', long: 'About', on: false },
+];
 ---
 <header class="site-header">
   <div class="wrap">
     <a class="wordmark" href={url()}>{profile.name}</a>
-    <nav class="bar" aria-label="Divisions"><ul>{list.map((l) => <li><a href={l.href} aria-current={l.on ? 'page' : undefined}>{l.label}</a></li>)}</ul></nav>
-    <details class="menu"><summary>Menu</summary><nav aria-label="Divisions"><ul>{list.map((l) => <li><a href={l.href} aria-current={l.on ? 'page' : undefined}>{l.long}</a></li>)}</ul></nav></details>
+    <nav class="bar" aria-label="Divisions"><ul>{list.map((l) => <li><a href={l.href} aria-current={l.on ? 'page' : undefined}><span>{l.no}</span> {l.label}</a></li>)}</ul></nav>
+    <details class="menu"><summary>Menu</summary><nav aria-label="Divisions"><ul>{list.map((l) => <li><a href={l.href} aria-current={l.on ? 'page' : undefined}><span>{l.no}</span> {l.long}</a></li>)}</ul></nav></details>
   </div>
 </header>

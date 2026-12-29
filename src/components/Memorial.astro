@@ -1,0 +1,11 @@
+---
+// Respects to the people who died. The project page shows it before the study and again after it.
+const { text, end = false } = Astro.props as { text: string; end?: boolean };
+---
+<aside class:list={['memorial', { end }]} aria-label="In memory"><i aria-hidden="true"></i><p>{text}</p></aside>
+<style>
+  .memorial { display: grid; justify-items: center; gap: 22px; text-align: center; padding-block: clamp(36px, 5vw, 72px); } .end { margin-top: clamp(56px, 7vw, 110px); border-top: 1px solid var(--line); }
+  p { font: italic 400 clamp(1.3rem, 2.1vw, 1.8rem)/1.45 var(--caption); max-width: 44ch; color: var(--ink); }
+  i { width: 5px; height: 5px; border-radius: 50%; background: #ffd9a8; box-shadow: 0 0 10px 3px #ffb35c99, 0 0 44px 16px #ff9a3c40; animation: breathe 6s ease-in-out infinite; }
+  @keyframes breathe { 50% { opacity: 0.55; } }
+</style>

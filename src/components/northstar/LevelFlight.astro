@@ -1,0 +1,43 @@
+---
+// Level flight for a generic twin jet. Change speed and altitude and the wing has to answer.
+---
+<figure class="chart level">
+  <p class="chart-title">Fly it level: what the wing has to do</p>
+  <div class="stage"><svg viewBox="0 0 760 330" role="img" aria-labelledby="lf-say">
+    <path class="hz" d="M0 250H760" />
+    <g class="craft"><path d="M250 172c40-20 200-24 330-12 22 2 34 8 34 13s-14 9-40 10l-300 3c-22-2-34-6-24-14Z" /><path d="M262 164 226 104h22l52 54Z" /><path class="wing" d="M372 178h112l-66 20h-66Z" /></g>
+    <g class="lift"><path d="M430 150V40" /><path d="m420 54 10-18 10 18Z" /></g><text class="lift-name" x="446" y="50">Lift</text>
+    <g class="weight"><path d="M430 196V306" /><path d="m420 292 10 18 10-18Z" /><text x="446" y="312">Weight</text></g>
+  </svg></div>
+  <div class="ctl"><label>Speed <output id="lf-v"></output><input id="lf-speed" type="range" min="110" max="480" value="290" /></label><label>Altitude <output id="lf-h"></output><input id="lf-alt" type="range" min="0" max="39000" step="500" value="10000" /></label></div>
+  <dl><div><dt>Lift coefficient needed</dt><dd id="lf-cl"></dd></div><div><dt>Angle of attack</dt><dd id="lf-a"></dd></div><div><dt>Air density</dt><dd id="lf-rho"></dd></div></dl>
+  <p id="lf-say" class="say" aria-live="polite"></p>
+  <figcaption>Teaching model: 65 t, 125 m² wing, flaps up, standard atmosphere, true airspeed. Lift slope 5.5 per radian, limit 1.4. Compressibility is left out. This was made for the page and does not come from the application.</figcaption>
+</figure>
+<script>
+  const $ = <T extends Element = HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const speed = $<HTMLInputElement>('#lf-speed'), alt = $<HTMLInputElement>('#lf-alt');
+  const craft = $<SVGGElement>('.level .craft'), lift = $<SVGGElement>('.level .lift'), fig = $('.level'), label = $<SVGTextElement>('.level .lift-name');
+  const W = 65000 * 9.81, S = 125, SLOPE = 5.5, ZERO = -2, LIMIT = 1.4;
+  const update = () => {
+    const h = +alt.value * 0.3048, V = +speed.value * 0.514444;
+    const rho = h < 11000 ? 1.225 * (1 - 2.25577e-5 * h) ** 4.2559 : 0.36392 * Math.exp(-(h - 11000) / 6341.6);
+    const need = (2 * W) / (rho * V * V * S), short = need > LIMIT, cl = Math.min(need, LIMIT);
+    const angle = (cl / SLOPE) * (180 / Math.PI) + ZERO;
+    craft.style.transform = `rotate(${-angle}deg)`;
+    lift.style.transform = `scaleY(${short ? LIMIT / need : 1})`;
+    label.setAttribute('y', String(150 - 100 * (short ? LIMIT / need : 1)));
+    fig.classList.toggle('short', short);
+    $('#lf-v').textContent = `${speed.value} kt`; $('#lf-h').textContent = `${(+alt.value).toLocaleString('en-CA')} ft`;
+    $('#lf-cl').textContent = need.toFixed(2); $('#lf-a').textContent = short ? 'past the limit' : `${angle.toFixed(1)}°`; $('#lf-rho').textContent = `${rho.toFixed(3)} kg/m³`;
+    $('#lf-say').textContent = short ? `The wing can carry only ${Math.round((100 * LIMIT) / need)}% of the weight here. Level flight is not possible.` : need > 1.1 ? 'Close to the limit. A small loss of speed would stall the wing.' : 'Lift equals weight, with margin left before the stall.';
+  };
+  speed.oninput = alt.oninput = update; update();
+</script>
+<style>
+  .stage { background: var(--deep); } .chart .stage svg { min-width: 0; } .hz { stroke: var(--line); stroke-dasharray: 4 8; } .craft { transform-origin: 430px 174px; transform-box: view-box; transition: transform 0.25s; } .craft path { fill: var(--silver-2); } .craft .wing { fill: var(--silver-3); }
+  .lift { transform-origin: 430px 150px; transition: transform 0.25s; } .lift path { stroke: var(--silver-1); stroke-width: 4; fill: var(--silver-1); } .weight path { stroke: var(--silver-3); stroke-width: 4; fill: var(--silver-3); } .chart svg text { font-size: 17px; } .short .lift path { stroke: var(--mark); fill: var(--mark); } .short .say { color: var(--red-text); }
+  .ctl { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 36px; margin-top: 22px; } label { display: block; color: var(--ink-2); } output { float: right; color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; } input { display: block; width: 100%; height: 34px; accent-color: var(--mark); }
+  dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 18px 0 0; } dt { color: var(--ink-2); font-size: 0.95rem; } dd { margin: 4px 0 0; font: 640 clamp(1.6rem, 3vw, 2.3rem)/1 var(--display); } .say { margin-top: 18px; font-weight: 600; min-height: 1.6em; }
+  @media (max-width: 600px) { .ctl { grid-template-columns: 1fr; } dl { grid-template-columns: 1fr 1fr; } }
+</style>

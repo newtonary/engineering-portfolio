@@ -1,70 +1,64 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
-import WorkLine from '../components/WorkLine.astro';
+import Shelf from '../components/Shelf.astro';
+import Record from '../components/Record.astro';
+import Results from '../components/Results.astro';
+import About from '../components/About.astro';
 import { divisions } from '../data/divisions';
-import { allWork, inDivision, workPath } from '../data/work';
+import { roles } from '../data/experience';
+import { allWork, inDivision } from '../data/work';
 import { url } from '../data/url';
 import { profile } from '../data/profile';
-import wheel from '../assets/coupe-wheel.webp';
 const work = await allWork();
-const get = (id: string) => work.find((w) => w.id === id)!;
-const images: Record<string, { src: ImageMetadata; alt: string; ground?: string } | undefined> = {
-  'engineering-design': { src: get('bottle-opener-wrench').data.cover!, alt: 'CAD model of the cost-reduced wrench', ground: '#1e1f23' },
-  'systems-safety': { src: get('colgan-3407').data.cover!, alt: 'Flight deck of a DHC-8-400' },
-  'applied-mechanics': { src: get('slope-to-stokes').data.cover!, alt: 'Grid of circulating cells whose interior edges cancel', ground: '#101216' },
-  'electromechanical-systems': { src: get('solar-pv-feasibility').data.cover!, alt: 'Render of a rooftop solar array at night' },
-  experience: { src: wheel, alt: 'Render of a performance coupe wheel and brake' },
-};
-const covers = ['tracercam-gr3-prototype-testing', 'from-slope-to-stokes', 'colgan-3407-report'];
+const covers = ['tracercam-gr3-prototype-testing', 'from-slope-to-stokes', 'wrench-cad3-3-gdt-annotated', 'colgan-3407-report'];
 const docs = work.reduce((n, w) => n + w.data.documents.length, 0);
-const captions: Record<string, string> = {
-  experience: 'One full-time technical role on record, and ten competencies, each linked to the project that shows it.',
-  publications: `${docs} documents: group and individual reports, dimensioned drawings, an accident study and a mathematics paper.`,
-};
-const results = [
-  { value: '20.6%', text: 'Unit cost removed from the wrench, CAD 66.37 to CAD 52.72, by cutting 35.7% of its volume where bending stress is lowest.', id: 'bottle-opener-wrench' },
-  { value: '22 min 47 s', text: 'Longest time that landing speeds and stall warning could have disagreed on Flight 3407, with no system comparing them.', id: 'colgan-3407' },
-  { value: '13.5 mm', text: 'Predicted pen-timing error at the end of the line that the drawing robot missed.', id: 'tracercam' },
-  { value: 'CAD 255,514', text: 'Net present value over 25 years for the recommended 125 kW DC solar system, at a 5% discount rate.', id: 'solar-pv-feasibility' },
-];
+const count = (n: number) => `${n} ${n === 1 ? 'entry' : 'entries'}`;
 ---
 <Base home description={`${profile.name}. ${profile.discipline}. Mechanical design, failure analysis, applied mechanics and energy systems, documented as technical reports.`}>
   <Hero />
-  <section id="work" class="wrap divisions">
+  <nav class="rail" aria-label="Catalogue numbers">{divisions.map((d) => <a href={`#${d.id}`} aria-label={`${d.number} ${d.name}`}>{d.number}</a>)}<a href="#about" aria-label="07 About">07</a></nav>
+  <div id="work" class="wrap">
     {divisions.map((d) => {
-      const list = inDivision(work, d.id); const img = images[d.id];
+      const list = inDivision(work, d.id);
       return (
-        <article>
-          <a class="tile" href={url(`${d.id}/`)}>
-            {img ? <Image src={img.src} alt={img.alt} style={img.ground && `object-fit: contain; background: ${img.ground}`} widths={[480, 800, 1200]} sizes="(max-width: 800px) 100vw, 55vw" /> : <div class="stack" role="img" aria-label="Covers of three reports">{covers.map((c) => <img src={url(`covers/${c}.webp`)} alt="" loading="lazy" />)}</div>}
-            <h2><span>{d.number}</span> {d.name}</h2>
-          </a>
-          <p class="scope">{d.scope}</p>
-          {captions[d.id] ? <p class="goal solo">{captions[d.id]}</p> : <div>{list.map((w) => <WorkLine work={w} division={d.id} />)}</div>}
-        </article>
+        <Shelf id={d.id} number={d.number} name={d.name} scope={d.scope} href={`${d.id}/`} link={list.length ? `Open division, ${count(list.length)}` : undefined}>
+          {list.map((w) => <Record work={w} />)}
+          {d.id === 'experience' && roles.map((r, i) => (
+            <a class="role" href={url(`experience/#role-${i + 1}`)}><b>05.0{i + 1}</b><div><h3>{r.title}</h3><p>{r.organization}, {r.period}</p><p class="does">{r.summary}</p></div></a>
+          ))}
+          {d.id === 'publications' && (
+            <a class="library" href={url('publications/')}><div class="fan" aria-hidden="true">{covers.map((c) => <img src={url(`covers/${c}.webp`)} alt="" loading="lazy" />)}</div><h3>{docs} documents, in full</h3><p>Reports, dimensioned drawings, test data and papers. Each one is filed under the number of its project.</p></a>
+          )}
+        </Shelf>
       );
     })}
-  </section>
-  <section class="results">
-    <div class="wrap">
-      <h2>Results on record</h2>
-      <ul>{results.map((r) => <li><a href={url(workPath(get(r.id)))}><b>{r.value}</b><span>{r.text}</span></a></li>)}</ul>
-    </div>
-  </section>
+  </div>
+  <Results work={work} />
+  <div class="wrap"><About work={work} /></div>
 </Base>
+<script>
+  // The rail marks the division that is on screen.
+  const links = new Map([...document.querySelectorAll<HTMLAnchorElement>('.rail a')].map((a) => [a.hash.slice(1), a]));
+  const rail = document.querySelector<HTMLElement>('.rail')!;
+  const seen = new Set<string>();
+  const watch = new IntersectionObserver((entries) => {
+    for (const e of entries) e.isIntersecting ? seen.add(e.target.id) : seen.delete(e.target.id);
+    const now = [...links.keys()].find((id) => seen.has(id));
+    rail.classList.toggle('on', !!now);
+    links.forEach((a, id) => (id === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+  }, { rootMargin: '-45% 0px -45% 0px' });
+  document.querySelectorAll('[data-shelf]').forEach((s) => watch.observe(s));
+</script>
 <style>
-  .divisions { padding-top: clamp(56px, 7vw, 112px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(56px, 7vw, 112px) clamp(24px, 3.5vw, 56px); }
-  article { grid-column: span 7; } article:nth-child(4n + 2), article:nth-child(4n + 3) { grid-column: span 5; }
-  .tile { display: block; text-decoration: none; } .tile > :global(img), .stack { width: 100%; height: clamp(260px, 31vw, 470px); object-fit: cover; background: var(--deep); }
-  .tile { overflow: hidden; } .tile > :global(img) { transition: filter 0.4s; } .tile:hover > :global(img) { filter: brightness(1.18); }
-  .tile h2 { margin-top: 20px; } .tile h2 span { color: var(--red-text); margin-inline-end: 0.12em; } .tile:hover h2 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
-  .scope { margin: 12px 0 22px; color: var(--ink-2); max-width: 56ch; } .solo { border-top: 1px solid var(--line); padding-top: 18px; max-width: 44ch; }
-  .stack { position: relative; overflow: hidden; } .stack img { position: absolute; width: 44%; top: 13%; left: 28%; box-shadow: 0 10px 40px #000c; } .stack img:nth-child(1) { left: 5%; top: 24%; filter: brightness(0.6); } .stack img:nth-child(2) { left: 51%; top: 20%; filter: brightness(0.75); } .stack img:nth-child(3) { filter: brightness(0.93); }
-  .results { background: var(--surface-2); margin-top: clamp(72px, 9vw, 140px); padding-block: clamp(48px, 6vw, 88px); margin-bottom: calc(-1 * clamp(72px, 9vw, 140px)); }
-  .results ul { list-style: none; margin: 30px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px clamp(24px, 3vw, 48px); } .results a { text-decoration: none; display: block; } .results b { display: block; font: 640 clamp(2.6rem, 4.2vw, 4.1rem)/0.95 var(--display); white-space: nowrap; } .results span { display: block; margin-top: 12px; color: var(--ink-2); } .results a:hover span { text-decoration: underline; text-decoration-thickness: 1px; }
-  @media (max-width: 1000px) { .results ul { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 800px) { article, article:nth-child(n) { grid-column: 1 / -1; } .tile > :global(img), .stack { height: 62vw; } }
-  @media (max-width: 480px) { .results ul { grid-template-columns: 1fr; } }
+  .rail { display: none; }
+  @media (min-width: 1600px) {
+    .rail { position: fixed; z-index: 10; right: 22px; top: 50%; translate: 0 -50%; display: grid; opacity: 0; pointer-events: none; transition: opacity 0.4s; } .rail.on { opacity: 1; pointer-events: auto; }
+    .rail a { padding: 7px 8px; font: 640 1.2rem/1 var(--display); color: var(--silver-3); text-decoration: none; transition: color 0.25s, scale 0.35s var(--ease); transform-origin: 100% 50%; } .rail a:hover { color: var(--ink); } .rail a[aria-current] { color: var(--red-text); scale: 1.7; }
+  }
+  .role { display: grid; grid-template-columns: 5.6rem minmax(0, 1fr); gap: 0 clamp(16px, 2vw, 32px); padding: 30px 0 34px; border-top: 1px solid var(--line); text-decoration: none; color: var(--ink-2); } .role b { font: 640 clamp(1.9rem, 2.5vw, 2.35rem)/1 var(--display); color: var(--red-text); font-variant-numeric: tabular-nums; } .role h3 { font-size: clamp(1.9rem, 2.5vw, 2.35rem); line-height: 1; color: var(--ink); margin-bottom: 10px; transition: transform 0.45s var(--ease); } .role:hover h3 { transform: translateX(10px); } .does { margin-top: 8px; max-width: 60ch; }
+  .library { display: block; border-top: 1px solid var(--line); padding-top: 30px; text-decoration: none; color: var(--ink-2); } .library h3 { margin: 26px 0 10px; font-size: clamp(1.9rem, 2.5vw, 2.35rem); color: var(--ink); } .library:hover h3 { color: var(--red-text); }
+  .fan { position: relative; height: clamp(230px, 27vw, 380px); background: var(--deep); overflow: hidden; } .fan img { position: absolute; width: 27%; top: 12%; left: calc(6% + var(--i) * 20.5%); box-shadow: 0 10px 40px #000c; filter: brightness(0.8); transition: transform 0.6s var(--ease), filter 0.4s; } .fan img:nth-child(1) { --i: 0; top: 20%; } .fan img:nth-child(2) { --i: 1; } .fan img:nth-child(3) { --i: 2; top: 24%; } .fan img:nth-child(4) { --i: 3; }
+  .library:hover img { filter: none; transform: translateY(-14px); } .library:hover img:nth-child(odd) { transform: translateY(-24px); }
+  @media (max-width: 700px) { .role { grid-template-columns: 1fr; } .role b { margin-bottom: 4px; } }
 </style>

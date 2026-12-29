@@ -1,0 +1,23 @@
+---
+import Shelf from './Shelf.astro';
+import { profile } from '../data/profile';
+import { about } from '../data/about';
+import { url } from '../data/url';
+import { number, workPath, type Work } from '../data/work';
+const { work } = Astro.props as { work: Work[] };
+const app = work.find((w) => w.id === 'northstar-airspace')!;
+---
+<Shelf number="07" name="About" scope={about.scope} id="about">
+  <div class="about">
+    <p class="goal">{about.lead}</p>
+    {about.paragraphs.map((p) => <p>{p}</p>)}
+    <p class="links"><a class="button quiet" href={url('experience/')}>Experience</a><a class="button quiet" href={profile.linkedin}>LinkedIn</a><a class="button quiet" href={`mailto:${profile.email}`}>Email</a></p>
+  </div>
+  {about.brand.map((b) => <article><h3>{b.name}</h3><div><p class="role">{b.role}</p><p>{b.text}</p></div></article>)}
+  <article><h3><a href={url(workPath(app))}>{app.data.title}</a></h3><div><p class="role">{about.app.role}</p><p>{about.app.text}</p><p class="more">{app.data.link && <Fragment><a href={app.data.link.href}>{app.data.link.label}</a>{' or '}</Fragment>}<a href={url(workPath(app))}>{app.data.link ? 'read' : 'Read'} entry {number(app)}</a></p></div></article>
+</Shelf>
+<style>
+  .about { border-top: 1px solid var(--line); padding: 30px 0 44px; } .about .goal { font-size: clamp(1.5rem, 2.3vw, 2.05rem); line-height: 1.34; color: var(--ink); max-width: 36ch; } .about > p:not(.goal) { margin-top: 20px; color: var(--ink-2); max-width: 64ch; } .links { display: flex; flex-wrap: wrap; gap: 12px; } .about .links { margin-top: 28px; } .links a { color: var(--ink); }
+  article { display: grid; grid-template-columns: 4fr 7fr; gap: 12px 32px; padding: 30px 0 34px; border-top: 1px solid var(--line); color: var(--ink-2); } h3 { font-size: clamp(1.9rem, 2.5vw, 2.35rem); color: var(--ink); } .more { margin-top: 12px; } h3 a { text-decoration: none; } h3 a:hover { color: var(--red-text); } .role { color: var(--red-text); font-weight: 600; margin-bottom: 8px; }
+  @media (max-width: 700px) { article { grid-template-columns: 1fr; } }
+</style>

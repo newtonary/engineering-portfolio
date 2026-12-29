@@ -1,0 +1,61 @@
+---
+title: Northstar Airspace
+division: applied-mechanics
+entry: 3
+status: active
+goal: To show what is happening to the airplane, and not only where it is on the map.
+summary: An application that studies live flight as a mechanical engineering problem, with a focus on airports in Canada. It joins open aviation data, physical models and a three-dimensional view to explain how an airplane flies and what changes when something goes wrong.
+discipline: Flight mechanics and engineering software
+outcome: An application in development under Newtonary Group. It moves from the first principles of flight to the decisions made around a real one.
+cover: ./airspace.webp
+coverAlt: Drawing of an airplane on a curved flight path above a dark grid, with range rings around an airport
+coverCredit: Illustration drawn for this page. It is not a screen from the application.
+facts:
+  - { label: Group, value: Newtonary Group }
+  - { label: Role, value: 'Owner. Concept, research and development.' }
+  - { label: Region, value: Airports in Canada }
+  - { label: Built with, value: 'Claude assistance, independent research, public data interfaces and open resources' }
+methods:
+  - Flight mechanics from first principles
+  - Physical modelling
+  - Three-dimensional visualization
+  - Public aviation data
+---
+import LevelFlight from '../../../components/northstar/LevelFlight.astro';
+
+## Why It Was Started
+
+Flight trackers such as Flightradar24 answer the first question well: which airplane is that, and where is it going? For a curious person that answer opens a harder set of questions. What holds it up at that speed? Why that altitude? What would the crew do if one part of the picture changed?
+
+Northstar Airspace was started to answer those questions. The aim was to look at mechanical engineering through software, at a time when most people meet a machine through a screen before they ever touch one.
+
+## What It Covers
+
+1. How an airplane flies, starting from first principles.
+2. What those principles mean for a real flight, from the runway to cruise and back.
+3. What happens when something goes wrong, and which margins are used up first.
+4. The decisions made by the people around the flight.
+
+Airports in Canada are the reference for all of it.
+
+## Approach
+
+A map treats an airplane as a point. An engineer treats it as a body with mass, speed and loads. Northstar Airspace starts from the point and works toward the body.
+
+Open aviation data describes the flight. Physical models give the data a mechanical meaning. A three-dimensional view puts the result back where it happened, so the explanation and the airplane are seen together.
+
+## One Example From First Principles
+
+In level flight, lift equals weight. Lift depends on air density, speed squared, wing area and the lift coefficient:
+
+$$
+W = \tfrac{1}{2}\,\rho V^2 S\, C_L
+$$
+
+Weight and wing area are nearly fixed. If the airplane slows down or climbs into thinner air, the lift coefficient has to rise, and the wing must meet the air at a larger angle. The wing can only do this up to a limit.
+
+<LevelFlight />
+
+## Limits
+
+Northstar Airspace is made for learning. It is not for navigation, flight planning or any operational use.

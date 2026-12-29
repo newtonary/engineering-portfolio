@@ -12,14 +12,21 @@ const work = defineCollection({
       title: z.string(),
       division: z.enum(divisionIds),
       alsoIn: z.array(z.enum(divisionIds)).default([]),
-      order: z.number().default(50),
-      status: z.enum(['complete', 'preliminary', 'planned']),
+      /** Catalogue number inside the division: entry 3 in division 02 is shown as 02.03. Never reuse or change one. */
+      entry: z.number().int().positive(),
+      status: z.enum(['complete', 'preliminary', 'active', 'planned']),
       /** One or two sentences: what the work set out to do. Shown as the caption everywhere. */
       goal: z.string(),
-      /** Optional second caption, used on the division pages listed in alsoIn. */
-      alsoGoal: z.string().optional(),
+      /** Catalogue description, two sentences: what the work is, the engineering problem, the method. */
+      summary: z.string(),
+      /** Principal discipline or method in a few words, shown beside the number. */
+      discipline: z.string(),
+      /** Only for accidents: shown before and after the page. */
+      memorial: z.object({ opening: z.string(), closing: z.string() }).optional(),
       /** What came out of it, for search results and cards. */
       outcome: z.string().optional(),
+      /** A page or app outside this site, shown as the main button. */
+      link: z.object({ label: z.string(), href: z.url() }).optional(),
       cover: image().optional(),
       /** Set a colour to show the whole image on that ground. Leave out to fill the frame and crop. */
       coverGround: z.string().optional(),

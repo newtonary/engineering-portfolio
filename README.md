@@ -19,7 +19,8 @@ If something is misspelled or a link is broken, the build stops, the **Actions**
 | Jobs, education, competencies | `src/data/experience.ts` |
 | Division names and descriptions | `src/data/divisions.ts` |
 | A project | `src/content/work/<project>/index.md` or `index.mdx` |
-| The four numbers on the home page | `src/pages/index.astro`, the `results` list |
+| The numbers under Results on record | `src/components/Results.astro` |
+| The About section | `src/data/about.ts` |
 | Colours and typefaces | the first lines of `src/styles/global.css` |
 | Solar model inputs | `src/data/solar-model.ts` |
 
@@ -29,6 +30,8 @@ An empty contact value shows as "To be added".
 
 1. Copy `templates/new-project` into `src/content/work` and rename the folder, for example `drone-frame`.
 2. Fill in the top block of `index.md`. The division page, the home page and the publications page pick it up.
+   `entry` is its catalogue number: entry 3 in division 02 becomes 02.03. The build stops if two projects share a number. Do not renumber old projects.
+   `summary` is the description people read before they click: what it is, the problem, the method.
 3. Put its images in the same folder.
 
 ### Add a graphic

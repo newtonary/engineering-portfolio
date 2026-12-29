@@ -1,0 +1,22 @@
+---
+// One numbered division of the catalogue. The heading stays in view while its entries scroll past.
+import { url } from '../data/url';
+interface Props { number: string; name: string; scope: string; id: string; href?: string; link?: string }
+const { number, name, scope, id, href, link } = Astro.props;
+---
+<section class="shelf" id={id} data-shelf={number}>
+  <header><div>
+    <p class="big" aria-hidden="true">{number}</p>
+    <h2>{href ? <a href={url(href)}><span class="sr">{number} </span>{name}</a> : <Fragment><span class="sr">{number} </span>{name}</Fragment>}</h2>
+    <p class="scope">{scope}</p>
+    {href && link && <p class="open"><a href={url(href)}>{link}</a></p>}
+  </div></header>
+  <div class="entries"><slot /></div>
+</section>
+<style>
+  .shelf { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); gap: 28px clamp(32px, 5vw, 88px); padding-top: clamp(64px, 8vw, 128px); }
+  header > div { position: sticky; top: 96px; } .big { font: 640 clamp(5.5rem, 10vw, 9.5rem)/0.78 var(--display); color: var(--mark); letter-spacing: -0.02em; margin-inline-start: -0.03em; }
+  h2 { margin-top: 26px; font-size: clamp(2rem, 2.9vw, 2.7rem); } h2 a { text-decoration: none; } h2 a:hover { color: var(--red-text); } .scope { margin-top: 14px; color: var(--ink-2); max-width: 36ch; } .open { margin-top: 18px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  @media (max-width: 960px) { .shelf { grid-template-columns: minmax(0, 1fr); } header > div { position: static; } .scope { max-width: 56ch; } }
+</style>

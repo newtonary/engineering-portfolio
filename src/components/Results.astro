@@ -1,0 +1,43 @@
+---
+// Results on record. The solar figure is the centrepiece: a sign with one failing digit. It steadies when pointed at.
+import { url } from '../data/url';
+import { workPath, type Work } from '../data/work';
+const { work } = Astro.props as { work: Work[] };
+const to = (id: string) => url(workPath(work.find((w) => w.id === id)!));
+const sides = [
+  { value: '22 min 47 s', text: 'Longest time that the landing speeds and the stall warning could have disagreed on Flight 3407, with no system comparing them.', id: 'colgan-3407' },
+  { value: '55 °C', text: 'Battery temperature above which cooling falls short in the Formula Electric lap simulation. Overheating appears by the third lap.', id: 'formula-electric' },
+  { value: '10 on 3', text: 'Ten safety barriers on Flight 3407 rested on only three shared conditions.', id: 'colgan-3407' },
+];
+---
+<section class="results">
+  <div class="wrap">
+    <h2>Results on record</h2>
+    <a class="sign" href={to('solar-pv-feasibility')}>
+      <b aria-label="CAD 255,514"><span aria-hidden="true"><small>CAD</small> 25<i>5</i>,51<i class="late">4</i></span></b>
+      <p>Net present value of the 125 kW solar system assessed for AMJ Community Canada, over 25 years at a 5% discount rate. The capital cost is CAD 225,000. The value stayed positive in all 36 cost and price cases.</p>
+    </a>
+    <ul>{sides.map((r) => <li><a href={to(r.id)}><b>{r.value}</b><span>{r.text}</span></a></li>)}</ul>
+  </div>
+</section>
+<style>
+  .results { background: var(--deep); margin-top: clamp(88px, 11vw, 176px); padding-block: clamp(48px, 6vw, 88px); overflow: hidden; }
+  a { text-decoration: none; } .sign { display: grid; justify-items: center; text-align: center; padding-block: clamp(36px, 5vw, 76px); }
+  .sign b { font: 640 clamp(5rem, 21vw, 20rem)/0.8 var(--display); letter-spacing: -0.015em; white-space: nowrap; color: #ffe9e4; text-shadow: 0 0 0.02em #fff, 0 0 0.09em #ff5a5f, 0 0 0.28em #dc3340, 0 0 0.7em #c51e2b99; animation: hum 9s infinite; }
+  small { font-size: 0.3em; letter-spacing: 0; vertical-align: 1.35em; } i { font-style: normal; animation: fail 7.3s infinite; } .late { animation: fail 11.9s 2.1s infinite; }
+  .sign p { margin-top: clamp(30px, 4vw, 56px); max-width: 58ch; color: var(--ink-2); font-size: 1.12rem; }
+  .sign:is(:hover, :focus-visible) :is(b, i) { animation: none; } .sign:hover p { color: var(--ink); }
+  /* Fewer than three flashes in any second, so the flicker is safe for photosensitive visitors. */
+  @keyframes hum { 0%, 38%, 41%, 100% { opacity: 1; } 39.5% { opacity: 0.82; } 70% { opacity: 0.93; } }
+  @keyframes fail {
+    0%, 52%, 100% { color: inherit; text-shadow: inherit; }
+    54%, 57% { color: #4a2226; text-shadow: none; }
+    59%, 68% { color: inherit; text-shadow: inherit; }
+    71%, 86% { color: #35191c; text-shadow: none; }
+    88% { color: #a8585a; text-shadow: 0 0 0.1em #dc334066; }
+    91% { color: #4a2226; text-shadow: none; }
+  }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(24px, 4vw, 64px); } li a { display: block; border-top: 1px solid var(--line); padding-top: 22px; } li b { display: block; font: 640 clamp(2.8rem, 5vw, 4.6rem)/0.95 var(--display); white-space: nowrap; transition: color 0.3s, text-shadow 0.3s; } li span { display: block; margin-top: 12px; color: var(--ink-2); max-width: 44ch; }
+  li a:hover b { color: #ffe9e4; text-shadow: 0 0 0.3em #dc3340; }
+  @media (max-width: 760px) { ul { grid-template-columns: 1fr; } }
+</style>

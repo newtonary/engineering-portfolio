@@ -1,9 +1,11 @@
 ---
 title: Partial Differential Equations
 division: applied-mechanics
-order: 12
+entry: 4
 status: planned
 goal: To carry heat and vibration problems from the governing equation to a solution that can be checked against a known case.
+summary: 'Heat and vibration problems worked from the governing equation to a solution, then checked against a known case.'
+discipline: 'Applied mathematics'
 ---
 
 ## Scope

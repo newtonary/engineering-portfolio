@@ -1,9 +1,11 @@
 ---
 title: Formula Electric
 division: electromechanical-systems
-order: 11
+entry: 2
 status: planned
 goal: To document individual contributions to the car, kept separate from the work of the team.
+summary: 'Powertrain analysis for the McMaster Formula Electric car. A MATLAB lap simulation is used to study battery heating, cell selection and the choice between 420 V and 600 V.'
+discipline: 'Battery thermal analysis and simulation'
 ---
 
 ## Scope
