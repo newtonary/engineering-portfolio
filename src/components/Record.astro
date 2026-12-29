@@ -5,7 +5,7 @@ import { url } from '../data/url';
 import { number, statusLabel, workPath, type Work } from '../data/work';
 const { work } = Astro.props as { work: Work }; const d = work.data;
 ---
-<a class="record" href={url(workPath(work))}>
+<a class="record" href={url(workPath(work))} style={d.theme && `--mark: ${d.theme.mark}`}>
   <b class="no">{number(work)}</b>
   <div class="text">
     <h3>{d.title}</h3>

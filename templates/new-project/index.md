@@ -9,6 +9,7 @@ summary: Two sentences for the catalogue. What the work is, the engineering prob
 discipline: Principal discipline or method
 # Remove the # in front of a line to use it.
 # outcome: One or two sentences that state what came out of it.
+# theme: { ground: '#17191c', mark: '#dc3340', text: '#f0616b', button: '#c51e2b' }   # colours for this page only
 # cover: ./cover.webp
 # coverAlt: What the cover image shows.
 # Accident studies only, shown at the start and the end of the page:

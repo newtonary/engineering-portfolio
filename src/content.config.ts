@@ -5,6 +5,7 @@ import { divisionIds } from './data/divisions';
 
 // Every project, investigation and paper is one folder in src/content/work.
 // The build stops with a clear message if a required field is missing or misspelled.
+const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/, 'Write a colour as # and six characters, for example #c51e2b');
 const work = defineCollection({
   loader: glob({ pattern: '*/index.{md,mdx}', base: './src/content/work', generateId: ({ entry }) => entry.split('/')[0] }),
   schema: ({ image }) =>
@@ -27,6 +28,8 @@ const work = defineCollection({
       outcome: z.string().optional(),
       /** A page or app outside this site, shown as the main button. */
       link: z.object({ label: z.string(), href: z.url() }).optional(),
+      /** Optional colours for this page only. ground: background, mark: graphics, text: small accent text, button: filled button. */
+      theme: z.object({ ground: hex, mark: hex, text: hex, button: hex }).optional(),
       cover: image().optional(),
       /** Set a colour to show the whole image on that ground. Leave out to fill the frame and crop. */
       coverGround: z.string().optional(),

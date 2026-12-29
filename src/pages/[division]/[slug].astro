@@ -7,6 +7,7 @@ import Memorial from '../../components/Memorial.astro';
 import { division } from '../../data/divisions';
 import { allWork, number, statusLabel, workPath } from '../../data/work';
 import { url } from '../../data/url';
+import { themeStyle } from '../../data/theme';
 export const getStaticPaths = async () => {
   const work = await allWork();
   return work.map((w, i) => ({ params: { division: w.data.division, slug: w.id }, props: { w, next: work[(i + 1) % work.length] } }));
@@ -16,7 +17,7 @@ const d = w.data, home = division(d.division);
 const { Content, headings } = await render(w);
 const toc = headings.filter((h) => h.depth === 2);
 ---
-<Base title={d.title} description={d.outcome ?? d.goal} active={d.division} type="article">
+<Base title={d.title} description={d.outcome ?? d.goal} active={d.division} type="article" theme={d.theme && themeStyle(d.theme, w.id)} ground={d.theme?.ground}>
   <header class="wrap head">
     <p class="crumb"><a href={url(`${home.id}/`)}>{home.number} {home.name}</a></p>
     <p class="no">{number(w)}</p>
