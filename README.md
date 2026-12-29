@@ -69,5 +69,7 @@ npm run dev
 
 - Coupe in the opening film and stills: [Car Concept](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept) by Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Materials and lighting changed, logos removed. Keep the credit in the footer while the car is used.
 - Photos on the Colgan 3407 page: flight deck by Doronenko (CC BY-SA 4.0) and N196WQ by Rudi Riet (CC BY-SA 2.0), from Wikimedia Commons, cropped and darkened. The edited versions keep the same licences.
+- Photo on the TWA 800 page: N93119 by Eduard Marmet (CC BY-SA 3.0), from Wikimedia Commons, darkened. The edited version keeps the same licence.
+- Photo on the Air France 447 page: F-GZCP by Hansueli Krapf (CC BY-SA 4.0), from Wikimedia Commons, darkened with muted color. The edited version keeps the same licence.
 - Typefaces: Sofia Sans, Sofia Sans Extra Condensed and Newsreader, SIL Open Font License.
 - Site is not affiliated with any car manufacturer.
