@@ -23,7 +23,7 @@ const count = (n: number) => `${n} ${n === 1 ? 'entry' : 'entries'}`;
       const list = inDivision(work, d.id);
       return (
         <Shelf id={d.id} number={d.number} name={d.name} scope={d.scope} href={`${d.id}/`} link={list.length ? `Open division, ${count(list.length)}` : undefined}>
-          {list.map((w) => <Record work={w} />)}
+          {list.map((w, i) => <Record work={w} place={i} />)}
           {d.id === 'experience' && roles.map((r, i) => (
             <a class="role" href={url(`experience/#role-${i + 1}`)}><b>05.0{i + 1}</b><div><h3>{r.title}</h3><p>{r.organization}, {r.period}</p><p class="does">{r.summary}</p></div></a>
           ))}
@@ -52,8 +52,8 @@ const count = (n: number) => `${n} ${n === 1 ? 'entry' : 'entries'}`;
 </script>
 <style>
   .rail { display: none; }
-  @media (min-width: 1600px) {
-    .rail { position: fixed; z-index: 10; right: 22px; top: 50%; translate: 0 -50%; display: grid; opacity: 0; pointer-events: none; transition: opacity 0.4s; } .rail.on { opacity: 1; pointer-events: auto; }
+  @media (min-width: 1240px) {
+    .rail { position: fixed; z-index: 10; right: 8px; top: 50%; translate: 0 -50%; display: grid; opacity: 0; pointer-events: none; transition: opacity 0.4s; } .rail.on { opacity: 1; pointer-events: auto; }
     .rail a { padding: 7px 8px; font: 640 1.2rem/1 var(--display); color: var(--silver-3); text-decoration: none; transition: color 0.25s, scale 0.35s var(--ease); transform-origin: 100% 50%; } .rail a:hover { color: var(--ink); } .rail a[aria-current] { color: var(--red-text); scale: 1.7; }
   }
   .role { display: grid; grid-template-columns: 5.6rem minmax(0, 1fr); gap: 0 clamp(16px, 2vw, 32px); padding: 30px 0 34px; border-top: 1px solid var(--line); text-decoration: none; color: var(--ink-2); } .role b { font: 640 clamp(1.9rem, 2.5vw, 2.35rem)/1 var(--display); color: var(--red-text); font-variant-numeric: tabular-nums; } .role h3 { font-size: clamp(1.9rem, 2.5vw, 2.35rem); line-height: 1; color: var(--ink); margin-bottom: 10px; transition: transform 0.45s var(--ease); } .role:hover h3 { transform: translateX(10px); } .does { margin-top: 8px; max-width: 60ch; }
