@@ -1,0 +1,115 @@
+---
+// Slowed replay of the load path. Times on the slider are for viewing and are not recorder times.
+// Stations and heights are in inches from NTSB/AAR-15/01. The jackscrew station is inferred. The aft load is this study's estimate.
+const events: [number, string][] = [
+  [0, 'The vehicle rests on a floating pallet. Twelve straps resist aft movement. No floor lock is engaged.'],
+  [1.5, 'Full power. The engines pull the airplane forward, and the straps must pull the vehicle with it. About 0.20 g.'],
+  [5, '“Rotate.” The floor becomes a ramp, and part of the vehicle’s weight now acts toward the tail.'],
+  [7.4, 'The tightest straps reach their limit first. Each one that opens passes its load to the others.'],
+  [10, 'Near 0.42 g the last straps open. The load path is gone.'],
+  [10.4, 'The vehicle rolls back 149 inches with nothing behind it that was built to stop it.'],
+  [12.4, 'It passes through the aft pressure bulkhead. Hydraulic systems 1 and 2 are lost, and the left elevators with them.'],
+  [13.6, 'It reaches the stabilizer jackscrew and severs it.'],
+  [14.6, 'The stabilizer moves nose-up. The elevator that is left cannot balance it.'],
+];
+const END = 18, brk = [7.4, 8.2, 8.9, 9.4, 9.8, 10];
+const sx = (bs: number) => bs - 1880;
+const straps = [0, 1, 2, 3, 4, 5].map((i) => ({ x1: sx(2002 + i * 32), x2: sx(1912 + i * 32), y1: -44 - (i % 2) * 10 }));
+const FUS = 'M95 8C110 -60 180 -100 235 -150C300 -205 400 -218 520 -218L860 -216C980 -212 1040 -150 1180 -146L2080 -146C2330 -146 2600 -122 2790 -98L2795 -70C2600 -40 2350 60 2080 112C1980 126 1900 128 1800 128L420 128C250 126 110 90 95 8Z';
+const cargo = [[910, 238, 102], [1152, 268, 129], [1424, 268, 129], [1696, 268, 129]];
+const truck = (x: number, w: number, h: number) => `M${x + 4} ${-8 - 0.28 * h}V${-8 - 0.5 * h}L${x + 0.26 * w} ${-8 - 0.6 * h}L${x + 0.34 * w} ${-8 - 0.97 * h}L${x + 0.42 * w} ${-8 - h}H${x + 0.76 * w}L${x + 0.8 * w} ${-8 - 0.62 * h}L${x + w - 4} ${-8 - 0.6 * h}V${-8 - 0.28 * h}Z`;
+---
+<figure class="chart load" data-events={JSON.stringify(events)} data-breaks={JSON.stringify(brk)}>
+  <figcaption class="chart-title">Where the force went, from the engines to the tail</figcaption>
+  <svg class="whole" viewBox="0 -760 2960 1100" role="img" aria-label="Side view of the 747 rotating for takeoff. The load path lights up from the engines to the straps, then the rear vehicle moves aft.">
+    <line x1="0" x2="2960" y1="262" y2="262" class="ground" />
+    <g data-air>
+      <path d="M2110 -146L2230 -175L2600 -545L2775 -545L2700 -117Z" class="skin" /><path d={FUS} class="skin" />
+      <path data-path="thrust" class="flow" d="M900 150L1330 92L1330 4L1973 4" /><path data-path="cargo" class="flow" d="M1973 4L2092 -50" />
+      <path d="M1010 95L1330 60L1750 68L1980 30L1995 44L1700 112L1200 128Z" class="skin" />
+      {[830, 1190].map((x) => <path d={`M${x} 108L${x + 95} 102L${x + 190} 120L${x + 250} 142L${x + 190} 180L${x + 95} 196L${x} 190Z`} class="skin eng" data-eng />)}
+      <line x1="330" x2="2360" y1="0" y2="0" class="floor" />
+      {cargo.map(([x, w, h]) => <g class="van"><path d={truck(x, w, h)} /><circle cx={x + 0.17 * w} cy={-8 - 0.2 * h} r={0.2 * h} /><circle cx={x + 0.8 * w} cy={-8 - 0.2 * h} r={0.2 * h} /></g>)}
+      <g data-m-small class="van hot"><path d={truck(1973, 238, 102)} /><circle cx="2013" cy="-28" r="20" /><circle cx="2163" cy="-28" r="20" /></g>
+      <path data-bulk-small d="M2360 68Q2428 -36 2360 -140" class="bulk" />
+      <g data-stab-small><path d="M2440 -74L2640 -48L2790 -40L2800 -52L2700 -82Z" class="skin" /></g>
+    </g>
+    <rect x="1880" y="-190" width="900" height="300" class="frame" data-frame />
+  </svg>
+  <div class="read">
+    <p><span>Aft load</span><b data-g>0.00 g</b></p><p><span>Straps holding</span><b data-n>12</b></p><p><span>Elevator needed</span><b data-need>0%</b></p><p><span>Elevator left</span><b data-left>100%</b></p>
+  </div>
+  <div class="scroll"><svg class="aft" viewBox="0 -196 900 306" role="img" aria-label="Enlarged view of the rear vehicle, its straps, the aft pressure bulkhead, the hydraulic lines and the stabilizer jackscrew.">
+    <path d="M0 -146L200 -146C450 -146 720 -122 900 -99" class="edge" /><path d="M0 128L20 126C300 110 520 -18 900 -72" class="edge" />
+    <line x1="0" x2="480" y1="0" y2="0" class="floor" />
+    {[1, 2, 3, 4].map((n) => <g><path data-hyd={n} d={`M0 ${8 + n * 8}L${540 + n * 4} ${8 + n * 8}L${640 + n * 6} ${-36 - (4 - n) * 7}L820 ${-60 - (4 - n) * 5}`} class="hyd" /><text x="8" y={11 + n * 8} class="tiny">{n}</text></g>)}
+    <text x="24" y="60">Hydraulic systems 1 to 4 (schematic)</text>
+    <path data-bulk d="M480 58Q548 -40 480 -140" class="bulk" />
+    <g data-stab><path d="M560 -108L880 -82L884 -70L640 -80Z" class="stab" /></g>
+    <g data-screw-top><line x1="603" x2="603" y1="-96" y2="-28" class="screw" /></g><rect x="588" y="-26" width="30" height="16" class="drive" />
+    {straps.map((s, i) => <g data-strap={i}><line x1={s.x1} y1={s.y1} x2={s.x2} y2="0" /><circle cx={s.x2} cy="0" r="3.5" /></g>)}
+    <g data-m class="van hot"><rect x="93" y="-6" width="238" height="6" /><path d={truck(93, 238, 102)} /><circle cx="133" cy="-28" r="20" /><circle cx="283" cy="-28" r="20" /><circle cx="307" cy="-82" r="21" /></g>
+    <g data-arrow class="arrow"><line x1="336" x2="380" y1="-48" y2="-48" /><path d="M378 -58L398 -48L378 -38Z" /></g>
+    <text x="478" y="-160" text-anchor="middle" class="value">Aft pressure bulkhead</text><text x="626" y="2" class="value">Jackscrew</text><text x="884" y="-118" text-anchor="end" class="value">Stabilizer</text>
+  </svg></div>
+  <p class="event" data-event aria-live="polite">{events[0][1]}</p>
+  <div class="controls"><button type="button" class="button" data-play>Play</button><input type="range" min="0" max={END} step="0.05" value="0" aria-label="Step through the sequence" data-seek /></div>
+  <p class="chart-note">Slowed for viewing. Each strap line stands for a left and right pair. The aft load is this study’s estimate, and the order in which the straps opened is illustrative. The replay ends while the airplane is still climbing.</p>
+</figure>
+<style>
+  .chart .whole, .chart .aft { overflow: hidden; background: var(--deep); } .chart .whole { min-width: 0; } .chart .aft { min-width: 560px; }
+  .chart .aft text { font-size: 15px; } .chart .aft .tiny { font-size: 9px; }
+  .skin { fill: var(--surface); stroke: var(--silver-3); stroke-width: 5; } .eng.on { stroke: var(--mark); }
+  .ground { stroke: var(--line); stroke-width: 6; } .floor { stroke: var(--silver-3); stroke-width: 4; } .aft .floor { stroke-width: 2.5; } .edge { fill: none; stroke: var(--silver-3); stroke-width: 2; }
+  .van { fill: #66752f; } .van circle { fill: var(--deep); stroke: #66752f; stroke-width: 6; } .van.hot { fill: var(--mark); } .van.hot circle { stroke: var(--mark); }
+  .bulk { fill: none; stroke: var(--silver-1); stroke-width: 10; } .aft .bulk { stroke-width: 5; } .bulk.gone { stroke-dasharray: 26 22; opacity: 0.45; }
+  .frame { fill: none; stroke: var(--mark); stroke-width: 4; stroke-dasharray: 18 14; opacity: 0.7; }
+  .flow { fill: none; stroke: var(--mark); stroke-width: 16; stroke-linejoin: round; stroke-dasharray: 46 30; filter: drop-shadow(0 0 14px var(--mark)); opacity: 0; animation: run 0.9s linear infinite; }
+  @keyframes run { to { stroke-dashoffset: -76; } }
+  .hyd { fill: none; stroke: #93a83f; stroke-width: 3; } .hyd.dead { stroke: var(--silver-3); stroke-dasharray: 3 9; opacity: 0.55; }
+  .screw { stroke: var(--silver-1); stroke-width: 9; } .drive { fill: var(--silver-2); } .stab { fill: var(--surface-3); stroke: var(--silver-1); stroke-width: 2; }
+  [data-strap] line { stroke: color-mix(in oklab, var(--silver-3), var(--mark) calc(var(--p, 0) * 100%)); stroke-width: calc(1.6px + 2.6px * var(--p, 0)); filter: drop-shadow(0 0 calc(var(--p, 0) * 7px) var(--mark)); } [data-strap] circle { fill: var(--silver-2); } [data-strap].cut line { stroke: var(--silver-3); stroke-width: 1.4; stroke-dasharray: 10 60; filter: none; }
+  .arrow { fill: var(--mark); stroke: var(--mark); stroke-width: 6; opacity: 0; }
+  .read { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 24px; padding-block: 20px; } .read p { max-width: none; } .read span { display: block; color: var(--ink-2); font-size: 0.95rem; } .read b { font: 640 clamp(1.9rem, 3.4vw, 2.9rem)/1 var(--display); font-variant-numeric: tabular-nums; } .read b.over { color: var(--red-text); }
+  .event { margin-top: 16px; min-height: 3.3em; font-size: 1.1rem; } .controls { display: flex; align-items: center; gap: 20px; margin-top: 8px; } .controls .button { border: 0; font: 600 1rem var(--body); min-width: 112px; justify-content: center; cursor: pointer; } input { flex: 1; accent-color: var(--mark); min-height: 44px; }
+  @media (max-width: 600px) { .read { grid-template-columns: 1fr 1fr; } .event { min-height: 5em; } }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('.load').forEach((root) => {
+    const events: [number, string][] = JSON.parse(root.dataset.events!), breaks: number[] = JSON.parse(root.dataset.breaks!);
+    const $ = <T extends Element = SVGElement>(q: string) => root.querySelector<T>(q)!, END = 18;
+    const ramp = (t: number, a: number, b: number) => Math.min(1, Math.max(0, (t - a) / (b - a))), text = (q: string, s: string) => { const e = $(q); if (e.textContent !== s) e.textContent = s; };
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    const play = $<HTMLButtonElement>('[data-play]'), seek = $<HTMLInputElement>('[data-seek]');
+    let t = 0, last = 0, running = false;
+    const draw = () => {
+      const pitch = 13 * ramp(t, 5, 10) + 3 * ramp(t, 10, 14.6) + 12 * ramp(t, 14.6, END) ** 1.2, g = 0.2 * ramp(t, 1.5, 3) + 0.22 * ramp(t, 5, 10);
+      const zoom = 1 - 0.3 * ramp(t, 9, END);
+      const cut = breaks.filter((b) => t >= b).length, held = 6 - cut, move = 149 * ramp(t, 10.4, 12.4) ** 2 + 123 * ramp(t, 12.4, 13.6);
+      const stab = 5 * ramp(t, 14.6, 16), lost = t >= 12.4, need = Math.round((0.0403 * (move / 272) + 0.055 * stab) / 0.3976 * 100);
+      $('[data-air]').setAttribute('transform', `translate(${(1480 * (1 - zoom)).toFixed(1)} ${(-150 * ramp(t, 8, 12) - 60 * ramp(t, 14.6, END)).toFixed(1)}) scale(${zoom.toFixed(3)}) rotate(${pitch.toFixed(2)} 1500 200)`); $('[data-frame]').setAttribute('transform', $('[data-air]').getAttribute('transform')!);
+      ['[data-m]', '[data-m-small]'].forEach((q) => $(q).setAttribute('transform', `translate(${move.toFixed(1)} 0)`));
+      root.querySelectorAll<SVGElement>('[data-strap]').forEach((s, i) => { s.classList.toggle('cut', i < cut); s.style.setProperty('--p', i < cut ? '0' : String(Math.min(1, (g / 0.42) * (0.45 + (cut / 5) * 0.55) * (1.25 - i * 0.06)))); });
+      $('[data-path=thrust]').style.opacity = String(ramp(t, 1.5, 2.2) * (held ? 1 : 0.25)); $('[data-path=cargo]').style.opacity = held ? String(ramp(t, 1.8, 2.6)) : '0';
+      root.querySelectorAll('[data-eng]').forEach((e) => e.classList.toggle('on', t >= 1.5));
+      $('[data-arrow]').style.opacity = String(ramp(t, 1.8, 3) * (t < 13.6 ? 1 : 0)); $('[data-arrow]').setAttribute('transform', `translate(${move.toFixed(1)} 0)`);
+      $('[data-bulk]').classList.toggle('gone', lost); $('[data-bulk-small]').classList.toggle('gone', lost);
+      root.querySelectorAll<SVGElement>('[data-hyd]').forEach((h) => h.classList.toggle('dead', lost && Number(h.dataset.hyd) < 3));
+      const off = t >= 13.6 ? ramp(t, 13.6, 14.2) : 0; $('[data-screw-top]').setAttribute('transform', `rotate(${(-24 * off).toFixed(1)} 603 -96)`);
+      $('[data-stab]').setAttribute('transform', `rotate(${(-stab).toFixed(2)} 870 -78)`); $('[data-stab-small]').setAttribute('transform', `rotate(${(-stab).toFixed(2)} 2740 -56)`);
+      text('[data-g]', `${g.toFixed(2)} g`); text('[data-n]', String(held * 2)); text('[data-need]', `${need}%`); text('[data-left]', lost ? '50%' : '100%'); $('[data-need]').classList.toggle('over', need > (lost ? 50 : 100));
+      $('.aft').parentElement!.scrollLeft = 400 * ramp(t, 10, 13);
+      text('[data-event]', events.filter(([e]) => e <= t + 0.001).pop()![1]);
+      seek.value = String(t); play.textContent = running ? 'Pause' : t >= END ? 'Replay' : calm.matches ? 'Next step' : 'Play';
+    };
+    const step = (now: number) => { if (!running) return; t = Math.min(END, t + Math.max(0, now - last) / 1000); last = now; if (t >= END) running = false; draw(); if (running) requestAnimationFrame(step); };
+    play.addEventListener('click', () => {
+      if (t >= END) t = 0;
+      else if (calm.matches) { t = events.map(([e]) => e).find((e) => e > t + 0.01) ?? END; }
+      if (!calm.matches) { running = !running; if (running) { last = performance.now(); requestAnimationFrame(step); } }
+      draw();
+    });
+    seek.addEventListener('input', () => { running = false; t = Number(seek.value); draw(); });
+    draw();
+  });
+</script>

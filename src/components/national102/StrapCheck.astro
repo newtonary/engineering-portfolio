@@ -1,0 +1,33 @@
+---
+// Force balance for straps resisting aft movement. Weight and track limit: NTSB/AAR-15/01, section 1.10.2.3.
+---
+<figure class="chart check">
+  <figcaption class="chart-title">Try the calculation: how much can the straps hold?</figcaption>
+  <div class="in">
+    <label>Straps sharing the load<b data-o="n"></b><input type="range" min="1" max="30" value="12" data-i="n" /></label>
+    <label>Angle above the floor<b data-o="b"></b><input type="range" min="10" max="75" value="30" data-i="b" /></label>
+    <label>Angle to the centerline<b data-o="a"></b><input type="range" min="0" max="60" value="30" data-i="a" /></label>
+  </div>
+  <div class="scale" role="img" aria-label="Capacity on a scale from 0 to 2 g, with the estimated load at rotation at 0.42 g and the requirement at 1.5 g"><i data-bar></i><span class="m" style="--x:21%"><em>0.42 g</em> at rotation, estimated</span><span class="m r" style="--x:75%"><em>1.5 g</em> required</span></div>
+  <p class="out" aria-live="polite"><b data-cap></b> <span data-say></span></p>
+  <p class="chart-note">Rear M-ATV, 27,566 lb, at 2,769 lb per seat track attachment, the highest value in the approved manuals. Assumes equal sharing, so it is an upper bound. For explanation only, never for loading an aircraft.</p>
+</figure>
+<style>
+  .in { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px 32px; } label { display: grid; grid-template-columns: 1fr auto; align-items: baseline; color: var(--ink-2); } label b { font: 640 1.6rem/1 var(--display); color: var(--ink); } input { grid-column: 1 / -1; width: 100%; min-height: 44px; accent-color: var(--mark); }
+  .scale { position: relative; height: 26px; margin-block: 44px 46px; background: var(--deep); } .scale i { display: block; height: 100%; width: var(--w, 45%); background: var(--mark); }
+  .m { position: absolute; left: var(--x); top: -30px; bottom: -8px; border-left: 2px solid var(--silver-1); padding-left: 8px; line-height: 1.2; font-size: 0.92rem; white-space: nowrap; color: var(--ink-2); } .m.r { top: -8px; bottom: -34px; display: flex; align-items: flex-end; gap: 0.3em; } .m em { font-style: normal; font-weight: 600; color: var(--ink); }
+  .out { max-width: none; font-size: 1.1rem; } .out b { font: 640 2.6rem/1 var(--display); margin-inline-end: 0.3em; }
+  @media (max-width: 700px) { .in { grid-template-columns: 1fr; gap: 6px; } }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('.check').forEach((root) => {
+    const v = (k: string) => Number(root.querySelector<HTMLInputElement>(`[data-i=${k}]`)!.value), set = (q: string, s: string) => { root.querySelector(q)!.textContent = s; }, rad = Math.PI / 180;
+    const run = () => {
+      const per = 2769 * Math.cos(v('b') * rad) * Math.cos(v('a') * rad), g = (v('n') * per) / 27566, need = Math.ceil((1.5 * 27566) / per);
+      set('[data-o=n]', String(v('n'))); set('[data-o=b]', `${v('b')}°`); set('[data-o=a]', `${v('a')}°`); set('[data-cap]', `${g.toFixed(2)} g`);
+      set('[data-say]', g >= 1.5 ? 'Meets the 1.5 g aft requirement, if every strap shares the load.' : g >= 0.42 ? `Would hold this takeoff but not the requirement. ${need} straps are needed at these angles.` : `Would not hold the load at rotation. ${need} straps are needed at these angles.`);
+      root.querySelector<HTMLElement>('[data-bar]')!.style.setProperty('--w', `${Math.min(100, g * 50)}%`);
+    };
+    root.addEventListener('input', run); run();
+  });
+</script>
